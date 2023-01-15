@@ -18,7 +18,7 @@ X
 - Facility Booking (Marcus)
 - Food Ordering from Canteen (Mahshuk)
 - Review Academic Scores (Boon Chong)
-- View Timetable (Louwen)
+- Manage Timetable (Louwen)
 
 ## Team KuberNerds
 - Keane Dominic Travasso
