@@ -25,3 +25,6 @@
 - View Timetable
 
 ## Design Consideration 
+- Domain Driven Design 
+- Microservice Architecture
+- Kubernetes
