@@ -1,30 +1,29 @@
-# ETI Assignment 2 : 
+# XPAL
+6 Micorservices with 1 Console Interface all developed using GO Lang.
 
-## Members
-- Keane 
-- Mahshuk 
-- Louwen 
-- Wai Keat 
-- Boon Chong 
-- Marcus 
+## Microservice Architechture Diagram
+X
 
-## Application 
-- XPal by Team KuberNerds
+## Design Considerations
+X
 
 ## Languages / Platforms Used
 - GO Lang
 - MySQL Database 
 
+## Microservices Documentation 
+- Console Interface (Keane)
+- Account (Keane)
+- Fee Payment (Wai Keat)
+- Facility Booking (Marcus)
+- Food Ordering from Canteen (Mahshuk)
+- Review Academic Scores (Boon Chong)
+- View Timetable (Louwen)
 
-## Services Documentation 
-- Account 
-- Fee Payment 
-- Facility Booking 
-- Food Ordering from Canteen
-- Review Academic Scores 
-- View Timetable
-
-## Design Consideration 
-- Domain Driven Design 
-- Microservice Architecture
-- Kubernetes
+## Team KuberNerds
+- Keane Dominic Travasso
+- Mahshukurrahman S/O Sulthan Abdul Khader
+- Hugo Von Louwen Dorosan 
+- Lai Wai Keat
+- Chng Boon Chong
+- Marcus Hon Wei Yang 
