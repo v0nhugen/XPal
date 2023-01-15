@@ -17,14 +17,12 @@
 
 
 ## Services Documentation 
-- Account 
-- Fee Payment 
-- Facility Booking 
-- Food Ordering from Canteen
-- Review Academic Scores 
-- View Timetable
+- Console Interface (Keane)
+- Account (Keane)
+- Fee Payment (Wai Keat)
+- Facility Booking (Marcus)
+- Food Ordering from Canteen (Mahshuk)
+- Review Academic Scores (Boon Chong)
+- View Timetable (Louwen)
 
 ## Design Consideration 
-- Domain Driven Design 
-- Microservice Architecture
-- Kubernetes
