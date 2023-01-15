@@ -1,9 +1,9 @@
 # ETI_ASG2
 
-##Application 
+## Application 
 
-##Languages / Platforms Used
+## Languages / Platforms Used
 
-##API Documentation 
+## Services Documentation 
 
-##Design Consideration 
+## Design Consideration 
