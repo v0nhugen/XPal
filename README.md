@@ -1,6 +1,15 @@
 # ETI Assignment 2 : 
 
+## Members
+- Keane 
+- Mahshuk 
+- Louwen 
+- Wai Keat 
+- Boon Chong 
+- Marcus 
+
 ## Application 
+- XPal by Team KuberNerds
 
 ## Languages / Platforms Used
 - GO Lang
