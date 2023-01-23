@@ -86,8 +86,6 @@ func account(w http.ResponseWriter, r *http.Request) {
 	reqBody, _ := ioutil.ReadAll(r.Body)
 	json.Unmarshal(reqBody, &inputAccount)
 
-	fmt.Printf(accountValue, inputAccount.FirstName, inputAccount.LastName, inputAccount.Email, inputAccount.Password)
-
 	if !exists { // Check If account Details Does Not Exist in Map
 		if r.Method == "POST" { // If New account is Being Created
 			// Insert Into DB (accountValue Will Be Randomly Generated in the Console Application)
