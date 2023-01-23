@@ -3,7 +3,7 @@ CREATE DATABASE ETIASG2_Account;
 USE ETIASG2_Account;
 DROP TABLE IF EXISTS Account;
 CREATE TABLE Account (
-    AccountID varchar(255) NOT NULL,
+    AccountID varchar(255) NOT NULL UNIQUE,
     FirstName varchar(255) NOT NULL,
     LastName varchar(255),
     Email varchar(255) UNIQUE,

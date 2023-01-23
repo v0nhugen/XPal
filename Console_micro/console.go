@@ -31,6 +31,7 @@ func main() {
 main:
 	for {
 		// Print Console Options
+		fmt.Print("\n")
 		fmt.Println(strings.Repeat("=", 10))
 		fmt.Println("XPAL - Empowering Student Success")
 		fmt.Println(strings.Repeat("=", 10),
@@ -40,10 +41,9 @@ main:
 
 		// Read User Input into outerOption
 		reader := bufio.NewReader(os.Stdin)
-		fmt.Print("\nEnter an option: ")
+		fmt.Print("\nEnter Selection: ")
 		userInput, _ := reader.ReadString('\n')
 		outerOption, _ := strconv.Atoi(strings.TrimSpace(userInput))
-		fmt.Print("\n")
 
 		// Option Actions
 		switch outerOption {
@@ -65,6 +65,7 @@ main:
 func Login() {
 login:
 	for {
+		fmt.Print("\n")
 		fmt.Println(strings.Repeat("=", 10))
 		fmt.Println("XPAL Login")
 		fmt.Println(strings.Repeat("=", 10))
@@ -128,6 +129,7 @@ login:
 func Create() {
 create:
 	for {
+		fmt.Print("\n")
 		fmt.Println(strings.Repeat("=", 10))
 		fmt.Println("XPAL Signup")
 		fmt.Println(strings.Repeat("=", 10))
@@ -199,22 +201,32 @@ portal:
 		fmt.Print("\n")
 		fmt.Println(strings.Repeat("=", 10))
 		fmt.Println("XPAL Portal")
-		fmt.Println(strings.Repeat("=", 10),
-			"\n [1] Account Details\n",
-			"[2] x\n",
-			"[9] Logout")
-
+		fmt.Println(strings.Repeat("=", 10))
+		// Hidden ADMIN Options
+		if aId == "ADMIN" {
+			fmt.Println(" [0] Admin Features")
+		}
+		fmt.Println(" [1] Account Details")
+		fmt.Println(" [2] x")
+		fmt.Println(" [9] Logout")
 		// Read User Input into outerOption
 		reader := bufio.NewReader(os.Stdin)
-		fmt.Print("\nEnter an option: ")
+		fmt.Print("\nEnter Selection: ")
 		userInput, _ := reader.ReadString('\n')
 		portalOption, _ := strconv.Atoi(strings.TrimSpace(userInput))
-		fmt.Print("\n")
 
 		// Option Actions
 		switch portalOption {
+		case 0:
+			if aId != "ADMIN" {
+				fmt.Println("~~ Invalid Input ~~")
+			} else {
+				AdminFeatures()
+			}
+
 		case 1:
-			AccountDetails(aId, a)
+			AccountFeatures(aId, a)
+
 		case 2:
 
 		case 9:
@@ -226,7 +238,105 @@ portal:
 	}
 }
 
-func AccountDetails(aId string, a Account) {
+func AdminFeatures() {
+admin:
+	for {
+		fmt.Print("\n")
+		fmt.Println(strings.Repeat("=", 10))
+		fmt.Println("XPAL Portal - Admin Features")
+		fmt.Println(strings.Repeat("=", 10))
+		fmt.Println(" [1] Delete Account")
+		fmt.Println(" [2] x")
+		fmt.Println(" [9] Back")
+		// Read User Input
+		reader := bufio.NewReader(os.Stdin)
+		fmt.Print("\nEnter Selection: ")
+		userInput, _ := reader.ReadString('\n')
+		adminOption, _ := strconv.Atoi(strings.TrimSpace(userInput))
+		fmt.Print("\n")
+
+		// Option Actions
+		switch adminOption {
+		case 1:
+			// Retrive All Account Data
+			resp, err := http.Get("http://localhost:3042/api/v1/account")
+			if err != nil {
+				fmt.Println("Error! The Program Was Unable to Retrieve the Account Data. Do Try Again!")
+				continue
+			}
+			body, err := ioutil.ReadAll(resp.Body)
+			if err != nil {
+				log.Fatalln(err)
+			}
+			json.Unmarshal([]byte(body), &account_list)
+
+			// Check If Program Retrieved Account List with No Records
+			if len(account_list) != 0 {
+				// Prompt Admin for Account Selection
+				fmt.Println(strings.Repeat("=", 10))
+				fmt.Println("Which Account Would You Like to Delete?")
+				fmt.Println(strings.Repeat("=", 10))
+				// Create Numeric ID Map
+				idMap := map[string]string{}
+				count := 1
+
+				// Print Account Options
+				for key, element := range account_list["Accounts"] {
+					if key != "ADMIN" {
+						countString := strconv.Itoa(count)
+						idMap[countString] = key
+						fmt.Println(" [" + countString + "] " + element.FirstName + " " + element.LastName + " [" + key + "]")
+						count += 1
+					}
+				}
+				countString := strconv.Itoa(count)
+				fmt.Println(" [" + countString + "] Back")
+
+				// Read User Input & Retrieve Account Details
+				reader := bufio.NewReader(os.Stdin)
+				fmt.Print("\nEnter Selection: ")
+				userNumber, _ := reader.ReadString('\n')
+				userNumber = strings.TrimSpace(userNumber)
+				userID := idMap[userNumber]
+
+				// Check if Account is in DB
+				selectedAccount, exists := account_list["Accounts"][userID]
+				if userNumber == countString {
+					continue
+				} else if !exists {
+					fmt.Println("\nSorry, the Account Does Not Exist. Press Any Key to Try Again...")
+					fmt.Scanln() // Wait for Keypress
+					continue
+
+				} else {
+					client := &http.Client{}
+					if req, err := http.NewRequest("DELETE", "http://localhost:3042/api/v1/account/"+userID, nil); err == nil {
+						if _, err := client.Do(req); err == nil {
+							fmt.Print("\nSuccessfully Deleted " + selectedAccount.FirstName + " " + selectedAccount.LastName + " [" + userID + "]!\n\n")
+							continue
+						}
+					}
+				}
+
+			} else { // If Map is Empty (Should Not Happen)
+				fmt.Println("\nThere was an Error! Please Contact Our Staff. Press Any Key to Try Again...")
+				fmt.Scanln() // Wait for Keypress
+				continue
+			}
+
+		case 2:
+
+		case 9:
+			break admin
+
+		default: // If Any Other Key Was Pressed
+			fmt.Println("~~ Invalid Input ~~")
+		}
+	}
+}
+
+func AccountFeatures(aId string, a Account) {
+	fmt.Print("\n")
 	fmt.Println(strings.Repeat("=", 10))
 	fmt.Println("XPAL Portal - Account Details")
 	fmt.Println(strings.Repeat("=", 10))

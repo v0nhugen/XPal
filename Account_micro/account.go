@@ -31,7 +31,7 @@ func main() {
 	router.HandleFunc("/api/v1/account", allaccount)
 
 	// Get/Add/Update Specific Account, function either retrieves, creates or updates a Account based on method.
-	router.HandleFunc("/api/v1/account/{accountid}", account).Methods("GET", "POST", "PUT")
+	router.HandleFunc("/api/v1/account/{accountid}", account).Methods("GET", "POST", "PUT", "DELETE")
 
 	fmt.Println("Listening at port 3042")
 	log.Fatal(http.ListenAndServe(":3042", router)) //Port 3042 will be used for the Account API
@@ -105,8 +105,11 @@ func account(w http.ResponseWriter, r *http.Request) {
 		} else if r.Method == "PUT" { // If account is Being Updated but Not Found in DB
 			// Missing Profile ID Error (Cannot Update a Missing Profile)
 			w.WriteHeader(http.StatusNotFound)
-			fmt.Fprintf(w, "Error! Your Profile is Missing and Can Not Be Updated. Please Contact Our Staff at 91234567.")
+			fmt.Fprintf(w, "Error! Account Missing. Please Contact Our Staff at 91234567.")
 
+		} else if r.Method == "DELETE" {
+			w.WriteHeader(http.StatusNotFound)
+			fmt.Fprintf(w, "Error! Account Missing. Please Contact Our Staff at 91234567.")
 		}
 
 	} else if exists { // Check If account Details Exists in DB
@@ -131,6 +134,17 @@ func account(w http.ResponseWriter, r *http.Request) {
 
 			w.WriteHeader(http.StatusAccepted)
 			fmt.Fprintf(w, "Profile Update Successful!")
+
+		} else if r.Method == "DELETE" {
+			_, err := db.Exec("DELETE FROM Account WHERE AccountID = ?", accountValue)
+			if err != nil {
+				panic(err.Error())
+			}
+
+			// Update Map
+			delete(account_list, accountValue)
+
+			w.WriteHeader(http.StatusAccepted)
 		}
 
 	} else { // Error Validation
