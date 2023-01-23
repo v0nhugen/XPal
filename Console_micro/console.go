@@ -28,7 +28,7 @@ var (
 )
 
 func main() {
-outer:
+main:
 	for {
 		// Print Console Options
 		fmt.Println(strings.Repeat("=", 10))
@@ -54,7 +54,7 @@ outer:
 			Create()
 
 		case 9:
-			break outer
+			break main
 
 		default: // If Any Other Key Was Pressed
 			fmt.Println("~~ Invalid Input ~~")
@@ -63,6 +63,7 @@ outer:
 }
 
 func Login() {
+login:
 	for {
 		fmt.Println(strings.Repeat("=", 10))
 		fmt.Println("XPAL Login")
@@ -79,13 +80,13 @@ func Login() {
 			os.Exit(1)
 		}
 		inputtedPassword := string(hiddenPass)
-		fmt.Print("\n\n")
+		fmt.Print("\n")
 
 		// Retrive All Account Data
 		resp, err := http.Get("http://localhost:3042/api/v1/account")
 		if err != nil {
 			fmt.Println("Error! The Program Was Unable to Retrieve the Account Data. Do Try Again!")
-			continue
+			break login
 		}
 		body, err := ioutil.ReadAll(resp.Body)
 		if err != nil {
@@ -97,29 +98,35 @@ func Login() {
 		if len(account_list) != 0 {
 			logInAccount, exists := account_list["Accounts"][inputtedUserID]
 			if exists && inputtedPassword == logInAccount.Password {
-				// Portal()
+				// Enter Portal w/ Details
+				Portal(inputtedUserID, logInAccount)
+				break login
+
 			} else if exists && inputtedPassword != logInAccount.Password {
-				fmt.Println("Incorrect Password For (" + inputtedUserID + ")! Please Try Again!")
+				fmt.Println("\nIncorrect Password For (" + inputtedUserID + ")! Press Any Key to Try Again...")
 				fmt.Scanln() // Wait for Keypress
 				continue
+
 			} else if !exists {
-				fmt.Println("Account Does Not Exist! Please Try Again!")
+				fmt.Println("\nAccount Does Not Exist! Press Any Key to Try Again...")
 				fmt.Scanln() // Wait for Keypress
 				continue
+
 			} else {
-				fmt.Println("There was an Error! Please Contact Our Staff.")
+				fmt.Println("\nThere was an Error! Please Contact Our Staff. Press Any Key to Try Again...")
 				fmt.Scanln() // Wait for Keypress
-				continue
+				break login
 			}
 
 		} else {
-			fmt.Println("There are Currently No Accounts! Do Create an Account or Contact Support.")
-			continue
+			fmt.Println("\nThere are Currently No Accounts! Do Create an Account or Contact Support.")
+			break login
 		}
 	}
 }
 
 func Create() {
+create:
 	for {
 		fmt.Println(strings.Repeat("=", 10))
 		fmt.Println("XPAL Signup")
@@ -165,7 +172,18 @@ func Create() {
 		if req, err := http.NewRequest("POST", "http://localhost:3042/api/v1/account/"+inputtedUserID, bytes.NewBuffer(jsonBody)); err == nil {
 			if _, err := client.Do(req); err == nil {
 				fmt.Print("\n[Account ", newAccount.FirstName+" "+newAccount.LastName, " Created Successfully!]\n\n")
-				break
+
+				fmt.Print("Would you like to login as " + inputtedUserID + "? (Y/n): ")
+				inputString, _ = reader.ReadString('\n')
+				inputString = strings.ToUpper(strings.TrimSpace(inputString))
+
+				if inputString == "Y" || inputString == "YES" {
+					// Enter Portal w/ Details
+					Portal(inputtedUserID, newAccount)
+					break create
+				} else {
+					break create
+				}
 
 			} else {
 				fmt.Println("\nError! Your Account Could Not Be Created. Please Try Again.")
@@ -175,6 +193,50 @@ func Create() {
 	}
 }
 
-// Portal(){
+func Portal(aId string, a Account) {
+portal:
+	for {
+		fmt.Print("\n")
+		fmt.Println(strings.Repeat("=", 10))
+		fmt.Println("XPAL Portal")
+		fmt.Println(strings.Repeat("=", 10),
+			"\n [1] Account Details\n",
+			"[2] x\n",
+			"[9] Logout")
 
-// }
+		// Read User Input into outerOption
+		reader := bufio.NewReader(os.Stdin)
+		fmt.Print("\nEnter an option: ")
+		userInput, _ := reader.ReadString('\n')
+		portalOption, _ := strconv.Atoi(strings.TrimSpace(userInput))
+		fmt.Print("\n")
+
+		// Option Actions
+		switch portalOption {
+		case 1:
+			AccountDetails(aId, a)
+		case 2:
+
+		case 9:
+			break portal
+
+		default: // If Any Other Key Was Pressed
+			fmt.Println("~~ Invalid Input ~~")
+		}
+	}
+}
+
+func AccountDetails(aId string, a Account) {
+	fmt.Println(strings.Repeat("=", 10))
+	fmt.Println("XPAL Portal - Account Details")
+	fmt.Println(strings.Repeat("=", 10))
+
+	fmt.Print("\nAccount ID: " + aId)
+	fmt.Print("\nFirst Name: " + a.FirstName)
+	fmt.Print("\nLast Name: " + a.LastName)
+	fmt.Print("\nEmail: " + a.Email)
+
+	// Wait for Keypress
+	fmt.Println("\n\nPress Any Key to Continue...")
+	fmt.Scanln()
+}
