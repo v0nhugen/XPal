@@ -4,12 +4,50 @@ package main
 
 // micro service for viewing timetable
 
+// GET - Retrieve all rows
+// ========[POST - Creating a new timeslot for students]========
+// 1) Check if user is a student
+// x2) Assign a new ID number not used
+// 3) Ask for SlotDay, StartTime, EndTime, What the task is about (under module name)
+// 4) Obtain createdbyaccountId from the GETDB
+// 5) Auto Set module_code to SM, class Number to SM, TcherName to null, tchersal to null
+// x6) Post it to the Timeslot Database
+//
+// ========[PUT - Updating Timeslot]================
+// - Check if account is student or admin
+// - FOR STUDENTS
+// 1) Get the necassary row needed to be updated
+// 2) Obtain new SlotDay, StartTime, EndTime and Module Name
+// 3) If createdByAccountID is "admin", send error message saying that user has no permissions (send as error code in API message)
+// 4) Ensure module_code remains as SM, class number is set to SM, tchername to null, tchersal to null
+// 5) Update record in Timeslot Table
+// - For Admin
+// 1) Get necessary row needed to be updated
+// 2) Obtain new SlotDay, StartTime, EndTime, module_code, moduleName, class Number, tchername, tchersal
+// 3) Update record in Timeslot Table
+//
+//
+// ========[Delete - Deleting Timeslot]================
+// - Check if account is student or admin
+// - FOR STUDENTS
+// x1) Get the necassary row needed to be deleted
+// x2) If createdByAccountID is "admin", send error message saying that user has no permissions (send as error code in API message)
+// x3) Delete record in Timeslot Table
+// - For Admin
+// x1) Get necessary row needed to be deleted
+// x2) Give warning message
+// x3) Delete record from Timeslot Table
+//
+//
+
 import (
 	"database/sql"
 	"encoding/json"
 	"fmt"
+	"io/ioutil"
 	"log"
 	"net/http"
+	"strconv"
 
 	_ "github.com/go-sql-driver/mysql"
 	"github.com/gorilla/mux"
@@ -59,6 +97,7 @@ var modulesTakenList map[string]Modules = map[string]Modules{}
 // var timeslotMinorProg = map[string]map[string]timeslot{}
 // var timeslotCCA = map[string]map[string]timeslot{}
 var accountID = "S10202630"
+var newTSID = 0
 
 func main() {
 
@@ -71,7 +110,8 @@ func main() {
 
 	router := mux.NewRouter()
 	// router.HandleFunc("/api/v1/timetable", timetableFilter)
-	router.HandleFunc("/api/v1/timetable/{userID}", timetableFunc).Methods("GET", "DELETE", "PUT", "POST")
+	router.HandleFunc("/api/v1/timetable/{userID}", timetableFunc).Methods("GET")
+	router.HandleFunc("/api/v1/timetable/timeslot/{timeslotID}", timetableEdit).Methods("GET", "DELETE", "PUT", "POST")
 	fmt.Println("Listening at port 1000")
 	log.Fatal(http.ListenAndServe(":1000", router))
 
@@ -106,13 +146,134 @@ func timetableFunc(w http.ResponseWriter, r *http.Request) {
 
 	fmt.Println(string(ts) + string(m))
 
-	if details, exists := modulesTakenList[userID]; exists {
+	// ID ACCOUNT IS A STUDENT ACCOUNT
+	if accountID != "admin" {
+		if details, exists := modulesTakenList[userID]; exists {
+
+			if r.Method == "GET" { // GET METHOD
+				data, _ := json.Marshal(details)
+				if err != nil {
+					log.Fatal(err)
+				}
+				fmt.Fprintf(w, "%s\n", data)
+			}
+		}
+	}
+
+}
+
+func timetableEdit(w http.ResponseWriter, r *http.Request) {
+
+	w.Header().Set("Content-type", "application/json")
+
+	db, err := sql.Open("mysql", "user:password@tcp(127.0.0.1:3306)/timetable_db")
+	if err != nil {
+		panic(err.Error())
+	}
+
+	defer db.Close()
+	params := mux.Vars(r)
+	timeslotID := params["timeslotID"]
+
+	// Timeslots
+	GetTimeSlotDB(db)
+	ts, err := json.Marshal(timeslotList)
+	if err != nil {
+		fmt.Println(err)
+		return
+	}
+
+	// Modules
+	GetModules(db)
+	m, err2 := json.Marshal(modulesTakenList)
+	if err2 != nil {
+		fmt.Println(err)
+		return
+	}
+
+	fmt.Println(string(ts) + string(m))
+
+	if tsDetails, exists := timeslotList[timeslotID]; exists {
 		if r.Method == "GET" { // GET METHOD
-			data, _ := json.Marshal(details)
+
+			data, _ := json.Marshal(tsDetails)
 			if err != nil {
 				log.Fatal(err)
 			}
 			fmt.Fprintf(w, "%s\n", data)
+
+		} else if r.Method == "DELETE" {
+
+			if accountID == "admin" {
+				_, err := db.Exec("DELETE FROM Timeslot WHERE ID=?", timeslotID)
+				if err != nil {
+					panic(err.Error())
+				}
+			} else if accountID != "admin" {
+				var selectedts = timeslotList[timeslotID]
+				if selectedts.CreatedByAccountID == "admin" {
+					fmt.Printf("Permission not granted")
+				} else {
+					_, err := db.Exec("DELETE FROM Timeslot WHERE ID=?", timeslotID)
+					if err != nil {
+						panic(err.Error())
+					}
+				}
+			}
+
+		} else if r.Method == "POST" {
+
+			w.WriteHeader(http.StatusConflict)
+
+		} else if r.Method == "PUT" {
+			updatedTS := Timeslot{}
+			reqBody, _ := ioutil.ReadAll(r.Body)
+			json.Unmarshal(reqBody, &updatedTS)
+
+			if accountID == "admin" {
+				_, err := db.Exec("UPDATE Timeslot SET module_code=?, slotDay=?, classNumber=?, module_Name=?, classTeacherName=?, classTeacherSalutation=?, classStartTime=?, classEndTime=?, createdbyAccountId=?, moduleType=? WHERE ID=?", updatedTS.ModuleCode, updatedTS.SlotDay, updatedTS.ClassNumber, updatedTS.ModuleName,
+					updatedTS.ClassTeacherName, updatedTS.ClassTeacherSalutation, updatedTS.ClassStartTime, updatedTS.ClassEndTime, updatedTS.CreatedByAccountID, updatedTS.ModuleType, timeslotID)
+				if err != nil {
+					panic(err.Error())
+				}
+				w.WriteHeader(http.StatusAccepted)
+
+			} else if accountID != "admin" {
+				var selectedts = timeslotList[timeslotID]
+				if selectedts.CreatedByAccountID == "admin" {
+					fmt.Printf("Permission not granted")
+				} else {
+					_, err := db.Exec("DELETE FROM Timeslot WHERE ID=?", timeslotID)
+					if err != nil {
+						panic(err.Error())
+					}
+				}
+			}
+
+		}
+	} else {
+
+		if r.Method == "POST" {
+
+			newTS := Timeslot{}
+			reqBody, _ := ioutil.ReadAll(r.Body)
+			json.Unmarshal(reqBody, &newTS)
+
+			generateNewTimeslotID()
+
+			_, err := db.Exec("INSERT INTO Timeslot (ID, module_code, slotDay, classNumber, classTeacherName, classTeacherSalutation, classStartTime, classEndTime, createdbyAccountId, moduleType) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);", newTSID, newTS.ModuleCode, newTS.SlotDay, newTS.ClassNumber, newTS.ModuleName,
+				newTS.ClassTeacherName, newTS.ClassTeacherSalutation, newTS.ClassStartTime, newTS.ClassEndTime, newTS.CreatedByAccountID, newTS.ModuleType, newTSID)
+			if err != nil {
+				panic(err.Error())
+			}
+			timeslotList[timeslotID] = newTS
+			w.WriteHeader(http.StatusAccepted)
+
+		} else if r.Method == "PUT" {
+			// error message
+			w.WriteHeader(http.StatusNotFound)
+			fmt.Fprintf(w, "Timeslot ID Does Not Exist!")
+
 		}
 
 	}
@@ -151,4 +312,15 @@ func GetModules(db *sql.DB) {
 		fmt.Println(rowID, m.AccountID, m.ModuleCode, m.ModuleName, m.ClassNumber)
 		modulesTakenList[rowID] = m
 	}
+}
+
+func generateNewTimeslotID() {
+
+	idList := []int{}
+	for a, _ := range timeslotList {
+		aC, _ := strconv.Atoi(a)
+		idList = append(idList, aC)
+	}
+
+	newTSID = idList[len(idList)-1] + 1
 }
