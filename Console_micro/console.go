@@ -2,6 +2,7 @@ package main
 
 import (
 	"bufio"
+	"bytes"
 	"encoding/json"
 	"fmt"
 	"io/ioutil"
@@ -42,6 +43,7 @@ outer:
 		fmt.Print("\nEnter an option: ")
 		userInput, _ := reader.ReadString('\n')
 		outerOption, _ := strconv.Atoi(strings.TrimSpace(userInput))
+		fmt.Print("\n")
 
 		// Option Actions
 		switch outerOption {
@@ -49,7 +51,7 @@ outer:
 			Login()
 
 		case 2:
-			//Create()
+			Create()
 
 		case 9:
 			break outer
@@ -114,7 +116,62 @@ func Login() {
 			fmt.Println("There are Currently No Accounts! Do Create an Account or Contact Support.")
 			continue
 		}
+	}
+}
 
+func Create() {
+	for {
+		fmt.Println(strings.Repeat("=", 10))
+		fmt.Println("XPAL Signup")
+		fmt.Println(strings.Repeat("=", 10))
+
+		newAccount := Account{}
+
+		// Account ID
+		reader := bufio.NewReader(os.Stdin)
+		fmt.Print(" Enter UserID: ")
+		inputtedUserID, _ := reader.ReadString('\n')
+		inputtedUserID = strings.ToUpper(strings.TrimSpace(inputtedUserID))
+
+		// Account Password
+		fmt.Print(" Enter Password: ")
+		hiddenPass, err := term.ReadPassword(int(syscall.Stdin))
+		if err != nil {
+			os.Exit(1)
+		}
+		newAccount.Password = string(hiddenPass)
+		fmt.Print("\n\n")
+
+		// Account First Name
+		fmt.Print(" Enter First Name: ")
+		inputString, _ := reader.ReadString('\n')
+		newAccount.FirstName = strings.TrimSpace(inputString)
+
+		// Account Last Name
+		fmt.Print(" Enter Last Name: ")
+		inputString, _ = reader.ReadString('\n')
+		newAccount.LastName = strings.TrimSpace(inputString)
+
+		// Account Email
+		fmt.Print(" Enter Email: ")
+		inputString, _ = reader.ReadString('\n')
+		newAccount.Email = strings.TrimSpace(inputString)
+
+		// Convert the Passenger Details into JSON
+		jsonBody, _ := json.Marshal(newAccount)
+
+		// Post Passenger Data to passengers.go API to create new Passenger in the Database
+		client := &http.Client{}
+		if req, err := http.NewRequest("POST", "http://localhost:3042/api/v1/account/"+inputtedUserID, bytes.NewBuffer(jsonBody)); err == nil {
+			if _, err := client.Do(req); err == nil {
+				fmt.Print("\n[Account ", newAccount.FirstName+" "+newAccount.LastName, " Created Successfully!]\n\n")
+				break
+
+			} else {
+				fmt.Println("\nError! Your Account Could Not Be Created. Please Try Again.")
+				continue
+			}
+		}
 	}
 }
 

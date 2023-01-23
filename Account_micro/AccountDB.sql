@@ -7,9 +7,9 @@ CREATE TABLE Account (
     FirstName varchar(255) NOT NULL,
     LastName varchar(255),
     Email varchar(255) UNIQUE,
-    aPassword varchar(255) NOT NULL,
+    Password varchar(255) NOT NULL,
     PRIMARY KEY (AccountID) 
 );
-INSERT INTO Account (AccountID, FirstName, LastName, Email, aPassword) values("ADMIN", "Admin", "", "Admin", "admin");
-INSERT INTO Account (AccountID, FirstName, LastName, Email, aPassword) values("S10202630", "Keane", "Travasso", "s10202630@connect.np.edu.sg", "keane");
-INSERT INTO Account (AccountID, FirstName, LastName, Email, aPassword) values("S12345678", "John", "Doe", "s12345678@connect.np.edu.sg", "password");
+INSERT INTO Account (AccountID, FirstName, LastName, Email, Password) values("ADMIN", "Admin", "", "Admin", "admin");
+INSERT INTO Account (AccountID, FirstName, LastName, Email, Password) values("S10202630", "Keane", "Travasso", "s10202630@connect.np.edu.sg", "keane");
+INSERT INTO Account (AccountID, FirstName, LastName, Email, Password) values("S12345678", "John", "Doe", "s12345678@connect.np.edu.sg", "password");
