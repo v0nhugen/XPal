@@ -24,6 +24,7 @@ type Account struct { //Uppecase to make Struct Public
 }
 
 var (
+	accountAPI   = "http://localhost:3042"
 	account_list map[string]map[string]Account
 )
 
@@ -37,6 +38,7 @@ main:
 		fmt.Println(strings.Repeat("=", 10),
 			"\n [1] Login\n",
 			"[2] Create an Account\n",
+			"[3] Reset Password\n",
 			"[9] Quit")
 
 		// Read User Input into outerOption
@@ -53,11 +55,14 @@ main:
 		case 2:
 			Create()
 
+		case 3:
+			ResetPassword()
+
 		case 9:
 			break main
 
 		default: // If Any Other Key Was Pressed
-			fmt.Println("~~ Invalid Input ~~")
+			fmt.Println("\n~~ Invalid Input ~~")
 		}
 	}
 }
@@ -84,7 +89,7 @@ login:
 		fmt.Print("\n")
 
 		// Retrive All Account Data
-		resp, err := http.Get("http://localhost:3042/api/v1/account")
+		resp, err := http.Get(accountAPI + "/api/v1/account")
 		if err != nil {
 			fmt.Println("Error! The Program Was Unable to Retrieve the Account Data. Do Try Again!")
 			break login
@@ -126,75 +131,6 @@ login:
 	}
 }
 
-func Create() {
-create:
-	for {
-		fmt.Print("\n")
-		fmt.Println(strings.Repeat("=", 10))
-		fmt.Println("XPAL Signup")
-		fmt.Println(strings.Repeat("=", 10))
-
-		newAccount := Account{}
-
-		// Account ID
-		reader := bufio.NewReader(os.Stdin)
-		fmt.Print(" Enter UserID: ")
-		inputtedUserID, _ := reader.ReadString('\n')
-		inputtedUserID = strings.ToUpper(strings.TrimSpace(inputtedUserID))
-
-		// Account Password
-		fmt.Print(" Enter Password: ")
-		hiddenPass, err := term.ReadPassword(int(syscall.Stdin))
-		if err != nil {
-			os.Exit(1)
-		}
-		newAccount.Password = string(hiddenPass)
-		fmt.Print("\n\n")
-
-		// Account First Name
-		fmt.Print(" Enter First Name: ")
-		inputString, _ := reader.ReadString('\n')
-		newAccount.FirstName = strings.TrimSpace(inputString)
-
-		// Account Last Name
-		fmt.Print(" Enter Last Name: ")
-		inputString, _ = reader.ReadString('\n')
-		newAccount.LastName = strings.TrimSpace(inputString)
-
-		// Account Email
-		fmt.Print(" Enter Email: ")
-		inputString, _ = reader.ReadString('\n')
-		newAccount.Email = strings.TrimSpace(inputString)
-
-		// Convert the Passenger Details into JSON
-		jsonBody, _ := json.Marshal(newAccount)
-
-		// Post Passenger Data to passengers.go API to create new Passenger in the Database
-		client := &http.Client{}
-		if req, err := http.NewRequest("POST", "http://localhost:3042/api/v1/account/"+inputtedUserID, bytes.NewBuffer(jsonBody)); err == nil {
-			if _, err := client.Do(req); err == nil {
-				fmt.Print("\n[Account ", newAccount.FirstName+" "+newAccount.LastName, " Created Successfully!]\n\n")
-
-				fmt.Print("Would you like to login as " + inputtedUserID + "? (Y/n): ")
-				inputString, _ = reader.ReadString('\n')
-				inputString = strings.ToUpper(strings.TrimSpace(inputString))
-
-				if inputString == "Y" || inputString == "YES" {
-					// Enter Portal w/ Details
-					Portal(inputtedUserID, newAccount)
-					break create
-				} else {
-					break create
-				}
-
-			} else {
-				fmt.Println("\nError! Your Account Could Not Be Created. Please Try Again.")
-				continue
-			}
-		}
-	}
-}
-
 func Portal(aId string, a Account) {
 portal:
 	for {
@@ -206,7 +142,7 @@ portal:
 		if aId == "ADMIN" {
 			fmt.Println(" [0] Admin Features")
 		}
-		fmt.Println(" [1] Account Details")
+		fmt.Println(" [1] Account Features")
 		fmt.Println(" [2] x")
 		fmt.Println(" [9] Logout")
 		// Read User Input into outerOption
@@ -259,7 +195,7 @@ admin:
 		switch adminOption {
 		case 1:
 			// Retrive All Account Data
-			resp, err := http.Get("http://localhost:3042/api/v1/account")
+			resp, err := http.Get(accountAPI + "/api/v1/account")
 			if err != nil {
 				fmt.Println("Error! The Program Was Unable to Retrieve the Account Data. Do Try Again!")
 				continue
@@ -310,9 +246,9 @@ admin:
 
 				} else {
 					client := &http.Client{}
-					if req, err := http.NewRequest("DELETE", "http://localhost:3042/api/v1/account/"+userID, nil); err == nil {
+					if req, err := http.NewRequest("DELETE", accountAPI+"/api/v1/account/"+userID, nil); err == nil {
 						if _, err := client.Do(req); err == nil {
-							fmt.Print("\nSuccessfully Deleted " + selectedAccount.FirstName + " " + selectedAccount.LastName + " [" + userID + "]!\n\n")
+							fmt.Print("\n[Account ", selectedAccount.FirstName+" "+selectedAccount.LastName, " Deleted Successfully!]\n")
 							continue
 						}
 					}
@@ -336,17 +272,223 @@ admin:
 }
 
 func AccountFeatures(aId string, a Account) {
-	fmt.Print("\n")
-	fmt.Println(strings.Repeat("=", 10))
-	fmt.Println("XPAL Portal - Account Details")
-	fmt.Println(strings.Repeat("=", 10))
+account:
+	for {
+		fmt.Print("\n")
+		fmt.Println(strings.Repeat("=", 10))
+		fmt.Println("XPAL Portal - Account Features")
+		fmt.Println(strings.Repeat("=", 10))
+		fmt.Println(" [1] View Account Details")
+		fmt.Println(" [2] Edit Account Details")
+		fmt.Println(" [9] Back")
+		// Read User Input
+		reader := bufio.NewReader(os.Stdin)
+		fmt.Print("\nEnter Selection: ")
+		userInput, _ := reader.ReadString('\n')
+		accountOption, _ := strconv.Atoi(strings.TrimSpace(userInput))
+		fmt.Print("\n")
 
-	fmt.Print("\nAccount ID: " + aId)
-	fmt.Print("\nFirst Name: " + a.FirstName)
-	fmt.Print("\nLast Name: " + a.LastName)
-	fmt.Print("\nEmail: " + a.Email)
+		// Option Actions
+		switch accountOption {
+		case 1:
+			fmt.Print("\n")
+			fmt.Println(strings.Repeat("=", 10))
+			fmt.Println("XPAL Portal - View Account Details")
+			fmt.Println(strings.Repeat("=", 10))
 
-	// Wait for Keypress
-	fmt.Println("\n\nPress Any Key to Continue...")
-	fmt.Scanln()
+			fmt.Print("\nAccount ID: " + aId)
+			fmt.Print("\nFirst Name: " + a.FirstName)
+			fmt.Print("\nLast Name: " + a.LastName)
+			fmt.Print("\nEmail: " + a.Email)
+
+			// Wait for Keypress
+			fmt.Println("\n\nPress Any Key to Continue...")
+			fmt.Scanln()
+
+		case 2:
+		edit:
+			for {
+				fmt.Println(strings.Repeat("=", 10))
+				fmt.Println("XPAL Portal - Edit Account Details")
+				fmt.Println(strings.Repeat("=", 10))
+
+				// Account First Name
+				fmt.Print(" Enter New First Name: ")
+				inputString, _ := reader.ReadString('\n')
+				a.FirstName = strings.TrimSpace(inputString)
+
+				// Account Last Name
+				fmt.Print(" Enter New Last Name: ")
+				inputString, _ = reader.ReadString('\n')
+				a.LastName = strings.TrimSpace(inputString)
+
+				// Account Email
+				fmt.Print(" Enter New Email: ")
+				inputString, _ = reader.ReadString('\n')
+				a.Email = strings.TrimSpace(inputString)
+
+				// Convert the Account Details into JSON
+				jsonBody, _ := json.Marshal(a)
+
+				client := &http.Client{}
+				if req, err := http.NewRequest("PUT", accountAPI+"/api/v1/account/"+aId, bytes.NewBuffer(jsonBody)); err == nil {
+					if _, err := client.Do(req); err == nil {
+						fmt.Print("\n[Account ", a.FirstName+" "+a.LastName, " Updated Successfully!]\n")
+						break edit
+					} else {
+						fmt.Println("\nError! Your Account Details Could Not Be Changed. Please Try Again.")
+						break edit
+					}
+				}
+			}
+
+		case 9:
+			break account
+
+		default: // If Any Other Key Was Pressed
+			fmt.Println("~~ Invalid Input ~~")
+		}
+	}
+}
+
+func Create() {
+create:
+	for {
+		fmt.Print("\n")
+		fmt.Println(strings.Repeat("=", 10))
+		fmt.Println("XPAL Signup")
+		fmt.Println(strings.Repeat("=", 10))
+
+		newAccount := Account{}
+
+		// Account ID
+		reader := bufio.NewReader(os.Stdin)
+		fmt.Print(" Enter UserID: ")
+		inputtedUserID, _ := reader.ReadString('\n')
+		inputtedUserID = strings.ToUpper(strings.TrimSpace(inputtedUserID))
+
+		// Account Password
+		fmt.Print(" Enter Password: ")
+		hiddenPass, err := term.ReadPassword(int(syscall.Stdin))
+		if err != nil {
+			os.Exit(1)
+		}
+		newAccount.Password = string(hiddenPass)
+		fmt.Print("\n\n")
+
+		// Account First Name
+		fmt.Print(" Enter First Name: ")
+		inputString, _ := reader.ReadString('\n')
+		newAccount.FirstName = strings.TrimSpace(inputString)
+
+		// Account Last Name
+		fmt.Print(" Enter Last Name: ")
+		inputString, _ = reader.ReadString('\n')
+		newAccount.LastName = strings.TrimSpace(inputString)
+
+		// Account Email
+		fmt.Print(" Enter Email: ")
+		inputString, _ = reader.ReadString('\n')
+		newAccount.Email = strings.TrimSpace(inputString)
+
+		// Convert the Account Details into JSON
+		jsonBody, _ := json.Marshal(newAccount)
+
+		// Post Account Data to Accounts.go API to create new Account in the Database
+		client := &http.Client{}
+		if req, err := http.NewRequest("POST", accountAPI+"/api/v1/account/"+inputtedUserID, bytes.NewBuffer(jsonBody)); err == nil {
+			if _, err := client.Do(req); err == nil {
+				fmt.Print("\n[Account ", newAccount.FirstName+" "+newAccount.LastName, " Created Successfully!]\n\n")
+
+				fmt.Print("Would you like to login as " + inputtedUserID + "? (Y/n): ")
+				inputString, _ = reader.ReadString('\n')
+				inputString = strings.ToUpper(strings.TrimSpace(inputString))
+
+				if inputString == "Y" || inputString == "YES" {
+					// Enter Portal w/ Details
+					Portal(inputtedUserID, newAccount)
+					break create
+				} else {
+					break create
+				}
+
+			} else {
+				fmt.Println("\nError! Your Account Could Not Be Created. Please Try Again.")
+				continue
+			}
+		}
+	}
+}
+
+func ResetPassword() {
+reset:
+	for {
+		fmt.Print("\n")
+		fmt.Println(strings.Repeat("=", 10))
+		fmt.Println("XPAL Reset Password")
+		fmt.Println(strings.Repeat("=", 10))
+
+		// Prompt User for Login Credentials
+		reader := bufio.NewReader(os.Stdin)
+		fmt.Print(" Enter Account Email: ")
+		inputtedEmail, _ := reader.ReadString('\n')
+		inputtedEmail = strings.TrimSpace(inputtedEmail)
+		fmt.Print(" Enter New Password: ")
+		hiddenPass, err := term.ReadPassword(int(syscall.Stdin))
+		if err != nil {
+			os.Exit(1)
+		}
+		inputtedPassword := string(hiddenPass)
+		fmt.Print("\n")
+
+		// Retrive All Account Data
+		resp, err := http.Get(accountAPI + "/api/v1/account")
+		if err != nil {
+			fmt.Println("Error! The Program Was Unable to Retrieve the Account Data. Do Try Again!")
+			break reset
+		}
+		body, err := ioutil.ReadAll(resp.Body)
+		if err != nil {
+			log.Fatalln(err)
+		}
+		json.Unmarshal([]byte(body), &account_list)
+
+		// Check If Program Retrieved Account List with No Records
+		if len(account_list) != 0 {
+			emailExistsFlag := false
+			updateAccount := Account{}
+			for key, element := range account_list["Accounts"] {
+				if element.Email == inputtedEmail && key != "ADMIN" {
+					emailExistsFlag = true
+					updateAccount = element
+					updateAccount.Password = inputtedPassword
+
+					// Convert the Account Details into JSON
+					jsonBody, _ := json.Marshal(updateAccount)
+
+					// Post Account Data to Account.go API to create new Account in the Database
+					client := &http.Client{}
+					if req, err := http.NewRequest("PUT", accountAPI+"/api/v1/account/"+key, bytes.NewBuffer(jsonBody)); err == nil {
+						if _, err := client.Do(req); err == nil {
+							fmt.Print("\n[Account ", updateAccount.FirstName+" "+updateAccount.LastName, "'s Password Updated Successfully!]\n")
+							break reset
+						} else {
+							fmt.Println("\nError! Your Password Could Not Be Changed. Please Try Again.")
+							break reset
+						}
+					}
+				}
+			}
+
+			if !emailExistsFlag {
+				fmt.Println("\nThe Email Does Not Exist. Please Try Again...")
+				fmt.Scanln()
+				break reset
+			}
+
+		} else {
+			fmt.Println("\nThere are Currently No Accounts! Do Create an Account or Contact Support.")
+			break reset
+		}
+	}
 }
