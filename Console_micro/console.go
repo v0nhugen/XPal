@@ -105,6 +105,7 @@ login:
 			logInAccount, exists := account_list["Accounts"][inputtedUserID]
 			if exists && inputtedPassword == logInAccount.Password {
 				// Enter Portal w/ Details
+				fmt.Print("\n")
 				Portal(inputtedUserID, logInAccount)
 				break login
 
@@ -134,7 +135,6 @@ login:
 func Portal(aId string, a Account) {
 portal:
 	for {
-		fmt.Print("\n")
 		fmt.Println(strings.Repeat("=", 10))
 		fmt.Println("XPAL Portal")
 		fmt.Println(strings.Repeat("=", 10))
@@ -142,8 +142,12 @@ portal:
 		if aId == "ADMIN" {
 			fmt.Println(" [0] Admin Features")
 		}
-		fmt.Println(" [1] Account Features")
-		fmt.Println(" [2] x")
+		fmt.Println(" [1] Account Details")
+		fmt.Println(" [2] Make Payment")
+		fmt.Println(" [3] Facility Booking")
+		fmt.Println(" [4] Order Food")
+		fmt.Println(" [5] Academic Profile")
+		fmt.Println(" [6] View Timetable")
 		fmt.Println(" [9] Logout")
 		// Read User Input into outerOption
 		reader := bufio.NewReader(os.Stdin)
@@ -164,12 +168,281 @@ portal:
 			AccountFeatures(aId, a)
 
 		case 2:
+			PaymentFeatures(aId, a)
+
+		case 3:
+			FacilityFeatures(aId, a)
+
+		case 4:
+			OrderingFeatures(aId, a)
+
+		case 5:
+			AcademicFeatures(aId, a)
+
+		case 6:
+			AcademicFeatures(aId, a)
 
 		case 9:
 			break portal
 
 		default: // If Any Other Key Was Pressed
 			fmt.Println("~~ Invalid Input ~~")
+		}
+	}
+}
+
+// Keane
+func AccountFeatures(aId string, a Account) {
+account:
+	for {
+		fmt.Print("\n")
+		fmt.Println(strings.Repeat("=", 10))
+		fmt.Println("XPAL Portal - Account Features")
+		fmt.Println(strings.Repeat("=", 10))
+		fmt.Println(" [1] View Account Details")
+		fmt.Println(" [2] Edit Account Details")
+		fmt.Println(" [9] Back")
+		// Read User Input
+		reader := bufio.NewReader(os.Stdin)
+		fmt.Print("\nEnter Selection: ")
+		userInput, _ := reader.ReadString('\n')
+		accountOption, _ := strconv.Atoi(strings.TrimSpace(userInput))
+		fmt.Print("\n")
+
+		// Option Actions
+		switch accountOption {
+		case 1:
+			fmt.Print("\n")
+			fmt.Println(strings.Repeat("=", 10))
+			fmt.Println("XPAL Portal - View Account Details")
+			fmt.Println(strings.Repeat("=", 10))
+
+			fmt.Print("\nAccount ID: " + aId)
+			fmt.Print("\nFirst Name: " + a.FirstName)
+			fmt.Print("\nLast Name: " + a.LastName)
+			fmt.Print("\nEmail: " + a.Email)
+
+			// Wait for Keypress
+			fmt.Println("\n\nPress Any Key to Continue...")
+			fmt.Scanln()
+
+		case 2:
+		edit:
+			for {
+				fmt.Println(strings.Repeat("=", 10))
+				fmt.Println("XPAL Portal - Edit Account Details")
+				fmt.Println(strings.Repeat("=", 10))
+
+				// Account First Name
+				fmt.Print(" Enter New First Name: ")
+				inputString, _ := reader.ReadString('\n')
+				a.FirstName = strings.TrimSpace(inputString)
+
+				// Account Last Name
+				fmt.Print(" Enter New Last Name: ")
+				inputString, _ = reader.ReadString('\n')
+				a.LastName = strings.TrimSpace(inputString)
+
+				// Account Email
+				fmt.Print(" Enter New Email: ")
+				inputString, _ = reader.ReadString('\n')
+				a.Email = strings.TrimSpace(inputString)
+
+				// Convert the Account Details into JSON
+				jsonBody, _ := json.Marshal(a)
+
+				client := &http.Client{}
+				if req, err := http.NewRequest("PUT", accountAPI+"/api/v1/account/"+aId, bytes.NewBuffer(jsonBody)); err == nil {
+					if _, err := client.Do(req); err == nil {
+						fmt.Print("\n[Account ", a.FirstName+" "+a.LastName, " Updated Successfully!]\n")
+						break edit
+					} else {
+						fmt.Println("\nError! Your Account Details Could Not Be Changed. Please Try Again.")
+						break edit
+					}
+				}
+			}
+
+		case 9:
+			break account
+
+		default: // If Any Other Key Was Pressed
+			fmt.Print("\n~~ Invalid Input ~~\n")
+
+		}
+	}
+}
+
+// Wai Keat
+func PaymentFeatures(aId string, a Account) {
+payment:
+	for {
+		fmt.Print("\n")
+		fmt.Println(strings.Repeat("=", 10))
+		fmt.Println("XPAL Portal - Payment Features")
+		fmt.Println(strings.Repeat("=", 10))
+		fmt.Println(" [1] x")
+		fmt.Println(" [2] x")
+		fmt.Println(" [9] Back")
+
+		// Read User Input
+		reader := bufio.NewReader(os.Stdin)
+		fmt.Print("\nEnter Selection: ")
+		userInput, _ := reader.ReadString('\n')
+		paymentOption, _ := strconv.Atoi(strings.TrimSpace(userInput))
+		fmt.Print("\n")
+
+		// Option Actions
+		switch paymentOption {
+		case 1:
+
+		case 2:
+
+		case 9:
+			break payment
+
+		default: // If Any Other Key Was Pressed
+			fmt.Print("\n~~ Invalid Input ~~\n")
+
+		}
+	}
+}
+
+// Marcus
+func FacilityFeatures(aId string, a Account) {
+facility:
+	for {
+		fmt.Print("\n")
+		fmt.Println(strings.Repeat("=", 10))
+		fmt.Println("XPAL Portal - Facility Features")
+		fmt.Println(strings.Repeat("=", 10))
+		fmt.Println(" [1] x")
+		fmt.Println(" [2] x")
+		fmt.Println(" [9] Back")
+
+		// Read User Input
+		reader := bufio.NewReader(os.Stdin)
+		fmt.Print("\nEnter Selection: ")
+		userInput, _ := reader.ReadString('\n')
+		facilityOption, _ := strconv.Atoi(strings.TrimSpace(userInput))
+		fmt.Print("\n")
+
+		// Option Actions
+		switch facilityOption {
+		case 1:
+
+		case 2:
+
+		case 9:
+			break facility
+
+		default: // If Any Other Key Was Pressed
+			fmt.Print("\n~~ Invalid Input ~~\n")
+
+		}
+	}
+}
+
+// Mahshuk
+func OrderingFeatures(aId string, a Account) {
+order:
+	for {
+		fmt.Print("\n")
+		fmt.Println(strings.Repeat("=", 10))
+		fmt.Println("XPAL Portal - Ordering Features")
+		fmt.Println(strings.Repeat("=", 10))
+		fmt.Println(" [1] x")
+		fmt.Println(" [2] x")
+		fmt.Println(" [9] Back")
+
+		// Read User Input
+		reader := bufio.NewReader(os.Stdin)
+		fmt.Print("\nEnter Selection: ")
+		userInput, _ := reader.ReadString('\n')
+		orderingOption, _ := strconv.Atoi(strings.TrimSpace(userInput))
+		fmt.Print("\n")
+
+		// Option Actions
+		switch orderingOption {
+		case 1:
+
+		case 2:
+
+		case 9:
+			break order
+
+		default: // If Any Other Key Was Pressed
+			fmt.Print("\n~~ Invalid Input ~~\n")
+
+		}
+	}
+}
+
+// Boon Chong
+func AcademicFeatures(aId string, a Account) {
+academic:
+	for {
+		fmt.Print("\n")
+		fmt.Println(strings.Repeat("=", 10))
+		fmt.Println("XPAL Portal - Academic Features")
+		fmt.Println(strings.Repeat("=", 10))
+		fmt.Println(" [1] x")
+		fmt.Println(" [2] x")
+		fmt.Println(" [9] Back")
+
+		// Read User Input
+		reader := bufio.NewReader(os.Stdin)
+		fmt.Print("\nEnter Selection: ")
+		userInput, _ := reader.ReadString('\n')
+		academicOption, _ := strconv.Atoi(strings.TrimSpace(userInput))
+		fmt.Print("\n")
+
+		// Option Actions
+		switch academicOption {
+		case 1:
+
+		case 2:
+
+		case 9:
+			break academic
+
+		default: // If Any Other Key Was Pressed
+			fmt.Print("\n~~ Invalid Input ~~\n")
+
+		}
+	}
+}
+
+// Louwen
+func TimetableFeatures(aId string, a Account) {
+timetable:
+	for {
+		fmt.Print("\n")
+		fmt.Println(strings.Repeat("=", 10))
+		fmt.Println("XPAL Portal - Timetable Features")
+		fmt.Println(strings.Repeat("=", 10))
+		fmt.Println(" [1] x")
+		fmt.Println(" [2] x")
+		fmt.Println(" [9] Back")
+
+		// Read User Input
+		reader := bufio.NewReader(os.Stdin)
+		fmt.Print("\nEnter Selection: ")
+		userInput, _ := reader.ReadString('\n')
+		timetableOption, _ := strconv.Atoi(strings.TrimSpace(userInput))
+		fmt.Print("\n")
+
+		// Option Actions
+		switch timetableOption {
+		case 1:
+
+		case 2:
+
+		case 9:
+			break timetable
+
+		default: // If Any Other Key Was Pressed
+			fmt.Print("\n~~ Invalid Input ~~\n")
 		}
 	}
 }
@@ -271,86 +544,6 @@ admin:
 	}
 }
 
-func AccountFeatures(aId string, a Account) {
-account:
-	for {
-		fmt.Print("\n")
-		fmt.Println(strings.Repeat("=", 10))
-		fmt.Println("XPAL Portal - Account Features")
-		fmt.Println(strings.Repeat("=", 10))
-		fmt.Println(" [1] View Account Details")
-		fmt.Println(" [2] Edit Account Details")
-		fmt.Println(" [9] Back")
-		// Read User Input
-		reader := bufio.NewReader(os.Stdin)
-		fmt.Print("\nEnter Selection: ")
-		userInput, _ := reader.ReadString('\n')
-		accountOption, _ := strconv.Atoi(strings.TrimSpace(userInput))
-		fmt.Print("\n")
-
-		// Option Actions
-		switch accountOption {
-		case 1:
-			fmt.Print("\n")
-			fmt.Println(strings.Repeat("=", 10))
-			fmt.Println("XPAL Portal - View Account Details")
-			fmt.Println(strings.Repeat("=", 10))
-
-			fmt.Print("\nAccount ID: " + aId)
-			fmt.Print("\nFirst Name: " + a.FirstName)
-			fmt.Print("\nLast Name: " + a.LastName)
-			fmt.Print("\nEmail: " + a.Email)
-
-			// Wait for Keypress
-			fmt.Println("\n\nPress Any Key to Continue...")
-			fmt.Scanln()
-
-		case 2:
-		edit:
-			for {
-				fmt.Println(strings.Repeat("=", 10))
-				fmt.Println("XPAL Portal - Edit Account Details")
-				fmt.Println(strings.Repeat("=", 10))
-
-				// Account First Name
-				fmt.Print(" Enter New First Name: ")
-				inputString, _ := reader.ReadString('\n')
-				a.FirstName = strings.TrimSpace(inputString)
-
-				// Account Last Name
-				fmt.Print(" Enter New Last Name: ")
-				inputString, _ = reader.ReadString('\n')
-				a.LastName = strings.TrimSpace(inputString)
-
-				// Account Email
-				fmt.Print(" Enter New Email: ")
-				inputString, _ = reader.ReadString('\n')
-				a.Email = strings.TrimSpace(inputString)
-
-				// Convert the Account Details into JSON
-				jsonBody, _ := json.Marshal(a)
-
-				client := &http.Client{}
-				if req, err := http.NewRequest("PUT", accountAPI+"/api/v1/account/"+aId, bytes.NewBuffer(jsonBody)); err == nil {
-					if _, err := client.Do(req); err == nil {
-						fmt.Print("\n[Account ", a.FirstName+" "+a.LastName, " Updated Successfully!]\n")
-						break edit
-					} else {
-						fmt.Println("\nError! Your Account Details Could Not Be Changed. Please Try Again.")
-						break edit
-					}
-				}
-			}
-
-		case 9:
-			break account
-
-		default: // If Any Other Key Was Pressed
-			fmt.Println("~~ Invalid Input ~~")
-		}
-	}
-}
-
 func Create() {
 create:
 	for {
@@ -406,6 +599,7 @@ create:
 
 				if inputString == "Y" || inputString == "YES" {
 					// Enter Portal w/ Details
+					fmt.Print("\n")
 					Portal(inputtedUserID, newAccount)
 					break create
 				} else {
