@@ -88,7 +88,6 @@
                 var account = JSON.parse(this.response);
                 if (request.status === 202) {
                     if(password === account.Password) {
-                        alert("LOGIN");
                         window.location.href = "portal.html";
                     } else {
                         alert("Incorrect Password!");

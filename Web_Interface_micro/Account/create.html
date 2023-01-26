@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XPAL Create Account</title>
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"></script>
+  <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"></script>
+</head>
+<body>
+    <nav class="navbar navbar-expand-md bg-primary navbar-dark">
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#publicNavbar">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="publicNavbar">
+            <ul class="navbar-nav mr-auto">
+                <li class="nav-item">
+                    <div class="navbar-brand text-white text-lg">XPAL: Empowering Students</div>
+                </li>
+            </ul>
+            <ul class="navbar-nav ml-auto">
+                <li class="nav-item">
+                    <a class="nav-link text-white" href="index.html">Log In</a>
+                </li>
+            </ul>
+        </div>
+    </nav> 
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-10">
+                <div class="card mt-5">
+                    <div class="card-body">
+                        <h2 class="text-center">XPAL Portal: Create Account</h2>
+                        <hr class="mb-4">
+                        <form onsubmit="return createForm()">
+                            <div class="row justify-content-center">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="txtLoginID">User ID:</label>
+                                        <input class="form-control rounded-pill" type="text" placeholder="UserID" name="txtLoginID" id="txtLoginID" required />
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row justify-content-center">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="txtFirstName">First Name:</label>
+                                        <input class="form-control rounded-pill" type="text" placeholder="First Name" name="txtFirstName" id="txtFirstName" required />
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row justify-content-center">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="txtLastName">Last Name:</label>
+                                        <input class="form-control rounded-pill" type="text" placeholder="Last Name" name="txtLastName" id="txtLastName" required />
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row justify-content-center">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="txtEmail">Email:</label>
+                                        <input class="form-control rounded-pill" type="text" placeholder="Email" name="txtEmail" id="txtEmail" required />
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row justify-content-center">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="txtPassword">Password:</label>
+                                        <input class="form-control rounded-pill" placeholder="Password" type="password" name="txtPassword" id="txtPassword" required />
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row justify-content-center">
+                                <div class="col-md-2 mt-3">
+                                    <button class="btn btn-primary btn-block">Create</button>
+                                </div>
+                                <div class="col-md-2 mt-3">
+                                    <a class="btn btn-danger btn-block" href="/index.html">Back</a>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                <div class="row justify-content-center">
+                    <span class="mt-4 text-success" id="message"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        function createForm() {
+            var request = new XMLHttpRequest()
+
+            var messageArea = document.getElementById("message")
+            const userid = document.getElementById("txtLoginID").value
+            const firstName = document.getElementById("txtFirstName").value
+            const lastName = document.getElementById("txtLastName").value
+            const email = document.getElementById("txtEmail").value
+            const password = document.getElementById("txtPassword").value
+
+            request.open("POST", "http://localhost:3042/api/v1/account/"+ userid)
+
+            const json = {
+            "FirstName": firstName,
+            "LastName": lastName,
+            "Email": email,
+            "Password": password,
+            }
+
+            request.onload = function () {     
+                if (request.status === 202) {
+                    messageArea.innerHTML = userid+ "'s Account Created Successfully!"
+                } else if (request.status === 409) {
+                    alert("Account ID Already in Use! Please Try Again");
+                } else {
+                    alert("Unable to Create Account! Please Contact Support.");
+                }
+            }
+
+            request.send(JSON.stringify(json))
+            return false
+        }   
+    </script>
+</body>
+</html>
