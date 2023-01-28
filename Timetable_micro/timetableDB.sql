@@ -17,4 +17,5 @@ INSERT INTO Timeslot (ID, module_code, slotDay, classNumber, module_name, classT
 INSERT INTO ModulesTaken (ID, accountID, module_code, module_name, classNumber) VALUES("1", "S10202630", "DUX", "Design User Experience", "D03");
 INSERT INTO ModulesTaken (ID, accountID, module_code, module_name, classNumber) VALUES("2", "S10202630", "PCG", "Pastoral Care", "IT01");
 INSERT INTO ModulesTaken (ID, accountID, module_code, module_name, classNumber) VALUES("3", "S10202630", "CCL", "Connecting with Communities - Local", "CCL01");
-INSERT INTO ModulesTaken (ID, accountID, module_code, module_name, classNumber) VALUES("4", "S10202630", "SM", "Complete Tutorials", "D03");
+INSERT INTO ModulesTaken (ID, accountID, module_code, module_name, classNumber) VALUES("4", "S10202630", "SM", "Complete Tutorials", "IT01");
+INSERT INTO ModulesTaken (ID, accountID, module_code, module_name, classNumber) VALUES("5", "S98765432", "CCL", "Connecting with Communities - Local", "CCL01");

@@ -33,6 +33,8 @@ func main() {
 	// Get/Add/Update Specific Account, function either retrieves, creates or updates a Account based on method.
 	router.HandleFunc("/api/v1/account/{accountid}", account).Methods("GET", "POST", "PUT", "DELETE")
 
+	router.HandleFunc("/api/v1/password/{accountid}/{password}", passwordUpdate)
+
 	fmt.Println("Listening at port 3042")
 	log.Fatal(http.ListenAndServe(":3042", router)) //Port 3042 will be used for the Account API
 }
@@ -110,12 +112,17 @@ func account(w http.ResponseWriter, r *http.Request) {
 		} else if r.Method == "DELETE" {
 			w.WriteHeader(http.StatusNotFound)
 			fmt.Fprintf(w, "Error! Account Missing. Please Contact Our Staff at 91234567.")
+
+		} else if r.Method == "GET" {
+			w.WriteHeader(http.StatusNotFound)
+			fmt.Fprintf(w, "Error! Account Missing. Please Contact Our Staff at 91234567.")
 		}
 
 	} else if exists { // Check If account Details Exists in DB
 		if r.Method == "GET" { // If account Data is Being Called
 			// Print the specified account details retrieved from the map
 			data, _ := json.Marshal(accountDetails)
+			w.WriteHeader(http.StatusAccepted)
 			fmt.Fprintf(w, "%s\n", data)
 
 		} else if r.Method == "POST" { // If New account is Being Created but ID already exists in the DB
@@ -151,6 +158,43 @@ func account(w http.ResponseWriter, r *http.Request) {
 		w.WriteHeader(http.StatusNotFound) // Error 404
 		// account ID Does Not Exist
 		fmt.Fprintf(w, "Oops! You seem to have encountered an error. Please Contact Our Staff at 91234567.")
+	}
+}
+
+func passwordUpdate(w http.ResponseWriter, r *http.Request) {
+	w.Header().Set("Content-type", "application/json")
+
+	// Connect to the ETIASG1 Database
+	db, err := sql.Open("mysql", "user:password@tcp(127.0.0.1:3306)/ETIASG2_Account")
+	if err != nil {
+		db.Close()
+		panic(err.Error())
+	}
+	defer db.Close()
+
+	// Retrieve the List of accounts in DB & Update Map
+	RetreiveAccounts(db)
+
+	// Get Params & Check if account Exists
+	params := mux.Vars(r)
+	// Retrieves the accountid specified in the API Endpoint which will be used to either Get, Post or Put.
+	accountValue = params["accountid"]
+	newPass := params["password"]
+
+	// Check if account ID in passengerValue Exists in Map
+	inputAccount, exists := account_list[accountValue]
+
+	if exists {
+		// Update the DB
+		_, err := db.Exec("UPDATE Account SET FirstName=?, LastName=?, Email=?, Password=? WHERE accountID=?", inputAccount.FirstName, inputAccount.LastName, inputAccount.Email, newPass, accountValue)
+		if err != nil {
+			panic(err.Error())
+		}
+		// Update Map
+		account_list[accountValue] = inputAccount
+
+		w.WriteHeader(http.StatusAccepted)
+		fmt.Fprintf(w, "Profile Update Successful!")
 	}
 }
 
