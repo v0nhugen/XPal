@@ -25,7 +25,10 @@
             </ul>
             <ul class="navbar-nav ml-auto">
                 <li class="nav-item">
-                    <a class="nav-link text-white ml-2" href="">Account</a>
+                    <a class="nav-link text-white ml-2" href="portal.html">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-white ml-2" href="Account/account.html">Account</a>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link text-white ml-2" href="">Academics</a>
@@ -59,7 +62,7 @@
                         <div class="container-fluid" id="icons-box">
                             <div class="row d-flex justify-content-center">
                                 <div class="col-3 mt-3">
-                                    <a href="#">
+                                    <a href="Account/account.html">
                                         <div class="card rounded-square mx-auto title-blue-rect" style="width: 100%;">
                                             <div class="card-body">
                                                 <h4 class="card-title text-center font-lg">Account</h4>
@@ -125,7 +128,7 @@
                     </div>
                 </div>
                 <div class="row justify-content-center">
-                    <span class="mt-4 text-success" id="message"></span>
+                    <span class="mt-4" id="message"></span>
                 </div>
             </div>
         </div>
@@ -135,6 +138,7 @@
             accountKey = localStorage.accountKey
             var content = document.getElementById("cT")
             var contentAdmin = document.getElementById("cTA")
+            var message = document.getElementById("message")
 
             if (accountKey == "admin"){
                 content.innerHTML = ""
@@ -143,6 +147,8 @@
                 content.innerHTML = "XPAL Portal: Home"
                 contentAdmin.innerText = ""
             }
+
+            message.innerText = "Currently Logged In As " + accountKey + "!"
         }
         function logOut() {
             localStorage.removeItem("accountKey");

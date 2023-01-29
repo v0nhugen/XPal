@@ -7,7 +7,6 @@ import (
 	"io/ioutil"
 	"log"
 	"net/http"
-	"strings"
 
 	_ "github.com/go-sql-driver/mysql"
 	"github.com/gorilla/mux"
@@ -92,7 +91,7 @@ func account(w http.ResponseWriter, r *http.Request) {
 	if !exists { // Check If account Details Does Not Exist in Map
 		if r.Method == "POST" { // If New account is Being Created
 			// Insert Into DB (accountValue Will Be Randomly Generated in the Console Application)
-			_, err := db.Exec("INSERT INTO Account (AccountID, FirstName, LastName, Email, Password) values(?, ?, ?, ?, ?)", strings.ToUpper(accountValue), inputAccount.FirstName, inputAccount.LastName, inputAccount.Email, inputAccount.Password)
+			_, err := db.Exec("INSERT INTO Account (AccountID, FirstName, LastName, Email, Password) values(?, ?, ?, ?, ?)", accountValue, inputAccount.FirstName, inputAccount.LastName, inputAccount.Email, inputAccount.Password)
 			if err != nil {
 				panic(err.Error())
 			}
@@ -132,7 +131,7 @@ func account(w http.ResponseWriter, r *http.Request) {
 
 		} else if r.Method == "PUT" { // If account is Being Updated
 			// Update the DB
-			_, err := db.Exec("UPDATE Account SET FirstName=?, LastName=?, Email=?, Password=? WHERE accountID=?", inputAccount.FirstName, inputAccount.LastName, inputAccount.Email, inputAccount.Password, accountValue)
+			_, err := db.Exec("UPDATE Account SET FirstName=?, LastName=?, Email=?, Password=? WHERE AccountID=?", inputAccount.FirstName, inputAccount.LastName, inputAccount.Email, inputAccount.Password, accountValue)
 			if err != nil {
 				panic(err.Error())
 			}
