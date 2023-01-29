@@ -60,7 +60,7 @@
                         <h2 class="text-center text-warning font-weight-bold" id="cTA"></h2>
                         <hr class="mb-4">
                     </div>
-                    <div class="container-fluid mb-5">
+                    <div class="container-fluid mb-5" id="contentBox">
                         <div class="row justify-content-center">
                             <div class="col-md-6">
                                 <div class="card">
@@ -68,7 +68,7 @@
                                         <h4 class="text-center">⚙️ Account Details</h4>
                                         <hr class="mb-3">
                                         <div class="ml-3 mb-4">
-                                            <h5>Student ID:</h5>
+                                            <h5>Account ID:</h5>
                                             <span id="accountKey" class="lead"></span>
                                             <h5 class="mt-4">First Name:</h5>
                                             <span id="fName" class="lead"></span>
@@ -86,48 +86,24 @@
                             <div class="col-md-6">
                                 <div class="card">
                                     <div class="card-body">
-                                        <h4 class="text-center">✏️ Edit Details</h4>
+                                        <h4 class="text-center">🗑️ Delete Account</h4>
                                         <hr class="mb-3">
-                                        <form onsubmit="return changeDetails()">
+                                        <form onsubmit="return deleteAccount()">
                                             <div class="row justify-content-center">
                                                 <div class="col-md-9">
                                                     <div class="form-group">
-                                                        <label for="txtFirstName" class="h5">Enter New Details:</label>
-                                                        <input class="form-control rounded-pill" type="text" placeholder="First Name" name="txtFirstName" id="txtFirstName" required />
+                                                        <select class="custom-select" name="selection" id="selection">
+                                                            <option selected>Select Account</option>
+                                                        </select>
                                                     </div>
                                                 </div>
                                             </div>
-                
-                                            <div class="row justify-content-center">
-                                                <div class="col-md-9">
-                                                    <div class="form-group">
-                                                        <label hidden for="txtLastName"></label>
-                                                        <input class="form-control rounded-pill" type="text" placeholder="Last Name" name="txtLastName" id="txtLastName" required />
-                                                    </div>
-                                                </div>
-                                            </div>
-                
-                                            <div class="row justify-content-center">
-                                                <div class="col-md-9">
-                                                    <div class="form-group">
-                                                        <label hidden for="txtEmail"></label>
-                                                        <input class="form-control rounded-pill" type="text" placeholder="Email" name="txtEmail" id="txtEmail" required />
-                                                    </div>
-                                                </div>
-                                            </div>
-                
-                                            <div class="row justify-content-center">
-                                                <div class="col-md-9">
-                                                    <div class="form-group">
-                                                        <label for="txtPassword" class="h5 mt-3">Verify Password:</label>
-                                                        <input class="form-control rounded-pill" placeholder="Password" type="password" name="txtPassword" id="txtPassword" required />
-                                                    </div>
-                                                </div>
-                                            </div>
-                
                                             <div class="row justify-content-center">
                                                 <div class="col-md-3 mt-2">
-                                                    <button class="btn btn-primary btn-block font-weight-bold">Update</button>
+                                                    <a class="btn btn-primary btn-block font-weight-bold text-white" onclick="javascript:listAccounts()">Refresh</a>
+                                                </div>
+                                                <div class="col-md-3 mt-2">
+                                                    <button class="btn btn-danger btn-block font-weight-bold">Delete</button>
                                                 </div>
                                             </div>
                                         </form>
@@ -142,7 +118,7 @@
                 </div>
                 <div class="row justify-content-center">
                     <div class="col-md-2 mt-3">
-                        <a class="btn btn-danger btn-block" href="/portal.html">Back</a>
+                        <a class="btn btn-primary btn-block" href="/portal.html">Back</a>
                     </div>
                 </div>
             </div>
@@ -155,14 +131,90 @@
             var content = document.getElementById("cT")
             var contentAdmin = document.getElementById("cTA")
 
-            var accountContent = document.getElementById("accountContent")
+            var accountContent = document.getElementById("contentBox")
 
             if (accountKey == "admin"){
                 content.innerHTML = ""
                 contentAdmin.innerText = "🔑 XPAL Admin: Account 🔑"
+                listAccounts()
             } else {
                 content.innerHTML = "XPAL Portal: Account"
                 contentAdmin.innerText = ""
+
+                accountContent.innerHTML = "<div class=\"row justify-content-center\">"+
+                            "<div class=\"col-md-6\">"+
+                                "<div class=\"card\">"+
+                                    "<div class=\"card-body\">"+
+                                        "<h4 class=\"text-center\">⚙️ Account Details</h4>"+
+                                        "<hr class=\"mb-3\">"+
+                                        "<div class=\"ml-3 mb-4\">"+
+                                            "<h5>Student ID:</h5>"+
+                                            "<span id=\"accountKey\" class=\"lead\">"+"</span>"+
+                                            "<h5 class=\"mt-4\">First Name:</h5>"+
+                                            "<span id=\"fName\" class=\"lead\">"+"</span>"+
+                                            "<br>"+
+                                            "<h5 class=\"mt-4\">Last Name:</h5>"+
+                                            "<span id=\"lName\" class=\"lead\">"+"</span>"+
+                                            "<br>"+
+                                            "<h5 class=\"mt-4\">Email:</h5>"+
+                                            "<span id=\"email\" class=\"lead\">"+"</span>"+
+                                        "</div>"+
+                                        
+                                    "</div>"+
+                                "</div>"+
+                            "</div>"+
+                            "<div class=\"col-md-6\">"+
+                                "<div class=\"card\">"+
+                                    "<div class=\"card-body\">"+
+                                        "<h4 class=\"text-center\">✏️ Edit Details</h4>"+
+                                        "<hr class=\"mb-3\">"+
+                                        "<form onsubmit=\"return changeDetails()\">"+
+                                            "<div class=\"row justify-content-center\">"+
+                                                "<div class=\"col-md-9\">"+
+                                                    "<div class=\"form-group\">"+
+                                                        "<label for=\"txtFirstName\" class=\"h5\">Enter New Details:</label>"+
+                                                        "<input class=\"form-control rounded-pill\" type=\"text\" placeholder=\"First Name\" name=\"txtFirstName\" id=\"txtFirstName\" required />"+
+                                                    "</div>"+
+                                                "</div>"+
+                                            "</div>"+
+                
+                                            "<div class=\"row justify-content-center\">"+
+                                                "<div class=\"col-md-9\">"+
+                                                    "<div class=\"form-group\">"+
+                                                        "<label hidden for=\"txtLastName\">"+"</label>"+
+                                                        "<input class=\"form-control rounded-pill\" type=\"text\" placeholder=\"Last Name\" name=\"txtLastName\" id=\"txtLastName\" required />"+
+                                                    "</div>"+
+                                                "</div>"+
+                                            "</div>"+
+                
+                                            "<div class=\"row justify-content-center\">"+
+                                                "<div class=\"col-md-9\">"+
+                                                    "<div class=\"form-group\">"+
+                                                        "<label hidden for=\"txtEmail\">"+"</label>"+
+                                                        "<input class=\"form-control rounded-pill\" type=\"text\" placeholder=\"Email\" name=\"txtEmail\" id=\"txtEmail\" required />"+
+                                                    "</div>"+
+                                                "</div>"+
+                                            "</div>"+
+                
+                                            "<div class=\"row justify-content-center\">"+
+                                                "<div class=\"col-md-9\">"+
+                                                    "<div class=\"form-group\">"+
+                                                        "<label for=\"txtPassword\" class=\"h5 mt-3\">Verify Password:</label>"+
+                                                        "<input class=\"form-control rounded-pill\" placeholder=\"Password\" type=\"password\" name=\"txtPassword\" id=\"txtPassword\" required />"+
+                                                    "</div>"+
+                                                "</div>"+
+                                            "</div>"+
+                
+                                            "<div class=\"row justify-content-center\">"+
+                                                "<div class=\"col-md-3 mt-2\">"+
+                                                    "<button class=\"btn btn-warning btn-block font-weight-bold\">Update</button>"+
+                                                "</div>"+
+                                            "</div>"+
+                                        "</form>"+
+                                    "</div>"+
+                                "</div>"+
+                            "</div>"+
+                        "</div>"
             }
 
             accountDetails()
@@ -221,7 +273,6 @@
             "Password": inputPass,
             }
 
-
             request.onload = function () {     
                 if (request.status === 202) {
                     if (password == inputPass){
@@ -235,6 +286,51 @@
                 }
             }
             request.send(JSON.stringify(json))
+        }
+
+        function listAccounts(){
+            var request = new XMLHttpRequest()
+            var select = document.getElementById("selection");
+
+            request.open("GET", "http://localhost:3042/api/v1/account")
+            request.onload = function () {
+            var data = JSON.parse(this.response)
+            var keys = Object.keys(data.Accounts)
+            
+            select.innerHTML = "";
+
+            var accountList = []
+            keys.forEach((key, index) => {
+                accountString = key
+
+                if (accountString != "admin") {
+                    var insertOption = document.createElement("option");
+                    insertOption.textContent = accountString;
+                    insertOption.value = accountString;
+                    select.appendChild(insertOption);
+                }
+            })}
+
+            request.send()
+        }
+
+        function deleteAccount() {
+            var request = new XMLHttpRequest()
+
+            const userid = document.getElementById("selection").value
+
+            request.open("DELETE", "http://localhost:3042/api/v1/account/"+ userid)
+
+            request.onload = function () {     
+                if (request.status === 202) {
+                    alert("Account Deleted Successfully!");
+                } else if (request.status === 404) {
+                    alert("Account Cannot Be Found!");
+                }
+            }
+
+            request.send()
+            return false
         }
 
     </script>
