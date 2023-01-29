@@ -5,13 +5,14 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>XPAL Login</title>
+    <title>XPAL Home</title>
   <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
   <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"></script>
   <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"></script>
+  <link rel="stylesheet" type="text/css" href="src/style.css">
 </head>
-<body>
+<body onload="javascript:checkAccount()">
     <nav class="navbar navbar-expand-md bg-primary navbar-dark">
         <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#publicNavbar">
             <span class="navbar-toggler-icon"></span>
@@ -36,42 +37,116 @@
                     <a class="nav-link text-white ml-2" href="">Payment</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link text-white ml-2" href="">Booking</a>
+                    <a class="nav-link text-white ml-2" href="">Facility</a>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link text-white ml-2" href="">Ordering</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link text-white ml-4 btn btn-danger" href="/index.html">Sign Out</a>
+                    <a class="nav-link text-white ml-4 btn btn-danger" href="/index.html" onclick="logOut()">Sign Out</a>
                 </li>
             </ul>
         </div>
     </nav> 
-    
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-12">
+                <div class="card mt-5">
+                    <div class="card-body">
+                        <h2 class="text-center" id="cT"></h2>
+                        <h2 class="text-center text-warning font-weight-bold" id="cTA"></h2>
+                        <hr class="mb-4">
+                        <div class="container-fluid" id="icons-box">
+                            <div class="row d-flex justify-content-center">
+                                <div class="col-3 mt-3">
+                                    <a href="#">
+                                        <div class="card rounded-square mx-auto title-blue-rect" style="width: 100%;">
+                                            <div class="card-body">
+                                                <h4 class="card-title text-center font-lg">Account</h4>
+                                            </div>
+                                            <img src="src/images/account.png" class="rounded-square mb-3 mx-auto" width="120" alt="Account">
+                                        </div>
+                                    </a>
+                                </div>
+                                <div class="col-3 mt-3">
+                                    <a href="#">
+                                        <div class="card rounded-square mx-auto title-blue-rect" style="width: 100%;">
+                                            <div class="card-body">
+                                                <h4 class="card-title text-center font-lg">Academics</h4>
+                                            </div>
+                                            <img src="src/images/academics.png" class="rounded-square mb-3 mx-auto" width="120" alt="Academics">
+                                        </div>
+                                    </a>
+                                </div>
+                                <div class="col-3 mt-3">
+                                    <a href="#">
+                                        <div class="card rounded-square mx-auto title-blue-rect" style="width: 100%;">
+                                            <div class="card-body">
+                                                <h4 class="card-title text-center font-lg">Timetable</h4>
+                                            </div>
+                                            <img src="src/images/timetable.png" class="rounded-square mb-3 mx-auto" width="120" alt="Timetable">
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="row d-flex justify-content-center mb-4">
+                                <div class="col-3 mt-3">
+                                    <a href="#">
+                                        <div class="card rounded-square mx-auto title-blue-rect" style="width: 100%;">
+                                            <div class="card-body">
+                                                <h4 class="card-title text-center font-lg">Payment</h4>
+                                            </div>
+                                            <img src="src/images/payment.png" class="rounded-square mb-3 mx-auto" width="120" alt="Payment">
+                                        </div>
+                                    </a>
+                                </div>
+                                <div class="col-3 mt-3">
+                                    <a href="#">
+                                        <div class="card rounded-square mx-auto title-blue-rect" style="width: 100%;">
+                                            <div class="card-body">
+                                                <h4 class="card-title text-center font-lg">Facility</h4>
+                                            </div>
+                                            <img src="src/images/facility.png" class="rounded-square mb-3 mx-auto" width="120" alt="Facility">
+                                        </div>
+                                    </a>
+                                </div>
+                                <div class="col-3 mt-3">
+                                    <a href="#">
+                                        <div class="card rounded-square mx-auto title-blue-rect" style="width: 100%;">
+                                            <div class="card-body">
+                                                <h4 class="card-title text-center font-lg">Ordering</h4>
+                                            </div>
+                                            <img src="src/images/ordering.png" class="rounded-square mb-3 mx-auto" width="120" alt="Ordering">
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row justify-content-center">
+                    <span class="mt-4 text-success" id="message"></span>
+                </div>
+            </div>
+        </div>
+    </div>
     <script>
-        function validateForm() {
-            var request = new XMLHttpRequest()
+        function checkAccount(){
+            accountKey = localStorage.accountKey
+            var content = document.getElementById("cT")
+            var contentAdmin = document.getElementById("cTA")
 
-            const userid = document.getElementById("txtLoginID").value
-            const password = document.getElementById("txtPassword").value
-
-            request.open("GET", "http://localhost:3042/api/v1/account/"+ userid)
-            request.onload = function () {
-
-                var account = JSON.parse(this.response);
-                if (request.status === 202) {
-                    if(password === account.Password) {
-                        window.location.href = "portal.html";
-                    } else {
-                        alert("Incorrect Password!");
-                    }
-                } else {
-                    alert("Account does not exist!");
-                }
+            if (accountKey == "admin"){
+                content.innerHTML = ""
+                contentAdmin.innerText = "🔑 XPAL Admin: Home 🔑"
+            } else {
+                content.innerHTML = "XPAL Portal: Home"
+                contentAdmin.innerText = ""
             }
-            request.send()
-            return false
-        }   
+        }
+        function logOut() {
+            localStorage.removeItem("accountKey");
+        }
     </script>
 </body>
 </html>
