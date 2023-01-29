@@ -88,6 +88,9 @@
                 var account = JSON.parse(this.response);
                 if (request.status === 202) {
                     if(password === account.Password) {
+                        localStorage.removeItem("accountKey");
+                        localStorage.setItem("accountKey", userid);
+                        
                         window.location.href = "portal.html";
                     } else {
                         alert("Incorrect Password!");

@@ -110,10 +110,101 @@ func main() {
 
 	router := mux.NewRouter()
 	// router.HandleFunc("/api/v1/timetable", timetableFilter)
-	router.HandleFunc("/api/v1/timetable/{userID}", timetableFunc).Methods("GET")
-	router.HandleFunc("/api/v1/timetable/timeslot/{timeslotID}", timetableEdit).Methods("GET", "DELETE", "PUT", "POST")
+	router.HandleFunc("/api/v1/timetable", timetableFilter)
+	router.HandleFunc("/api/v1/timetable/timeslot/{userID}", timetableFunc).Methods("GET")
+	router.HandleFunc("/api/v1/timetable/{userID}/{timeslotID}", timetableEdit).Methods("PUT", "POST", "DELETE")
+
+	router.HandleFunc("/api/v1/electives", electivesFilter)
+	router.HandleFunc("/api/v1/electives/{userID}", electivesFunc).Methods("GET")
 	fmt.Println("Listening at port 1000")
 	log.Fatal(http.ListenAndServe(":1000", router))
+}
+
+func timetableFilter(w http.ResponseWriter, r *http.Request) {
+
+	w.Header().Set("Content-type", "application/json")
+
+	db, err := sql.Open("mysql", "user:password@tcp(127.0.0.1:3306)/timetable_db")
+	// handle error
+	if err != nil {
+		panic(err.Error())
+	}
+	defer db.Close()
+
+	GetTimeSlotDB(db)
+	ts, err := json.Marshal(timeslotList)
+	if err != nil {
+		fmt.Println(err)
+		return
+	}
+
+	fmt.Fprintf(w, "%s\n", ts)
+
+}
+
+func electivesFilter(w http.ResponseWriter, r *http.Request) {
+
+	w.Header().Set("Content-type", "application/json")
+
+	db, err := sql.Open("mysql", "user:password@tcp(127.0.0.1:3306)/timetable_db")
+	// handle error
+	if err != nil {
+		panic(err.Error())
+	}
+	defer db.Close()
+
+	GetTimeSlotDB(db)
+	ts, err := json.Marshal(timeslotList)
+	if err != nil {
+		fmt.Println(err)
+		return
+	}
+
+	fmt.Fprintf(w, "%s\n", ts)
+
+}
+
+func electivesFunc(w http.ResponseWriter, r *http.Request) {
+
+	w.Header().Set("Content-type", "application/json")
+
+	db, err := sql.Open("mysql", "user:password@tcp(127.0.0.1:3306)/timetable_db")
+	if err != nil {
+		panic(err.Error())
+	}
+
+	defer db.Close()
+	params := mux.Vars(r)
+	accountID := params["userID"]
+
+	// Timeslots
+	GetTimeSlotDB(db)
+	ts, err := json.Marshal(timeslotList)
+	if len(ts) > 0 && err != nil {
+		fmt.Println(err)
+		return
+	}
+
+	// Modules
+	GetModules(db)
+	m, err2 := json.Marshal(modulesTakenList)
+	if len(m) > 0 && err2 != nil {
+		fmt.Println(err)
+		return
+	}
+
+	if elecDetails, exists := modulesTakenList[accountID]; exists {
+		if r.Method == "GET" { // GET METHOD
+
+			if elecDetails.AccountID == accountID { // check if the accountID and timeslotID of the row match the user's input
+				data, _ := json.Marshal(elecDetails)
+				if err != nil {
+					log.Fatal(err)
+				}
+				fmt.Fprintf(w, "%s\n", data)
+			}
+		}
+	}
 
 }
 
@@ -128,8 +219,9 @@ func timetableFunc(w http.ResponseWriter, r *http.Request) {
 
 	defer db.Close()
 	params := mux.Vars(r)
-	userID := params["userID"]
+	accountID := params["userID"]
 
+	// Timeslots
 	GetTimeSlotDB(db)
 	ts, err := json.Marshal(timeslotList)
 	if err != nil {
@@ -137,6 +229,7 @@ func timetableFunc(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	// Modules
 	GetModules(db)
 	m, err2 := json.Marshal(modulesTakenList)
 	if err2 != nil {
@@ -146,12 +239,11 @@ func timetableFunc(w http.ResponseWriter, r *http.Request) {
 
 	fmt.Println(string(ts) + string(m))
 
-	// ID ACCOUNT IS A STUDENT ACCOUNT
-	if accountID != "admin" {
-		if details, exists := modulesTakenList[userID]; exists {
+	if tsDetails, exists := timeslotList[accountID]; exists {
+		if r.Method == "GET" { // GET METHOD
 
-			if r.Method == "GET" { // GET METHOD
-				data, _ := json.Marshal(details)
+			if tsDetails.CreatedByAccountID == accountID { // check if the accountID and timeslotID of the row match the user's input
+				data, _ := json.Marshal(tsDetails)
 				if err != nil {
 					log.Fatal(err)
 				}
@@ -173,6 +265,7 @@ func timetableEdit(w http.ResponseWriter, r *http.Request) {
 
 	defer db.Close()
 	params := mux.Vars(r)
+	accountID := params["userID"]
 	timeslotID := params["timeslotID"]
 
 	// Timeslots
@@ -193,28 +286,20 @@ func timetableEdit(w http.ResponseWriter, r *http.Request) {
 
 	fmt.Println(string(ts) + string(m))
 
-	if tsDetails, exists := timeslotList[timeslotID]; exists {
-		if r.Method == "GET" { // GET METHOD
-
-			data, _ := json.Marshal(tsDetails)
-			if err != nil {
-				log.Fatal(err)
-			}
-			fmt.Fprintf(w, "%s\n", data)
-
-		} else if r.Method == "DELETE" {
+	if _, exists := timeslotList[accountID]; exists {
+		if r.Method == "DELETE" {
 
 			if accountID == "admin" {
-				_, err := db.Exec("DELETE FROM Timeslot WHERE ID=?", timeslotID)
+				_, err := db.Exec("DELETE FROM Timeslot WHERE accountID=? AND ID=?", accountID, timeslotID)
 				if err != nil {
 					panic(err.Error())
 				}
 			} else if accountID != "admin" {
-				var selectedts = timeslotList[timeslotID]
+				var selectedts = timeslotList[accountID]
 				if selectedts.CreatedByAccountID == "admin" {
 					fmt.Printf("Permission not granted")
 				} else {
-					_, err := db.Exec("DELETE FROM Timeslot WHERE ID=?", timeslotID)
+					_, err := db.Exec("DELETE FROM Timeslot WHERE accountID=? and ID=?", accountID, timeslotID)
 					if err != nil {
 						panic(err.Error())
 					}
@@ -239,11 +324,11 @@ func timetableEdit(w http.ResponseWriter, r *http.Request) {
 				w.WriteHeader(http.StatusAccepted)
 
 			} else if accountID != "admin" {
-				var selectedts = timeslotList[timeslotID]
+				var selectedts = timeslotList[accountID]
 				if selectedts.CreatedByAccountID == "admin" {
 					fmt.Printf("Permission not granted")
 				} else {
-					_, err := db.Exec("DELETE FROM Timeslot WHERE ID=?", timeslotID)
+					_, err := db.Exec("DELETE FROM Timeslot WHERE accountID=?", accountID)
 					if err != nil {
 						panic(err.Error())
 					}

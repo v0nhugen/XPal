@@ -1,0 +1,23 @@
+.title-blue-rect {
+    background-color: #70b4ff;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.title-blue-rect:hover {
+    background-color: #409cff;
+    color: white;
+}
+
+a:link { text-decoration: none; }
+
+
+a:visited { text-decoration: none; }
+
+
+a:hover { text-decoration: none; }
+
+
+a:active { text-decoration: none; }
