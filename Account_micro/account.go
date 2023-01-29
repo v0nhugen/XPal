@@ -30,7 +30,7 @@ func main() {
 	router.HandleFunc("/api/v1/account", allaccount)
 
 	// Get/Add/Update Specific Account, function either retrieves, creates or updates a Account based on method.
-	router.HandleFunc("/api/v1/account/{accountid}", account).Methods("GET", "POST", "PUT", "DELETE")
+	router.HandleFunc("/api/v1/account/{accountid}", account).Methods("GET", "POST", "PUT", "DELETE", "OPTIONS")
 
 	router.HandleFunc("/api/v1/password/{accountid}/{password}", passwordUpdate)
 

@@ -140,6 +140,11 @@
                 <div class="row justify-content-center">
                     <span class="mt-4 text-success" id="message"></span>
                 </div>
+                <div class="row justify-content-center">
+                    <div class="col-md-2 mt-3">
+                        <a class="btn btn-danger btn-block" href="/portal.html">Back</a>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
@@ -213,7 +218,7 @@
             "FirstName": firstName,
             "LastName": lastName,
             "Email": email,
-            "Password": password,
+            "Password": inputPass,
             }
 
 
@@ -230,7 +235,6 @@
                 }
             }
             request.send(JSON.stringify(json))
-            return false
         }
 
     </script>
