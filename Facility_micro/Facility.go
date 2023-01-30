@@ -15,9 +15,9 @@ import (
 )
 
 type Facility struct {
-	Facility     string `json:"Facility"`
-	Description  string `json:"Description"`
-	Capacity     string `json:"Capacity"`
+	Facility    string `json:"Facility"`
+	Description string `json:"Description"`
+	Capacity    string `json:"Capacity"`
 }
 
 type Booking struct {
@@ -43,12 +43,12 @@ var bookinghistorylist = map[string]Booking{}
 func main() {
 
 	router := mux.NewRouter()
-	
+
 	router.HandleFunc("/facility", viewfacility).Methods("GET")
 	router.HandleFunc("/facility/{facilityid}", facility).Methods("POST", "PUT", "DELETE")
 
 	router.HandleFunc("/booking", viewbooking).Methods("GET")
-	router.HandleFunc("/booking/{bookingid}/{studentid}/{facilityid}", booking).Methods("POST", "DELETE")
+	router.HandleFunc("/booking/{bookingid}/{studentid}/{facilityid}", booking).Methods("POST", "DELETE", "OPTIONS")
 	router.HandleFunc("/update-booking-validity", updateBookingValidity).Methods("GET")
 
 	router.HandleFunc("/booking/history/{studentid}", bookinghistory).Methods("GET")
@@ -58,7 +58,7 @@ func main() {
 
 }
 
-//refresh button, updates all bookings to completed and updates the respective capacity of facility 
+// refresh button, updates all bookings to completed and updates the respective capacity of facility
 func updateBookingValidity(w http.ResponseWriter, r *http.Request) {
 	db, err := sql.Open("mysql", "user:password@tcp(127.0.0.1:3306)/facility_db")
 	if err != nil {
@@ -108,7 +108,6 @@ func updateBookingValidity(w http.ResponseWriter, r *http.Request) {
 	}
 	w.WriteHeader(http.StatusOK)
 }
-
 
 // Get all the facilities
 func viewfacility(w http.ResponseWriter, r *http.Request) {
@@ -258,7 +257,7 @@ func updateFacility(facilityid string, f Facility) {
 	}
 	defer db.Close()
 
-	_, err = db.Exec("UPDATE Facility SET Facility=?, Description=?, Capacity=? WHERE ID = ?", f.Facility, f.Description, f.Capacity,  facilityid)
+	_, err = db.Exec("UPDATE Facility SET Facility=?, Description=?, Capacity=? WHERE ID = ?", f.Facility, f.Description, f.Capacity, facilityid)
 	//db exec will return rows and primary key
 
 	if err != nil {
@@ -289,7 +288,7 @@ func updateFacilityCapacity(facilityid string) {
 
 }
 
-//check if facility is full or open 
+// check if facility is full or open
 func facilityDown(facilityid string) (Facility, bool) {
 
 	db, err := sql.Open("mysql", "user:password@tcp(127.0.0.1:3306)/facility_db")
@@ -302,7 +301,7 @@ func facilityDown(facilityid string) (Facility, bool) {
 	var id string
 
 	results := db.QueryRow("Select * from Facility where (Capacity = 0 OR Description = 'Closed') AND ID = ?", facilityid)
-	err = results.Scan(&id, &f.Facility, &f.Description, &f.Capacity )
+	err = results.Scan(&id, &f.Facility, &f.Description, &f.Capacity)
 	fmt.Println(err)
 
 	if err == sql.ErrNoRows {
@@ -363,26 +362,24 @@ func booking(w http.ResponseWriter, r *http.Request) {
 				//If passenger does not exist, insert into database.
 				_, fDown := facilityDown(params["facilityid"])
 				_, bExist := studentbookingExist(params["studentid"])
-				
-				if !bExist{
-				if !fDown {
 
-					createBooking(params["bookingid"], params["studentid"], params["facilityid"], data) //insert to db //passing values into function
-					w.WriteHeader(http.StatusAccepted)                                                                                                
-					updateFacilityCapacity(params["facilityid"])
-					
-					
+				if !bExist {
+					if !fDown {
+
+						createBooking(params["bookingid"], params["studentid"], params["facilityid"], data) //insert to db //passing values into function
+						w.WriteHeader(http.StatusAccepted)
+						updateFacilityCapacity(params["facilityid"])
+
+					} else {
+
+						w.WriteHeader(http.StatusForbidden)
+						fmt.Fprintf(w, "Facility is Full")
+					}
 
 				} else {
-
-					w.WriteHeader(http.StatusForbidden) 
-					fmt.Fprintf(w, "Facility is Full")
+					w.WriteHeader(http.StatusConflict)
+					fmt.Println("You already have an existing booking! ")
 				}
-
-			}else{
-				w.WriteHeader(http.StatusConflict)
-				fmt.Println("You already have an existing booking! ")
-			}
 
 			} else {
 				fmt.Println(err)
@@ -392,7 +389,7 @@ func booking(w http.ResponseWriter, r *http.Request) {
 
 }
 
-//create new booking. 
+// create new booking.
 func createBooking(bookingid string, studentid string, facilityid string, b Booking) {
 
 	db, err := sql.Open("mysql", "user:password@tcp(127.0.0.1:3306)/facility_db")
@@ -410,7 +407,7 @@ func createBooking(bookingid string, studentid string, facilityid string, b Book
 	}
 }
 
-//student already has an existing booking
+// student already has an existing booking
 func studentbookingExist(studentid string) (Booking, bool) {
 
 	db, err := sql.Open("mysql", "user:password@tcp(127.0.0.1:3306)/facility_db")
@@ -432,8 +429,7 @@ func studentbookingExist(studentid string) (Booking, bool) {
 	return b, true
 }
 
-
-func bookinghistory(w http.ResponseWriter, r *http.Request){
+func bookinghistory(w http.ResponseWriter, r *http.Request) {
 
 	params := mux.Vars(r)
 
@@ -455,7 +451,6 @@ func bookinghistory(w http.ResponseWriter, r *http.Request){
 	for results.Next() {
 		var b Booking
 		var bookingid string
-		
 
 		err := results.Scan(&bookingid, &b.StudentId, &b.FacilityId, &b.StartTime, &b.EndTime, &b.BookingValidity)
 		if err != nil {

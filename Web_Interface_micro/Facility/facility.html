@@ -65,7 +65,7 @@
                             <div class="card">
                                 <div class="card-body">
                                     <h4 class="text-center">🏢 Our Facilities</h4>
-                                    <table id="facilityTable" class="table table-striped table-bordered mt-4" style="width:100%">
+                                    <table id="facilityTable" class="table table-striped table-bordered mt-3" style="width:100%">
                                         
                                     </table>     
                                 </div>
@@ -94,17 +94,35 @@
                                         </div>
                                     
                                         <div class="form-group row justify-content-center">
-                                            <div class="col-md-4">
-                                                <input type="time" class="form-control" name="time" id="bookingTime" min="08:00" max="18:00" step="3600">
-                                            </div>         
+                                            <div class="col-md-4 mt-3">
+                                                <select class="custom-select" name="time" id="bookingTime">
+                                                  <option selected>Select Start Time</option>
+                                                  <option value="08:00">08:00</option>
+                                                  <option value="09:00">09:00</option>
+                                                  <option value="10:00">10:00</option>
+                                                  <option value="11:00">11:00</option>
+                                                  <option value="12:00">12:00</option>
+                                                  <option value="13:00">13:00</option>
+                                                  <option value="14:00">14:00</option>
+                                                  <option value="15:00">15:00</option>
+                                                  <option value="16:00">16:00</option>
+                                                  <option value="17:00">17:00</option>
+                                                </select>
+                                              </div>
+                                                     
                                         </div>
-                                        <div class="form-group row justify-content-center">
-                                            <div class="col-md-4">
-                                                <span class="justify-content-center">Please Select a Time Between 08:00 - 18:00</span>
-                                            </div>         
+                                        <div class="row justify-content-center">
+                                            <div class>
+                                                <span class="justify-content-center">Facilities Open From 08:00 - 18:00</span>
+                                            </div>      
+                                        </div>
+                                        <div class="row justify-content-center">   
+                                            <div class="row justify-content-center">
+                                                <span class="text-success" id="message"></span>
+                                            </div>    
                                         </div>
                                         
-                                        <div class="form-group row justify-content-center">
+                                        <div class="form-group row justify-content-center mt-3">
                                             <div class="col-md-2 mt-3">
                                                 <button class="btn btn-success btn-block font-weight-bold">Book</button>
                                             </div>
@@ -119,7 +137,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="row justify-content-center">
+                <div class="row justify-content-center mb-5">
                     <div class="col-md-2 mt-4">
                         <a class="btn btn-danger btn-block" href="/portal.html">Back</a>
                     </div>
@@ -200,56 +218,48 @@
         function createBooking() {
             var request = new XMLHttpRequest()
 
+            var messageArea = document.getElementById("message")
             const userId = localStorage.accountKey
             const facilityId = document.getElementById("bookingFacility").value
             const startTime = document.getElementById("bookingTime").value;
-            const bookingHours = document.getElementById("bookingHours").value[0];
+            const bookingHours = document.getElementById("bookingHours").value[0];          
 
-            
+            const endTimeInt = parseInt(startTime) + parseInt(bookingHours);
+            const endTime = endTimeInt.toString() + ":00"
 
-            alert(startTime)
-            const startDate = new Date(startTime);
-            alert(startDate)
-            const endDate = startDate
+            // Check if Time is more than 18:00
+            if (endTimeInt > 18) {
+                alert("Booking Time Exceeds Closing Time. Please Enter A New Timing!")
+            } else {
+                const today = new Date();
+                const dateString = today.toISOString().split('T')[0];
+                const bookingId = "FB" + new Date().toISOString().slice(0, -5).replace(/[^0-9]/g, '');
 
-            endDate.setHours(startDate.getHours() + parseInt(bookingHours));
+                request.open("POST", "http://localhost:5000/booking/"+ bookingId.toString() + "/" + userId.toString() + "/" + facilityId.toString());
 
-            const endTime = endDate.toISOString().split("T")[0] + " " + startDate.toLocaleTimeString("en-US", {hour: '2-digit', minute: '2-digit'});
-            startTime = startDate.toISOString().split("T")[0] + " " + startDate.toLocaleTimeString("en-US", {hour: '2-digit', minute: '2-digit'});
-
-            alert(startTime)
-
-
-            const bookingId = "FB" + new Date().toISOString().slice(0, -5).replace(/[^0-9]/g, '');
-
-
-            alert(bookingId)
-
-            request.open("POST", "http://localhost:5000/booking/"+ bookingId + "/" + userId + "/" + facilityId)
-
-            const json = {
-            "FacilityId": facilityId,
-            "BookingValidity": "Pending",
-            "Email": email,
-            "Password": password,
-            }
-
-            request.onload = function () {     
-                if (request.status === 202) {
-                    messageArea.innerHTML = userid+ "'s Account Created Successfully!"
-                } else if (request.status === 409) {
-                    alert("Account ID Already in Use! Please Try Again");
-                } else {
-                    alert("Unable to Create Account! Please Contact Support.");
+                const json = {
+                "FacilityId": facilityId.toString(),
+                "StartTime": dateString + " " + startTime.toString(),
+                "EndTime": dateString + " " + endTime.toString(),
+                "BookingValidity": "pending",
                 }
-            }
 
-            request.send(JSON.stringify(json))
+                request.onload = function () {     
+                    if (request.status === 202) {
+                        messageArea.innerHTML = "Facility Booked Successfully!"
+                    } else if (request.status === 409) {
+                        alert("You Already Have a Booking For The Day! Please Try Again Tomorrow.");
+                    } else if (request.status === 403)  {
+                        alert("The Facility is Full! Please Try Booking Another One.");
+                    } else {
+                        alert("Error! Please Contact Our Staff.");
+                    }
+                }
+
+                request.send(JSON.stringify(json))
+            }
             return false
         }
-
-
-
     </script>
 </body>
 </html>

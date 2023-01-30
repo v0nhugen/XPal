@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XPAL Booking History</title>
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"></script>
+  <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"></script>
+  <link rel="stylesheet" type="text/css" href="src/style.css">
+</head>
+<body onload="javascript:checkAccount()">
+    <nav class="navbar navbar-expand-md bg-primary navbar-dark">
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#publicNavbar">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="publicNavbar">
+            <ul class="navbar-nav mr-auto">
+                <li class="nav-item">
+                    <div class="navbar-brand text-white text-lg">XPAL: Empowering Students</div>
+                </li>
+            </ul>
+            <ul class="navbar-nav ml-auto">
+                <li class="nav-item">
+                    <a class="nav-link text-white ml-2" href="portal.html">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-white ml-2" href="Account/account.html">Account</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-white ml-2" href="">Academics</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-white ml-2" href="Timetable/viewTimetable.html">Timetable</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-white ml-2" href="">Payment</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-white ml-2" href="">Facility</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-white ml-2" href="">Ordering</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-white ml-4 btn btn-danger" href="/index.html" onclick="logOut()">Sign Out</a>
+                </li>
+            </ul>
+        </div>
+    </nav> 
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-12">
+                <div class="card mt-5">
+                    <div class="card-body">
+                        <h2 class="text-center" id="cT"></h2>
+                        <h2 class="text-center text-warning font-weight-bold" id="cTA"></h2>
+                        <hr class="mb-1">
+                    </div>
+                    <div class="container-fluid mb-12" id="contentBox">
+                        <div class="col-md-12">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h4 class="text-center">📖 Your History</h4>
+                                    <table id="bookingTable" class="table table-striped table-bordered mt-3" style="width:100%">
+                                        
+                                    </table>     
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row justify-content-center mb-5">
+                    <div class="col-md-2 mt-4">
+                        <a class="btn btn-danger btn-block" href="/portal.html">Back</a>
+                    </div>  
+                    <div class="col-md-1 mt-4">
+                        <a class="btn btn-primary text-white btn-block font-weight-bold" onclick="javascript:populateFacility()">↻</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        function checkAccount(){
+            accountKey = localStorage.accountKey
+            var content = document.getElementById("cT")
+            var contentAdmin = document.getElementById("cTA")
+
+            if (accountKey == "admin"){
+                content.innerHTML = ""
+                contentAdmin.innerText = "🔑 XPAL Admin: Facility 🔑"
+            } else {
+                content.innerHTML = "XPAL Portal: Booking History"
+                contentAdmin.innerText = ""
+                populateFacility()
+            }
+        }
+        
+        function logOut() {
+            localStorage.removeItem("accountKey");
+        }
+
+        function populateBooking() {
+            accountKey = localStorage.accountKey
+            var table = document.getElementById("bookingTable");
+
+            var request = new XMLHttpRequest();
+
+            request.open("GET", "http://localhost:5000/booking/history/" + accountKey);
+            request.onload = function() {
+                var data = JSON.parse(this.response);
+                var keys = Object.keys(data.Booking);
+
+                table.innerHTML = "";
+
+                var header = `
+                <thead class="thead-primary">
+                    <tr>
+                        <th scope="col">FacilityID</th>
+                        <th scope="col">Start Time</th>
+                        <th scope="col">End Time</th>
+                        <th scope="col">Validity</th>
+                    </tr>
+                </thead>`;
+                table.innerHTML = header;
+
+                keys.forEach((key, index) => {
+                    var facility = data.Facilities[key];
+
+                    var row = table.insertRow(index + 1);
+                    var faciltyID = row.insertCell(0);
+                    var facilityCell = row.insertCell(1);
+                    var descriptionCell = row.insertCell(2);
+                    var capacityCell = row.insertCell(3);
+                    
+                    faciltyID.innerHTML = key;
+                    facilityCell.innerHTML = facility.Facility;
+                    descriptionCell.innerHTML = facility.Description;
+                    capacityCell.innerHTML = facility.Capacity;
+
+                    var insertOption = document.createElement("option");
+                    insertOption.textContent = key;
+                    insertOption.value = key;
+                    select.appendChild(insertOption);
+                });
+            };
+
+        request.send();
+        }
+    </script>
+</body>
+</html>
