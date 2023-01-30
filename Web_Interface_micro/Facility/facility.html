@@ -61,7 +61,53 @@
                         <hr class="mb-1">
                      </div>
                      <div class="container-fluid mb-12" id="contentBox">
-                        <table id="facilityTable" class="table table-striped table-bordered mb-5" style="width:100%"></table>
+                        <table id="facilityTable" class="table table-striped table-bordered mb-3" style="width:100%"></table>
+                        <hr>
+                        <!-- Edit -->
+                        <h5 class="text-center mt-3 mb-3">🗑️ Edit Facility</h5>
+                        <form onsubmit="return changeDetails()">
+                            <div class="row justify-content-center">
+                                <div class="col-md-9">
+                                    <div class="form-group">
+                                        <select class="custom-select" name="selection" id="editSelection">
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row justify-content-center">
+                                <div class="col-md-9">
+                                    <div class="form-group">
+                                        <label hidden for="txtFirstName" class="h5"></label>
+                                        <input class="form-control rounded-pill" type="text" placeholder="First Name" name="txtFirstName" id="txtFirstName" required />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row justify-content-center">
+                                <div class="col-md-9">
+                                    <div class="form-group">
+                                        <label hidden for="txtLastName"></label>
+                                        <input class="form-control rounded-pill" type="text" placeholder="Last Name" name="txtLastName" id="txtLastName" required />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row justify-content-center">
+                                <div class="col-md-9">
+                                    <div class="form-group">
+                                        <label hidden for="txtEmail"></label>
+                                        <input class="form-control rounded-pill" type="text" placeholder="Email" name="txtEmail" id="txtEmail" required />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row justify-content-center">
+                                <div class="col-md-3 mt-2">
+                                    <button class="btn btn-warning btn-block text-white font-weight-bold">Update</button>
+                                </div>
+                            </div>
+                        </form>
+                        <hr>
+
+                        <!-- Delete -->
                         <h5 class="text-center mt-3 mb-3">🗑️ Delete Facility</h5>
                         <form onsubmit="return deleteFacility()">
                             <div class="row justify-content-center">
@@ -73,14 +119,22 @@
                             </div>
                             </div>
                             <div class="row justify-content-center">
-                            <div class="col-md-2 mt-2">
-                                <button class="btn btn-danger btn-block font-weight-bold">Delete</button>
-                            </div>
-                            <div class="col-md-1 mt-2 mb-4">
-                                <a class="btn btn-primary text-white btn-block font-weight-bold" onclick="javascript:populateFacility()">↻</a>
-                            </div>
+                                <div class="col-md-2 mt-2">
+                                    <button class="btn btn-danger btn-block font-weight-bold">Delete</button>
+                                </div>
                             </div>
                         </form>
+                        <hr>
+
+                        <!-- Back/Refresh Buttons -->
+                        <div class="row justify-content-center">
+                            <div class="col-md-2 mt-2">
+                                <a class="btn btn-primary btn-block font-weight-bold" href="/portal.html">Back</a>
+                            </div>
+                            <div class="col-md-1 mt-2 mb-4">
+                                <a class="btn btn-dark text-white btn-block font-weight-bold" onclick="javascript:populateFacility()">↻</a>
+                            </div>
+                        </div>
                      </div>
                   </div>
                </div>
@@ -198,6 +252,7 @@
                 var request = new XMLHttpRequest();
                 var table = document.getElementById("facilityTable");
                 var select = document.getElementById("bookingFacility");
+                var select2 = document.getElementById("editSelection");
                 accountKey = localStorage.accountKey
             
                 request.open("GET", "http://localhost:5000/facility");
@@ -218,10 +273,17 @@
                     </thead>`;
                     table.innerHTML = header;
                     select.innerHTML = ""
+                    select2.innerHTML = ""
                     var insertOption = document.createElement("option");
                     insertOption.textContent = "Select Facility";
                     insertOption.value = "Select Facility";
+
+                    var insertOption2 = document.createElement("option");
+                    insertOption2.textContent = "Select Facility";
+                    insertOption2.value = "Select Facility";
+
                     select.appendChild(insertOption);    
+                    select2.appendChild(insertOption2); 
             
                     keys.forEach((key, index) => {
                         var facility = data.Facilities[key];
@@ -238,9 +300,14 @@
                         capacityCell.innerHTML = facility.Capacity;
                         
                         var insertOption = document.createElement("option");
-                            insertOption.textContent = key;
-                            insertOption.value = key;
-                            select.appendChild(insertOption);                  
+                        insertOption.textContent = key;
+                        insertOption.value = key;
+                        select.appendChild(insertOption); 
+                            
+                        var insertOption2 = document.createElement("option");
+                        insertOption2.textContent = key;
+                        insertOption2.value = key;
+                        select2.appendChild(insertOption2);                     
                     });
                 };
             
