@@ -45,7 +45,7 @@ func main() {
 	router := mux.NewRouter()
 
 	router.HandleFunc("/facility", viewfacility).Methods("GET")
-	router.HandleFunc("/facility/{facilityid}", facility).Methods("POST", "PUT", "DELETE")
+	router.HandleFunc("/facility/{facilityid}", facility).Methods("POST", "PUT", "DELETE", "OPTIONS")
 
 	router.HandleFunc("/booking", viewbooking).Methods("GET")
 	router.HandleFunc("/booking/{bookingid}/{studentid}/{facilityid}", booking).Methods("POST", "DELETE", "OPTIONS")
@@ -497,5 +497,6 @@ func deleteFacility(facilityid string) {
 
 	} else {
 		fmt.Println("Facility Deleted Successfully.")
+		delete(facilitylist, facilityid)
 	}
 }
