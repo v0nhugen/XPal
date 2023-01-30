@@ -8,6 +8,8 @@ let modules = [];
 let classNumbers = [];
 let startTimes = [];
 let endTimes = [];
+let createdByAccountID = [];
+let courseName = [];
 
 getAPIinfo("http://localhost:1000/api/v1/timetable", timetableData);
 getAPIinfo("http://localhost:1000/api/v1/electives/student" + "/" + accountID, electivesData);
@@ -29,27 +31,140 @@ function getAPIinfo(url, mapVar) {
                 electivesData.forEach(value => classNumbers.push(value["Class Number"]));
             }
 
-            timetableData.forEach(function(value) {
-                for (x in classNumbers) {
-                    if (value["Class Number"] === classNumbers[x]) {
-                        startTimes.push(value["Start Time"]);
-                        endTimes.push(value["End Time"]);
-                        day.push(value["Slot Day"]);
+
+            for (let i = 0; i < classNumbers.length; i++) {
+
+                timetableData.forEach(function(value) {
+                    if (classNumbers[i] === value["Class Number"]) {
+                        createdByAccountID.push(value["Created By Account ID"])
+                        day.push(value["Slot Day"])
+                        startTimes.push(value["Start Time"])
+                        endTimes.push(value["End Time"])
+                        courseName.push(value["Module Name"])
                     }
-                }
-            })
+                })
+                
+            }
+
+            // POPULATE TIMETAB:E
 
             let monday = document.getElementById("MondaySlots")
-
             for (let i = 0; i < modules.length; i++) {
                 if (day[i] == "Mon") {
-                monday.innerHTML += `
-                    <li class="cd-schedule__event">
-                        <a data-start="${startTimes[i]}" data-end="${endTimes[i]}" data-content="${modules[i]} ${classNumbers[i]}" data-event="event-${i}" href="#0">
-                            <em class="cd-schedule__name">${modules[i]} ${classNumbers[i]}</em>
-                        </a>
-                    </li>
-                `
+                    if (createdByAccountID[i] == "Admin") {
+                    monday.innerHTML += `
+                        <li class="cd-schedule__event">
+                            <a data-start="${startTimes[i]}" data-end="${endTimes[i]}" data-content="${modules[i]} ${classNumbers[i]}" data-event="event-2" href="#0">
+                                <em class="cd-schedule__name">${modules[i]} - ${courseName[i]} ${classNumbers[i]} ${day[i]}</em>
+                            </a>
+                        </li>
+                    `
+                    }
+                    else {
+                        monday.innerHTML += `
+                        <li class="cd-schedule__event">
+                            <a data-start="${startTimes[i]}" data-end="${endTimes[i]}" data-content="${modules[i]} ${classNumbers[i]}" data-event="event-1" href="#0">
+                                <em class="cd-schedule__name">${modules[i]} - ${courseName[i]} ${classNumbers[i]} ${day[i]}</em>
+                            </a>
+                        </li>
+                    `
+                    }
+                }
+            }
+            
+            let tuesday = document.getElementById("TuesdaySlots")
+            for (let i = 0; i < modules.length; i++) {
+                if (day[i] == "Tue") {
+                    if (createdByAccountID[i] == "Admin") {
+                        tuesday.innerHTML += `
+                            <li class="cd-schedule__event">
+                                <a data-start="${startTimes[i]}" data-end="${endTimes[i]}" data-content="${modules[i]} ${classNumbers[i]}" data-event="event-2" href="#0">
+                                <em class="cd-schedule__name">${modules[i]} - ${courseName[i]} ${classNumbers[i]} ${day[i]}</em>
+                                </a>
+                            </li>
+                        `
+                    }
+                    else {
+                        tuesday.innerHTML += `
+                        <li class="cd-schedule__event">
+                            <a data-start="${startTimes[i]}" data-end="${endTimes[i]}" data-content="${modules[i]} ${classNumbers[i]}" data-event="event-1" href="#0">
+                                <em class="cd-schedule__name">${modules[i]} - ${courseName[i]} ${classNumbers[i]} ${day[i]}</em>
+                            </a>
+                        </li>
+                    `
+                    }
+                }
+            }
+
+            let wednesday = document.getElementById("WednesdaySlots")
+            for (let i = 0; i < modules.length; i++) {
+                if (day[i] == "Wed") {
+                    if (createdByAccountID[i] == "Admin") {
+                        wednesday.innerHTML += `
+                            <li class="cd-schedule__event">
+                                <a data-start="${startTimes[i]}" data-end="${endTimes[i]}" data-content="${modules[i]} ${classNumbers[i]}" data-event="event-2" href="#0">
+                                <em class="cd-schedule__name">${modules[i]} - ${courseName[i]} ${classNumbers[i]} ${day[i]}</em>
+                                </a>
+                            </li>
+                        `
+                    }
+                    else {
+                        wednesday.innerHTML += `
+                        <li class="cd-schedule__event">
+                            <a data-start="${startTimes[i]}" data-end="${endTimes[i]}" data-content="${modules[i]} ${classNumbers[i]}" data-event="event-1" href="#0">
+                                <em class="cd-schedule__name">${modules[i]} - ${courseName[i]} ${classNumbers[i]} ${day[i]}</em>
+                            </a>
+                        </li>
+                    `
+                    }
+                }
+            }
+
+            let thursday = document.getElementById("ThursdaySlots")
+            for (let i = 0; i < modules.length; i++) {
+                if (day[i] == "Thu") {
+                    if (createdByAccountID[i] == "Admin") {
+                        thursday.innerHTML += `
+                            <li class="cd-schedule__event">
+                                <a data-start="${startTimes[i]}" data-end="${endTimes[i]}" data-content="${modules[i]} ${classNumbers[i]}" data-event="event-2" href="#0">
+                                <em class="cd-schedule__name">${modules[i]} - ${courseName[i]} ${classNumbers[i]} ${day[i]}</em>
+                                </a>
+                            </li>
+                        `
+                    }
+                    else {
+                        thursday.innerHTML += `
+                        <li class="cd-schedule__event">
+                            <a data-start="${startTimes[i]}" data-end="${endTimes[i]}" data-content="${modules[i]} ${classNumbers[i]}" data-event="event-1" href="#0">
+                                <em class="cd-schedule__name">${modules[i]} - ${courseName[i]} ${classNumbers[i]} ${day[i]}</em>
+                            </a>
+                        </li>
+                    `
+                    }
+                }
+            }
+
+            let friday = document.getElementById("FridaySlots")
+            for (let i = 0; i < modules.length; i++) {
+                if (day[i] == "Fri") {
+                    if (createdByAccountID[i] == "Admin") {
+                        friday.innerHTML += `
+                            <li class="cd-schedule__event">
+                                <a data-start="${startTimes[i]}" data-end="${endTimes[i]}" data-content="${modules[i]} ${classNumbers[i]}" data-event="event-2" href="#0">
+                                <em class="cd-schedule__name">${modules[i]} - ${courseName[i]} ${classNumbers[i]} ${day[i]}</em>
+                                </a>
+                            </li>
+                        `
+                    }
+                    else {
+                        friday.innerHTML += `
+                        <li class="cd-schedule__event">
+                            <a data-start="${startTimes[i]}" data-end="${endTimes[i]}" data-content="${modules[i]} ${classNumbers[i]}" data-event="event-1" href="#0">
+                                <em class="cd-schedule__name">${modules[i]} - ${courseName[i]} ${classNumbers[i]} ${day[i]}</em>
+                            </a>
+                        </li>
+                    `
+                    }
                 }
             }
 
@@ -59,6 +174,7 @@ function getAPIinfo(url, mapVar) {
     }
     request.send();
 }
+
 
             // <li class="cd-schedule__event">
             //   <a data-start="09:30" data-end="10:30" data-content="event-abs-circuit" data-event="event-1" href="#0">
