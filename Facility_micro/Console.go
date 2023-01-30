@@ -359,5 +359,24 @@ func history() {
 
 func deleteFac() {
 
+	var facid string
+	fmt.Print("Please enter Facility ID to delete: ")
+	fmt.Scanf("%v\n", &facid)
 	//to be updated
+
+	client := &http.Client{}
+	if req, err := http.NewRequest(http.MethodDelete, "http://localhost:5000/facility/"+facid, nil); err == nil {
+		if res, err := client.Do(req); err == nil {
+			if res.StatusCode == 202 {
+				fmt.Println("* Facility", facid, "deleted successfully! *")
+			} else if res.StatusCode == 404 {
+				fmt.Println("* Facility", facid, "does not exist! *")
+			}
+		} else {
+			fmt.Println(2, err)
+		}
+	} else {
+		fmt.Println(3, err)
+	}
+
 }
