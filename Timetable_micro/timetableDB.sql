@@ -19,8 +19,8 @@ INSERT INTO Timeslot (ID, module_code, slotDay, classNumber, module_name, classT
 INSERT INTO Timeslot (ID, module_code, slotDay, classNumber, module_name, classTeacherName, classTeacherSalutation, classStartTime, classEndTime, createdbyAccountId, moduleType) values("8", "CCL", "Fri", "CCL01", "Connecting with Communities - Local", "Tan", "Ms.", "14:00:00", "16:00:00", "Admin", "PLP");
 
 # Student Initiated
-INSERT INTO Timeslot (ID, module_code, slotDay, classNumber, module_name, classTeacherName, classTeacherSalutation, classStartTime, classEndTime, createdbyAccountId, moduleType) values("10", "S10202630", "Mon", "SM", "Complete Tutorials", "Keane", "Mr.", "18:00:00", "22:00:00", "S10202630", "Student");
-INSERT INTO Timeslot (ID, module_code, slotDay, classNumber, module_name, classTeacherName, classTeacherSalutation, classStartTime, classEndTime, createdbyAccountId, moduleType) values("11", "S10202630", "Thu", "SM", "Computer Club EXCO Meeting", "Donut", "Mr.", "17:30:00", "19:30:00", "S98765432", "Student");
+INSERT INTO Timeslot (ID, module_code, slotDay, classNumber, module_name, classTeacherName, classTeacherSalutation, classStartTime, classEndTime, createdbyAccountId, moduleType) values("10", "S10202630", "Mon", "SM0001", "Complete Tutorials", "Keane", "Mr.", "18:00:00", "22:00:00", "S10202630", "Student");
+INSERT INTO Timeslot (ID, module_code, slotDay, classNumber, module_name, classTeacherName, classTeacherSalutation, classStartTime, classEndTime, createdbyAccountId, moduleType) values("11", "S10202630", "Thu", "SM0002", "Computer Club EXCO Meeting", "Donut", "Mr.", "17:30:00", "19:30:00", "S98765432", "Student");
 
 
 #===============================[Creating Rows for ElectivesTaken]===============================#
@@ -28,7 +28,7 @@ INSERT INTO Timeslot (ID, module_code, slotDay, classNumber, module_name, classT
 INSERT INTO ModulesTaken (ID, accountID, module_code, module_name, classNumber) VALUES("1", "S10202630", "DUX", "Design User Experience", "D03");
 INSERT INTO ModulesTaken (ID, accountID, module_code, module_name, classNumber) VALUES("2", "S10202630", "PCG", "Pastoral Care", "IT01");
 INSERT INTO ModulesTaken (ID, accountID, module_code, module_name, classNumber) VALUES("3", "S10202630", "CCL", "Connecting with Communities - Local", "CCL01");
-INSERT INTO ModulesTaken (ID, accountID, module_code, module_name, classNumber) VALUES("4", "S10202630", "SM", "Complete Tutorials", "IT01");
+INSERT INTO ModulesTaken (ID, accountID, module_code, module_name, classNumber) VALUES("4", "S10202630", "SM0001", "Complete Tutorials", "SM0001");
 INSERT INTO ModulesTaken (ID, accountID, module_code, module_name, classNumber) VALUES("6", "S10202630", "DST", "Design Science Techniques", "DST03");
 
 # S98765432
