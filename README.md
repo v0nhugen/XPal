@@ -1,5 +1,5 @@
 # XPAL
-6 Micorservices with 1 Console Interface all developed using GO Lang.
+6 Micorservices with 1 Web Interface all developed using GO Lang, HTML, CSS, and JavaScript.
 
 ## Microservice Architechture Diagram
 X
@@ -9,10 +9,13 @@ X
 
 ## Languages / Platforms Used
 - GO Lang
-- MySQL Database 
+- HTML
+- CSS (Bootstrap)
+- JavaScript
+- MySQL Database
 
 ## Microservices Documentation 
-- Console Interface (Keane)
+- Web Interface
 - Account (Keane)
 - Fee Payment (Wai Keat)
 - Facility Booking (Marcus)
