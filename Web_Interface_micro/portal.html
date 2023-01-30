@@ -34,7 +34,7 @@
                     <a class="nav-link text-white ml-2" href="">Academics</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link text-white ml-2" href="">Timetable</a>
+                    <a class="nav-link text-white ml-2" href="Timetable/viewTimetable.html">Timetable</a>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link text-white ml-2" href="">Payment</a>
@@ -82,7 +82,7 @@
                                     </a>
                                 </div>
                                 <div class="col-3 mt-3">
-                                    <a href="#">
+                                    <a href="Timetable/viewTimetable.html">
                                         <div class="card rounded-square mx-auto title-blue-rect" style="width: 100%;">
                                             <div class="card-body">
                                                 <h4 class="card-title text-center font-lg">Timetable</h4>
@@ -150,6 +150,7 @@
 
             message.innerText = "Currently Logged In As " + accountKey + "!"
         }
+        
         function logOut() {
             localStorage.removeItem("accountKey");
         }
