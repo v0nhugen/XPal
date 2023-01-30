@@ -46,7 +46,7 @@ function getAPIinfo(url, mapVar) {
                 
             }
 
-            // POPULATE TIMETAB:E
+            // POPULATE TIMETABLE
 
             let monday = document.getElementById("MondaySlots")
             for (let i = 0; i < modules.length; i++) {
@@ -61,7 +61,7 @@ function getAPIinfo(url, mapVar) {
                     `
                     }
                     else {
-                        monday.innerHTML += `
+                    monday.innerHTML += `
                         <li class="cd-schedule__event">
                             <a data-start="${startTimes[i]}" data-end="${endTimes[i]}" data-content="${modules[i]} ${classNumbers[i]}" data-event="event-1" href="#0">
                                 <em class="cd-schedule__name">${modules[i]} - ${courseName[i]} ${classNumbers[i]} ${day[i]}</em>
@@ -174,7 +174,6 @@ function getAPIinfo(url, mapVar) {
     }
     request.send();
 }
-
 
             // <li class="cd-schedule__event">
             //   <a data-start="09:30" data-end="10:30" data-content="event-abs-circuit" data-event="event-1" href="#0">
