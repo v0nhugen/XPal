@@ -75,10 +75,10 @@
                 </div>
                 <div class="row justify-content-center mb-5">
                     <div class="col-md-2 mt-4">
-                        <a class="btn btn-danger btn-block" href="/portal.html">Back</a>
+                        <a class="btn btn-danger btn-block" href="/Facility/facility.html">Back</a>
                     </div>  
                     <div class="col-md-1 mt-4">
-                        <a class="btn btn-primary text-white btn-block font-weight-bold" onclick="javascript:populateFacility()">↻</a>
+                        <a class="btn btn-primary text-white btn-block font-weight-bold" onclick="javascript:populateBooking()">↻</a>
                     </div>
                 </div>
             </div>
@@ -96,7 +96,7 @@
             } else {
                 content.innerHTML = "XPAL Portal: Booking History"
                 contentAdmin.innerText = ""
-                populateFacility()
+                populateBooking()
             }
         }
         
@@ -113,14 +113,14 @@
             request.open("GET", "http://localhost:5000/booking/history/" + accountKey);
             request.onload = function() {
                 var data = JSON.parse(this.response);
-                var keys = Object.keys(data.Booking);
+                var keys = Object.keys(data.History);
 
                 table.innerHTML = "";
 
                 var header = `
                 <thead class="thead-primary">
                     <tr>
-                        <th scope="col">FacilityID</th>
+                        <th scope="col">Facility</th>
                         <th scope="col">Start Time</th>
                         <th scope="col">End Time</th>
                         <th scope="col">Validity</th>
@@ -129,23 +129,18 @@
                 table.innerHTML = header;
 
                 keys.forEach((key, index) => {
-                    var facility = data.Facilities[key];
+                    var booking = data.History[key];
 
                     var row = table.insertRow(index + 1);
                     var faciltyID = row.insertCell(0);
-                    var facilityCell = row.insertCell(1);
-                    var descriptionCell = row.insertCell(2);
-                    var capacityCell = row.insertCell(3);
+                    var startTime = row.insertCell(1);
+                    var endTime = row.insertCell(2);
+                    var validty = row.insertCell(3);
                     
-                    faciltyID.innerHTML = key;
-                    facilityCell.innerHTML = facility.Facility;
-                    descriptionCell.innerHTML = facility.Description;
-                    capacityCell.innerHTML = facility.Capacity;
-
-                    var insertOption = document.createElement("option");
-                    insertOption.textContent = key;
-                    insertOption.value = key;
-                    select.appendChild(insertOption);
+                    faciltyID.innerHTML = booking.FacilityId;
+                    startTime.innerHTML = booking.StartTime;
+                    endTime.innerHTML = booking.EndTime;
+                    validty.innerHTML = booking.BookingValidity;
                 });
             };
 
