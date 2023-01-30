@@ -203,7 +203,21 @@ func facility(w http.ResponseWriter, r *http.Request) {
 		}
 
 	} else if r.Method == "DELETE" {
+		_, pExist := facilityExist(params["facilityid"])
 
+				if pExist {
+
+					fmt.Println("Facility ID Exists, Deleting...")
+					deleteFacility(params["facilityid"])
+
+					w.WriteHeader(http.StatusAccepted) //202
+
+				} else {
+
+					w.WriteHeader(http.StatusNotFound) //404
+					fmt.Println("Facility does not exist")
+
+				}
 	}
 
 }
@@ -466,3 +480,26 @@ func bookinghistory(w http.ResponseWriter, r *http.Request) {
 
 	fmt.Fprintf(w, "%s\n", data)
 }
+<<<<<<< HEAD
+=======
+
+
+func deleteFacility(facilityid string) { 
+
+	// Connect to database
+	db, err := sql.Open("mysql", "user:password@tcp(127.0.0.1:3306)/facility_db")
+	if err != nil {
+		fmt.Println(err)
+	}
+	defer db.Close()
+
+	_, err = db.Exec("Delete from Facility where ID = ?", facilityid)
+
+	if err != nil {
+		fmt.Println(err)
+
+	}else{
+		fmt.Println("Facility Deleted Successfully.")
+	}
+}
+>>>>>>> c548664fbdf5545c1a9bc3c83fd63ec9d7881da4
