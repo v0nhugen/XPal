@@ -1,4 +1,4 @@
-# Project XPAL
+# Project XPAL Ver. 1.0.1
 XPAL is a cutting-edge student-school platform that revolutionizes the way students, teachers, and parents interact and engage with each other. With XPAL, students have the power to manage their school life with ease through centralized access to key features like account management, facility booking, food ordering, timetable and academic score management, and fee payment. With a user-friendly interface and streamlined navigation, XPAL streamlines the process and makes student-self-service a breeze. Say goodbye to clunky systems and join the XPAL revolution for a smarter, more efficient, and connected educational experience.
 
 # A Cloud Native Project brought to you by Team KuberNerds
@@ -185,11 +185,10 @@ After that, with those considerations in mind, the team came together to set our
 
 # Low Coupling
       
-# Release Notes 
 
-# Latest Version: 
-  - Working Features for Authentication, Account and Facility Booking Feature / Management (tested as of 31/01/2023) 
-  - Working Features for Timetable Management (tested as of 01/01/2023) 
+# Version Release Notes: 
+  - Version 1.0.0 : 31/01/2023 - Working Features for Authentication, Account and Facility Booking Feature / Management 
+  - Version 1.0.1 : 01/01/2023 - Working Features for Timetable Management 
 
 
 # Deployment Instructions 
