@@ -1,11 +1,19 @@
 # XPAL
 6 Micorservices with 1 Web Interface all developed using GO Lang, HTML, CSS, and JavaScript.
 
-## Microservice Architechture Diagram
-X
+## A Cloud Native Project brought to you by Team KuberNerds
+- Keane Dominic Travasso
+- Mahshukurrahman S/O Sulthan Abdul Khader
+- Hugo Von Louwen Dorosan 
+- Lai Wai Keat
+- Chng Boon Chong
+- Marcus Hon Wei Yang 
 
-## Design Considerations
-X
+## Architecture Diagrams
+- High level diagrams that illustrate the relationships between microservices and their components
+
+## Data Modelling
+- Documentation of data strucutres and relationships used by the microservices
 
 ## Languages / Platforms Used
 - GO Lang
@@ -23,10 +31,7 @@ X
 - Review Academic Scores (Boon Chong)
 - Manage Timetable (Louwen)
 
-## Team KuberNerds
-- Keane Dominic Travasso
-- Mahshukurrahman S/O Sulthan Abdul Khader
-- Hugo Von Louwen Dorosan 
-- Lai Wai Keat
-- Chng Boon Chong
-- Marcus Hon Wei Yang 
+## Release Notes 
+
+
+## Deployment Instructions 
