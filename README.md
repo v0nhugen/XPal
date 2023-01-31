@@ -187,7 +187,9 @@ After that, with those considerations in mind, the team came together to set our
       
 # Release Notes 
 
-# Latest Version: Working Features for Authentication, Account and Facility Booking Feature / Management (tested as of 31/01/2023) 
+# Latest Version: 
+  - Working Features for Authentication, Account and Facility Booking Feature / Management (tested as of 31/01/2023) 
+  - Working Features for Timetable Management (tested as of 01/01/2023) 
 
 
 # Deployment Instructions 
