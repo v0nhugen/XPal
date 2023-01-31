@@ -97,8 +97,8 @@ Then, each member had is tasked to first develop our microservices separately an
 
 After that, with those considerations in mind, the team came together to set our data structures, tables and relationships in each of our databases.
 
-#### Data Modelling
-# Documentation of data strucutres and relationships used by the microservices
+# Data Modelling
+## Documentation of data strucutres and relationships used by the microservices
 
 - Account Microsvc.
   - Account Database
@@ -178,16 +178,18 @@ After that, with those considerations in mind, the team came together to set our
   ### Endpoints 
       
       
-## CI / CD (Continuous Integration / Continuous Developement)
+# CI / CD (Continuous Integration / Continuous Developement)
 
 
-## High Cohesion 
+# High Cohesion 
 
-## Low Coupling
+# Low Coupling
       
-## Release Notes 
+# Release Notes 
 
-Latest Version: Working Features for Authentication, Account and Facility Booking Feature / Management (tested as of 31/01/2023) 
+# Latest Version: Working Features for Authentication, Account and Facility Booking Feature / Management (tested as of 31/01/2023) 
 
 
-## Deployment Instructions 
+# Deployment Instructions 
+
+1. 
