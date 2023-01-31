@@ -113,11 +113,11 @@ func main() {
 	router.HandleFunc("/api/v1/timetable", timetableFilter)
 	router.HandleFunc("/api/v1/timetable/class/{classNum}", timetableClassNum).Methods("GET")
 	router.HandleFunc("/api/v1/timetable/module/{moduleCode}", timetableModCode).Methods("GET")
-	router.HandleFunc("/api/v1/timetable/{timeslotID}", timetableEdit).Methods("PUT", "POST", "DELETE")
+	router.HandleFunc("/api/v1/timetable/{timeslotID}", timetableEdit).Methods("PUT", "POST", "DELETE", "OPTIONS")
 
 	router.HandleFunc("/api/v1/electives", electivesFilter)
 	router.HandleFunc("/api/v1/electives/student/{userID}", electivesuserID).Methods("GET")
-	router.HandleFunc("/api/v1/electives/{ID}", electivesEdit).Methods("PUT", "POST", "DELETE")
+	router.HandleFunc("/api/v1/electives/{ID}", electivesEdit).Methods("PUT", "POST", "DELETE", "OPTIONS")
 
 	fmt.Println("Listening at port 1000")
 	log.Fatal(http.ListenAndServe(":1000", router))

@@ -20,18 +20,15 @@ function clearTSID() {
 }
 
 function randomizeSMclassNum() {
-
   var num1 = Math.floor(Math.random() * 10);
   var num2 = Math.floor(Math.random() * 10);
   var num3 = Math.floor(Math.random() * 10);
   var num4 = Math.floor(Math.random() * 10);
   var string = "SM" + string(num1) + string(num2) + string(num3) + string(num4)
   return string
-
 }
 
 function randomizeTSID() {
-
   var string = string(Math.floor(Math.random() * 10)) + string(Math.floor(Math.random() * 10))
   return string
 }
@@ -57,8 +54,6 @@ function submitEdits() {
     var tcherSal = "Mr."
     var cbyID = localStorage.getItem("accountID")
     var tsID = localStorage.getItem("currentTimeslotID")
-
-    
 
     var request = new XMLHttpRequest();
     request.open("PUT", "http://localhost:1000/api/v1/timetable/" + tsID, true);
@@ -183,7 +178,7 @@ function createNewTask() {
           console.log("Success:", request.responseText);
       }
       };
-  
+
       request.send(payload);
 
     }
@@ -207,3 +202,21 @@ function checkIfConflicting(day, startTime, endTime, TimetableData) {
   })
 
 }
+
+
+function DeleteTask() {
+
+  var request = new XMLHttpRequest();
+  request.open("DELETE", "http://localhost:1000/api/v1/timetable/" + localStorage.getItem("currentTimeslotID"), true);
+  request.setRequestHeader("Content-Type", "application/json");
+  
+  request.onreadystatechange = function() {
+  if (request.readyState === XMLHttpRequest.DONE && request.status === 200) {
+  console.log("Success:", request.responseText);
+  }
+  };
+  
+  request.send();
+
+}
+
