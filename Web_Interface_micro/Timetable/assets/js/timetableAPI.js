@@ -1,5 +1,3 @@
-var accountID = "S10202630";
-
 let timetableData = new Map();
 let electivesData = new Map();
 
@@ -10,6 +8,12 @@ let startTimes = [];
 let endTimes = [];
 let createdByAccountID = [];
 let courseName = [];
+let TSID = []
+
+localStorage.setItem("currentTimeslotID", "");
+accountID = localStorage.getItem("accountID");
+
+var accountID = "S10202630";
 
 getAPIinfo("http://localhost:1000/api/v1/timetable", timetableData);
 getAPIinfo("http://localhost:1000/api/v1/electives/student" + "/" + accountID, electivesData);
@@ -41,6 +45,7 @@ function getAPIinfo(url, mapVar) {
                         startTimes.push(value["Start Time"])
                         endTimes.push(value["End Time"])
                         courseName.push(value["Module Name"])
+                        TSID.push(value["ID"])
                     }
                 })
                 
@@ -62,7 +67,7 @@ function getAPIinfo(url, mapVar) {
                     }
                     else {
                     monday.innerHTML += `
-                        <li class="cd-schedule__event">
+                        <li class="cd-schedule__event" onclick="Edit(${TSID[i]})">
                             <a data-start="${startTimes[i]}" data-end="${endTimes[i]}" data-content="${modules[i]} ${classNumbers[i]}" data-event="event-1" href="#0">
                                 <em class="cd-schedule__name">${modules[i]} - ${courseName[i]} ${classNumbers[i]} ${day[i]}</em>
                             </a>
@@ -86,7 +91,7 @@ function getAPIinfo(url, mapVar) {
                     }
                     else {
                         tuesday.innerHTML += `
-                        <li class="cd-schedule__event">
+                        <li class="cd-schedule__event" onclick="Edit(${TSID[i]})">
                             <a data-start="${startTimes[i]}" data-end="${endTimes[i]}" data-content="${modules[i]} ${classNumbers[i]}" data-event="event-1" href="#0">
                                 <em class="cd-schedule__name">${modules[i]} - ${courseName[i]} ${classNumbers[i]} ${day[i]}</em>
                             </a>
@@ -110,7 +115,7 @@ function getAPIinfo(url, mapVar) {
                     }
                     else {
                         wednesday.innerHTML += `
-                        <li class="cd-schedule__event">
+                        <li class="cd-schedule__event" onclick="Edit(${TSID[i]})">
                             <a data-start="${startTimes[i]}" data-end="${endTimes[i]}" data-content="${modules[i]} ${classNumbers[i]}" data-event="event-1" href="#0">
                                 <em class="cd-schedule__name">${modules[i]} - ${courseName[i]} ${classNumbers[i]} ${day[i]}</em>
                             </a>
@@ -128,13 +133,14 @@ function getAPIinfo(url, mapVar) {
                             <li class="cd-schedule__event">
                                 <a data-start="${startTimes[i]}" data-end="${endTimes[i]}" data-content="${modules[i]} ${classNumbers[i]}" data-event="event-2" href="#0">
                                 <em class="cd-schedule__name">${modules[i]} - ${courseName[i]} ${classNumbers[i]} ${day[i]}</em>
+                                <input type="hidden" id="TSID" name="TSID" value="${}">
                                 </a>
                             </li>
                         `
                     }
                     else {
                         thursday.innerHTML += `
-                        <li class="cd-schedule__event">
+                        <li class="cd-schedule__event" onclick="Edit(${TSID[i]})">
                             <a data-start="${startTimes[i]}" data-end="${endTimes[i]}" data-content="${modules[i]} ${classNumbers[i]}" data-event="event-1" href="#0">
                                 <em class="cd-schedule__name">${modules[i]} - ${courseName[i]} ${classNumbers[i]} ${day[i]}</em>
                             </a>
@@ -158,7 +164,7 @@ function getAPIinfo(url, mapVar) {
                     }
                     else {
                         friday.innerHTML += `
-                        <li class="cd-schedule__event">
+                        <li class="cd-schedule__event" onclick="Edit(${TSID[i]})">
                             <a data-start="${startTimes[i]}" data-end="${endTimes[i]}" data-content="${modules[i]} ${classNumbers[i]}" data-event="event-1" href="#0">
                                 <em class="cd-schedule__name">${modules[i]} - ${courseName[i]} ${classNumbers[i]} ${day[i]}</em>
                             </a>
@@ -173,6 +179,13 @@ function getAPIinfo(url, mapVar) {
         }
     }
     request.send();
+}
+
+function Edit(ID) {
+
+    localStorage.setItem("currentTimeslotID", ID)
+
+    window.location.href = 'editTimeslot.html'
 }
 
             // <li class="cd-schedule__event">

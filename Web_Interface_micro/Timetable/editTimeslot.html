@@ -80,6 +80,7 @@ input[type=submit]:hover {
   <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"></script>
   <script>
+
   let select = document.getElementById("startTime");
   for (let i = 9; i < 24; i++) {
     for (let j = 0; j < 4; j++) {
@@ -124,6 +125,8 @@ input[type=submit]:hover {
             </ul>
         </div>
     </nav> 
+
+    <button type="button" onclick="clearTSID() window.location.href = 'viewTimetable.html';" class="btn btn-info">Back</button>
 
 <h2>Edit Timeslot</h2>
 <p>Resize the browser window to see the effect. When the screen is less than 600px wide, make the two columns stack on top of each other instead of next to each other.</p>
