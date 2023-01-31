@@ -109,26 +109,25 @@ After that, with those considerations in mind, the team came together to set our
     - Facility Table 
     - Booking  Table
 - Food Ordering Microsvc.
-  -Food Ordering Database
+  - Food Ordering Database
     - Orders Table 
     - Restaurant Table 
     - Menu Item Table 
     - Order Item Table
 - Timetable Management Microsvc.
-  -Timetable Management Database
+  - Timetable Management Database
     - Timetable Table
     - Timeslot Table
 - Results Microsvc. 
-  -Results Database
+  - Results Database
     - Module Table 
     - TakenModule Table
     - GPA Table
 
 
-
 ## Release Notes 
 
-Latest Version: Working Features of Account and Facility Booking Feature (as of 31/01/2023) 
+Latest Version: Working Features for Authentication, Account and Facility Booking Feature / Management (tested as of 31/01/2023) 
 
 
 ## Deployment Instructions 
