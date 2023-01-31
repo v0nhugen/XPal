@@ -37,18 +37,22 @@ Phase 1 of the project started off with the team coming together to implement th
   - Food Ordering 
   - Facility Booking
 
-#### Identifying the potential users / Target Audience
+#### Identifying the potential users / Target Audience and their interactions
 
-- Admin  
+- Admin    
 - Students
 
 
 #### Business Functionalities Listed Down based on different types of context: 
 
-- Admin Context
+In the context of XPAL, a student self-service system, the context can be defined as the area of the problem space that deals with student-school interaction and management. The context of XPAL would include entities such as students, teachers, parents, facilities, food, timings, and fees.
 
+The bounded context of XPAL would encompass the features and functionalities of the system, such as student account management, facility booking, food ordering, timetable management, and fee payment. The context of XPAL would help to manage the complexity of the domain by isolating and focusing on the specific aspect of the problem space that deals with student-school interaction and management.
 
-- Student Context
+The context of XPAL would also help to align the system's models and entities with the business goals and objectives of providing a centralized and efficient student self-service system that streamlines the various processes and activities associated with student-school interaction. The context of XPAL would provide a clear and focused design that helps to ensure that the system meets the needs of the students, teachers, and parents, and provides a seamless and convenient experience.
+
+Therefore, users with the Admin role in XPAL are able to change and configure some of the settings in the different bounded contexts. Whereas the users with a student role would be able to access these features as an end-user. This separation of roles and responsibilities helps to ensure that the system is secure, manageable, and flexible, and that the user experience is optimized for both the Admins and the students. The different bounded contexts within XPAL would each have their own set of rules and requirements, and the context would provide the boundaries that help to manage the complexity of the domain and ensure that the models and entities are aligned with the business goals and objectives.
+
 ### Phase 2: Implementation of Tactical Design
 
 ## Architecture Diagrams
