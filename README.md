@@ -55,44 +55,74 @@ Therefore, users with the Admin role in XPAL are able to change and configure so
 
 ### Phase 2: Implementation of Tactical Design
 
-## Architecture Diagrams
-- High level diagrams that illustrate the relationships between microservices and their components
+The Tactical Design approach allowed the team to come together and make discussions to think about the application from a more technical perspective. For example, such as the ways and technological considerations used to implement the application. The finalized platforms / languages used are: 
 
-## Data Modelling
-# Documentation of data strucutres and relationships used by the microservices
-
-- Account Microsvc.
-  - Account Table
-- Facility Booking Microsvc.
-  - Facility Table 
-  - Booking  Table
-- Food Ordering Microsvc.
-  - Orders Table 
-  - Restaurant Table 
-  - Menu Item Table 
-  - Order Item Table
-- Timetable Management Microsvc.
-  - Timetable Table
-  - Timeslot Table
-- Academic Score Management Microsvc. 
-  - Module Table 
-  - TakenModule Table
-  - GPA Table
-
-## Languages / Platforms Used
-# Backend Development 
+#### Languages / Platforms Used
+##### Backend Development 
   - GO Language 
   - MySQL Database
-# Frontend Development
+##### Frontend Development
   - HTML + Bootstrap  
   - Javascript
-# Cloud Deployment
+##### Cloud Deployment
   - Google Cloud Platform (GCP)
-# Communication 
+##### Communication 
   - Microsoft Teams 
   - Telegram 
   - Discord
   - GitHub
+
+#### Testing
+  - CORS 
+  - Live View
+  - Console
+
+
+Research processes on DDD and software engineering concepts such as loose coupling are also included to ensure that the microservices which are being developed are loosely coupled and have minimal dependencies amongst each other. Furthermore, it is understood that in the Bounded Context of each subdomain, there should be specific microservices which help to solve a specifc task flow / business problem, along with their separated databases, and API's. 
+
+#### Finalized Microservices 
+1. Account Microservice 
+2. Facility Booking Microservice 
+3. Food Ordering Microservice
+4. Timetable Microservice
+5. Results Microservice 
+6. Payment Microservice 
+7. Web Interface Microservice
+
+Furthermore, there will be various ways to describe how context works in each of these microservices. For example, The Student and Merchant microservices would contain features that allow the user to create Student and Merchant accounts and manage their food ordering. Because of this, the term "Order" in the Student and Merchant contexts would mean different things. As a Student, they would be able to place food orders and view their order history. However, for Merchants, they would receive food orders automatically, view ongoing orders, and have the option to accept and fulfill them.
+
+
+Then, each member had is tasked to first develop our microservices separately and test them using our own console interfaces before committing new changes to this repository to ensure that the initially developed REST API endpoints are working properly. 
+
+After that, with those considerations in mind, the team came together to set our data structures, tables and relationships in each of our databases.
+
+#### Data Modelling
+# Documentation of data strucutres and relationships used by the microservices
+
+- Account Microsvc.
+  - Account Database
+    - Account Table 
+      - AccountID
+- Facility Booking Microsvc.
+  - Facility Booking Database
+    - Facility Table 
+    - Booking  Table
+- Food Ordering Microsvc.
+  -Food Ordering Database
+    - Orders Table 
+    - Restaurant Table 
+    - Menu Item Table 
+    - Order Item Table
+- Timetable Management Microsvc.
+  -Timetable Management Database
+    - Timetable Table
+    - Timeslot Table
+- Results Microsvc. 
+  -Results Database
+    - Module Table 
+    - TakenModule Table
+    - GPA Table
+
 
 
 ## Release Notes 
