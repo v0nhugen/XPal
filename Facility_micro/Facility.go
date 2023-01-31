@@ -123,7 +123,7 @@ func viewfacility(w http.ResponseWriter, r *http.Request) {
 	if err != nil {
 		fmt.Println(err)
 	}
-
+	facilitylist = map[string]Facility{}
 	for results.Next() {
 
 		var f Facility

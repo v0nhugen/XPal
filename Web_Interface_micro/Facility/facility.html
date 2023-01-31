@@ -64,7 +64,7 @@
                         <table id="facilityTable" class="table table-striped table-bordered mb-3" style="width:100%"></table>
                         <hr>
                         <!-- Edit -->
-                        <h5 class="text-center mt-3 mb-3">🗑️ Edit Facility</h5>
+                        <h5 class="text-center mt-3 mb-3">✏️ Edit Facility</h5>
                         <form onsubmit="return changeDetails()">
                             <div class="row justify-content-center">
                                 <div class="col-md-9">
@@ -78,24 +78,24 @@
                             <div class="row justify-content-center">
                                 <div class="col-md-9">
                                     <div class="form-group">
-                                        <label hidden for="txtFirstName" class="h5"></label>
-                                        <input class="form-control rounded-pill" type="text" placeholder="First Name" name="txtFirstName" id="txtFirstName" required />
+                                        <label hidden for="txtName" class="h5"></label>
+                                        <input class="form-control rounded-pill" type="text" placeholder="Updated Name" name="txtName" id="txtName" required />
                                     </div>
                                 </div>
                             </div>
                             <div class="row justify-content-center">
                                 <div class="col-md-9">
                                     <div class="form-group">
-                                        <label hidden for="txtLastName"></label>
-                                        <input class="form-control rounded-pill" type="text" placeholder="Last Name" name="txtLastName" id="txtLastName" required />
+                                        <label hidden for="txtDescription"></label>
+                                        <input class="form-control rounded-pill" type="text" placeholder="Updated Description" name="txtDescription" id="txtDescription" required />
                                     </div>
                                 </div>
                             </div>
                             <div class="row justify-content-center">
                                 <div class="col-md-9">
                                     <div class="form-group">
-                                        <label hidden for="txtEmail"></label>
-                                        <input class="form-control rounded-pill" type="text" placeholder="Email" name="txtEmail" id="txtEmail" required />
+                                        <label hidden for="txtCapacity"></label>
+                                        <input class="form-control rounded-pill" type="number" placeholder="Updated Capacity" name="txtCapacity" id="txtCapacity" required />
                                     </div>
                                 </div>
                             </div>
@@ -125,6 +125,50 @@
                             </div>
                         </form>
                         <hr>
+
+                        <!-- Create -->
+                        <h5 class="text-center mt-3 mb-3">🆕 Create Facility</h5>
+                        <form onsubmit="return createFacility()">
+                            <div class="row justify-content-center">
+                                <div class="col-md-9">
+                                    <div class="form-group">
+                                        <label hidden for="txtFacilIDCreate" class="h5"></label>
+                                        <input class="form-control rounded-pill" type="text" placeholder="New Facility ID" name="txtFacilIDCreate" id="txtFacilIDCreate" required />
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row justify-content-center">
+                                <div class="col-md-9">
+                                    <div class="form-group">
+                                        <label hidden for="txtNameCreate" class="h5"></label>
+                                        <input class="form-control rounded-pill" type="text" placeholder="New Name" name="txtNameCreate" id="txtNameCreate" required />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row justify-content-center">
+                                <div class="col-md-9">
+                                    <div class="form-group">
+                                        <label hidden for="txtDescriptionCreate"></label>
+                                        <input class="form-control rounded-pill" type="text" placeholder="New Description" name="txtDescriptionCreate" id="txtDescriptionCreate" required />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row justify-content-center">
+                                <div class="col-md-9">
+                                    <div class="form-group">
+                                        <label hidden for="txtCapacityCreate"></label>
+                                        <input class="form-control rounded-pill" type="number" placeholder="New Capacity" name="txtCapacityCreate" id="txtCapacityCreate" required />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row justify-content-center">
+                                <div class="col-md-3 mt-2">
+                                    <button class="btn btn-success btn-block text-white font-weight-bold">Create</button>
+                                </div>
+                            </div>
+                        </form>
+                        <hr class="mb-5">
 
                         <!-- Back/Refresh Buttons -->
                         <div class="row justify-content-center">
@@ -378,7 +422,67 @@
             request.send()
 
             return false
-        }
-         </script>
+            }
+
+            function changeDetails() {
+            var request = new XMLHttpRequest()
+
+            const name = document.getElementById("txtName").value
+            const description = document.getElementById("txtDescription").value
+            const capacity = document.getElementById("txtCapacity").value
+            const facilId = document.getElementById("editSelection").value
+            
+            request.open("PUT", "http://localhost:5000/facility/"+ facilId)
+
+            const json = {
+            "Facility": name,
+            "Description": description,
+            "Capacity": capacity,
+            }
+
+            request.onload = function () {     
+                if (request.status === 202) {
+                    populateFacility()
+                    alert("Facility Successfully Updated!")
+
+                } else {
+                    alert("There was an error. Please Try Again!")
+                }
+            }
+            request.send(JSON.stringify(json))
+            }
+
+            function createFacility() {
+                var request = new XMLHttpRequest()
+            
+                const name = document.getElementById("txtNameCreate").value
+                const description = document.getElementById("txtDescriptionCreate").value
+                const capacity = document.getElementById("txtCapacityCreate").value
+                const facilId = document.getElementById("txtFacilIDCreate").value         
+            
+                request.open("POST", "http://localhost:5000/facility/"+ facilId.toString());
+            
+                const json = {
+                "Facility": name,
+                "Description": description,
+                "Capacity": capacity,
+                }
+        
+                request.onload = function () {     
+                    if (request.status === 202) {
+                        populateFacility()
+                        alert("Facility Created Successfully!")
+                    } else if (request.status === 409) {
+                        alert("Facility ID Already in Use!");
+                    } else {
+                        alert("Error! Please Contact Our Staff.");
+                    }
+                }
+    
+                request.send(JSON.stringify(json))
+                return false
+            }
+
+        </script>
       </body>
    </html>
