@@ -124,7 +124,67 @@ After that, with those considerations in mind, the team came together to set our
     - TakenModule Table
     - GPA Table
 
+# Microservice Documentation 
+## Account Microservice
+  ### Features: 
+    - Student
+     - Create Account 
+      - Reset Password
+      - Authentication (Log In / Out)
+      - View Account Informaton 
+      - Edit Account Information 
+    - Admin 
+      - Delete Student Accounts
+   ### Endpoints:
+   
+##  Facility Booking Microservice
+  ### Features: 
+    - Student 
+      - Make Booking 
+      - View Booking History
+      - View Facility
+    - Admin 
+      - Create Facility 
+      - Edit Facility 
+      - View Facility 
+      - Delete Facility
+  ### Endpoints:
+ 
+ ## Timetable Management Microservice
+  ### Features: 
+    - Student 
+      - Create Tasks 
+      - Edit Created Tasks 
+      - Delete Created Tasks
+    - Admin
+      - Add / Edit / Delete Elective Modules 
+      - Add / Edit / Delete Time Slots 
+      
+   ### Endpoints:
+   
+ ## Food Ordering Mircroservice 
+  ### Features:
+    - Student 
+    - Admin
+    - Merchant
+    
+   ### Endpoints:
+   
+ ## Results Microservice
+  ### Features:
+    - Student 
+    - Admin 
+    
+  ### Endpoints 
+      
+      
+## CI / CD (Continuous Integration / Continuous Developement)
 
+
+## High Cohesion 
+
+## Low Coupling
+      
 ## Release Notes 
 
 Latest Version: Working Features for Authentication, Account and Facility Booking Feature / Management (tested as of 31/01/2023) 
