@@ -16,9 +16,9 @@ XPAL is a cutting-edge student-school platform that revolutionizes the way stude
 
 Before commencing the development of this application, the team has done extensive research on the concepts of Domain-Driven Design during Assignment 1. To elaborate, DDD is a software design approach used to prioritize the modelling and understanding of complex busines domains. The implementation of DDD helps to emphasize and focus on creating clear understanding of the existing problem space and align them with the language and concepts of domain experts through the usage of ubiquitous language. 
 
-### Implementation of Strategic Design 
+### Phase 1: Implementation of Strategic Design 
 
-### Implementation of Tactical Design
+### Phase 2: Implementation of Tactical Design
 
 ## Architecture Diagrams
 - High level diagrams that illustrate the relationships between microservices and their components
