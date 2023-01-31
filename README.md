@@ -7,7 +7,7 @@ XPAL is a cutting-edge student-school platform that revolutionizes the way stude
 2. (S         ) Mahshukurrahman S/O Sulthan Abdul Khader 
 3. (S10203389J) Hugo Von Louwen Dorosan                  
 4. (S10203389J) Lai Wai Keat                             
-5. (S         ) Chng Boon Chong                          
+5. (S10208460H) Chng Boon Chong                          
 6. (S10207469K) Marcus Hon Wei Yang                      
 
 # Design Considerations 
@@ -173,7 +173,11 @@ After that, with those considerations in mind, the team came together to set our
  ## Results Microservice
   ### Features:
     - Student 
+      - View Current Modules Results
+      - View Cumulative GPA
+      - View Current GPA
     - Admin 
+      - Edit Grades for Modules for a student
     
   ### Endpoints 
       
