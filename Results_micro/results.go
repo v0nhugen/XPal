@@ -45,7 +45,7 @@ func main() {
 	router := mux.NewRouter()
 	fmt.Println("Listening at port 5000")
 	router.HandleFunc("/api/v1/Modules", moduleFunc).Methods("GET")
-	router.HandleFunc("/api/v1/Results/{accountID}", resultsFunc).Methods("GET", "PUT")
+	router.HandleFunc("/api/v1/Results/{accountID}", resultsFunc).Methods("GET", "PUT", "OPTIONS")
 	router.HandleFunc("/api/v1/GPA/{accountID}", gpaFunc).Methods("GET")
 	log.Fatal(http.ListenAndServe(":5000", router)) // MUST EDIT
 }
@@ -131,7 +131,7 @@ func resultsFunc(w http.ResponseWriter, r *http.Request) {
 		//====================================
 		// ADMIN FUNCTIONS
 		//====================================
-	} else if firstChar == "A" { // ADMIN FUNCTIONS
+	} else if firstChar == "a" { // ADMIN FUNCTIONS
 		if r.Method == "GET" {
 			// Get all taken module results from all student accounts
 			db, err := sql.Open("mysql", "user:password@tcp(127.0.0.1:3306)/results_db")
@@ -234,11 +234,12 @@ func resultsFunc(w http.ResponseWriter, r *http.Request) {
 					if err != nil {
 						panic(err.Error())
 					}
-					db.Exec("UPDATE TakenModule SET grade = ?, gradepoints = ? WHERE takenModID = ? AND accountID = ?", &etm.Grade, &etm.Gradepoints, &etm.TakenModID, &etm.AccountID)
+					db.Exec("UPDATE TakenModule SET grade = ?, gradepoints = ? WHERE takenModID = ?", &etm.Grade, &etm.Gradepoints, &etm.TakenModID)
 					defer db.Close()
 
 					// Return http accepted code
 					w.WriteHeader(http.StatusAccepted)
+
 				}
 			}
 		}

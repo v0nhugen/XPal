@@ -1,0 +1,288 @@
+<!-- FOR ICONS -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+<style type="text/css">
+    .table {
+        margin: 0 auto;
+        width: 20%;
+        /* text-align: center; */
+    }
+    .header {
+        padding: 30px;
+        text-align: center;
+        background: rgb(37, 37, 242);
+        color: white;
+        font-size: 15px;
+    }
+    .header1 {
+        margin-top: 10px;
+        text-align: center;
+        color: black;
+        font-size:3px;
+    }
+    .container {
+        margin-top: 1px;
+    }
+    .formContainer {
+        box-sizing: border-box;
+        border-radius: 1rem;
+        background-color: hsl(0, 0%, 100%);
+        border: 4px solid hsl(0, 0%, 90%);
+        padding-top: 100px;
+        padding-bottom: 100px;
+        padding-left: 500px;
+        padding-right: 500px;
+    }
+    h4 {
+        padding-top: 40px;
+    }
+    h3 {
+        padding-bottom: 15px;
+    }
+    button {
+        background-color: #4CAF50; /* Green */
+        border: none;
+        color: white;
+    }
+    select {
+        width: 100%;
+        padding:10px;
+        border-radius:10px;
+    }
+</style>
+
+
+<!-- HEAD containing bootstrap -->
+<!DOCTYPE html>
+<html lang="en">
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XPAL Login</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.1/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"></script>
+</head>
+
+<!-- CALLS checkAccount() script to obtain accountID -->
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-md bg-primary navbar-dark">
+    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#publicNavbar">
+        <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="publicNavbar">
+        <ul class="navbar-nav mr-auto">
+            <li class="nav-item">
+                <div class="navbar-brand text-white text-lg">XPAL: Empowering Students</div>
+            </li>
+        </ul>
+        <ul class="navbar-nav ml-auto">
+            <li class="nav-item">
+                <a class="nav-link text-white ml-2" href="portal.html">Home</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link text-white ml-2" href="Account/account.html">Account</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link text-white ml-2" href="">Academics</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link text-white ml-2" href="Timetable/viewTimetable.html">Timetable</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link text-white ml-2" href="">Payment</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link text-white ml-2" href="">Facility</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link text-white ml-2" href="">Ordering</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link text-white ml-4 btn btn-danger" href="/index.html" onclick="logOut()">Sign
+                    Out</a>
+            </li>
+        </ul>
+    </div>
+</nav>
+
+<body>
+    <div class="header">
+        <img src="../src/images/academics.png" class="rounded-square mb-3 mx-auto" width="120" alt="Academics">
+        <h1>Results</h1>
+        <p>Admin Portal</p>
+    </div>
+    <div class="header1">
+        <h4>Module Results</h4>
+    </div>
+    <div class="table-responsive">
+        <div class="container pt-5">
+            <table class="table table-striped">
+                <tr class="bg-info">
+                    <th class="bg-primary text-white"> Taken Module ID </th>
+                    <th class="bg-primary text-white"> Account ID </th>
+                    <th class="bg-primary text-white"> Academic Year </th>
+                    <th class="bg-primary text-white"> Academic Semester </th>
+                    <th class="bg-primary text-white"> Module Code </th>
+                    <th class="bg-primary text-white"> Module Grade </th>
+                    <th class="bg-primary text-white"> Module Gradepoints </th>
+                </tr>
+                <tbody id="resultstable">
+
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="formContainer">
+        <h3> Edit Module Grades </h3>
+        <form>
+            <div class="form-group">
+              <label for="takenmodID input">Taken Module ID:</label>
+              <select id="id-dropdown" name="id-dropdown"></select>    
+            </div>
+            <div class="form-group">
+              <label for="grade">Grade:</label>
+              <select id="grade-dropdown">
+                <option>A+</option>
+                <option>A</A>
+                <option>A-</option>
+                <option>B+</option>
+                <option>B-</option>
+                <option>A+</option>
+                <option>A</option>
+                <option>A-</option>
+                <option>B+</option>
+                <option>B</option>
+                <option>B-</option>
+                <option>C+</option>
+                <option>C</option>
+                <option>C-</option>
+                <option>D+</option>
+                <option>D</option>
+                <option>D-</option>
+                <option>F</option>
+              </select>
+            </div>
+            <button type="button" class="btn btn-default" onclick="updateGrade()">Submit Changes</button>
+        </form>
+    </div>
+
+</body>
+
+
+
+<!-- FOR FUNCTIONS, CALL TO RESULTS MICROSERVICE -->
+<script>
+    // For testing purposes!!!
+    //localStorage.setItem("accountKey", "admin");
+
+    //  var myArray = [
+    //   {'TakenModID': '1','AccountID': 'S10202630','AcadYear': '1','AcadSemester': '1','Mod_code': 'ETI','Grade': 'C','Gradepoints': '16'},
+    //   {'TakenModID': '2','AccountID': 'S10202630','AcadYear': '1','AcadSemester': '1','Mod_code': 'ETI','Grade': 'C','Gradepoints': '16'},
+    // ]
+    var resultsArray = []
+
+    // For taken module ID Dropbox
+    let dropdown = document.getElementById('id-dropdown');
+    dropdown.length = 0;
+    let defaultOption = document.createElement('option');
+    dropdown.selectedIndex = 0;
+
+    $.ajax({
+        method: 'GET',
+        url: 'http://localhost:5000/api/v1/Results/' + localStorage.accountKey,
+        success: function (response) {
+
+            var returnedData = JSON.parse(response);
+
+            console.log(returnedData)
+
+            resultsArray = returnedData
+
+            //console.log(resultsArray)
+            //console.log(typeof resultsArray);
+
+            // For taken module ID Dropbox options from JSON
+            let option;
+            for (let i = 0; i < resultsArray.length; i++) {
+                option = document.createElement('option');
+                option.text = resultsArray[i].TakenModID;
+                dropdown.add(option);
+            }
+
+            buildResultsTable(resultsArray)
+        }
+    })
+
+    
+    function updateGrade(){
+        var secondResultsArray = []
+
+        // let selectedModuleID = document.querySelector('#id-dropdown');
+        // let selectedGrade = document.querySelector('#grade-dropdown');
+
+        var selectedModuleID = document.getElementById("id-dropdown");
+        var selectedGrade = document.getElementById("grade-dropdown");
+        
+        var selectedModuleCode = ""
+
+        $.ajax({
+        method: 'GET',
+        url: 'http://localhost:5000/api/v1/Results/' + localStorage.accountKey,
+        success: function (response) {
+            var secondReturnedData = JSON.parse(response);
+            secondResultsArray = secondReturnedData
+
+            console.log(secondResultsArray)
+            for (let i = 0; i < secondResultsArray.length; i++) {
+                if (secondResultsArray[i].TakenModID == selectedModuleID.value) {
+                    selectedModuleCode = secondResultsArray[i].Mod_code
+                    
+                    // Sending to API
+                    var request = new XMLHttpRequest()
+                    request.open("PUT", "http://localhost:5000/api/v1/Results/" + localStorage.accountKey);
+
+                    const json = {
+                        "TakenModID": parseInt(selectedModuleID.value),
+                        "Grade": selectedGrade.value,
+                        "Mod_code": selectedModuleCode,
+                    }
+                    console.log(json)
+                    request.send(JSON.stringify(json))
+                    
+                }
+            }
+            alert("Changes successfully submitted. Refresh page to review new changes!");
+        }
+        })
+    }
+
+
+    function buildResultsTable(data) {
+        var table = document.getElementById('resultstable')
+
+        for (var i = 0; i < data.length; i++) {
+            var row = `<tr>
+                            <td>${data[i].TakenModID}</td>
+                            <td>${data[i].AccountID}</td>
+                            <td>${data[i].AcadYear}</td>
+                            <td>${data[i].AcadSemester}</td>
+                            <td>${data[i].Mod_code}</td>
+                            <td>${data[i].Grade}</td>
+                            <td>${data[i].Gradepoints}</td>
+                        </tr>`
+            table.innerHTML += row
+        }
+    }
+
+    function logOut() {
+        localStorage.removeItem("accountKey");
+    }
+</script>
+
+</html>
