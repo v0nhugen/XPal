@@ -10,48 +10,12 @@
          <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"></script>
          <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js"></script>
          <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"></script>
+         <script src="https://code.jquery.com/jquery-1.10.2.js"></script>
          <link rel="stylesheet" type="text/css" href="src/style.css">
       </head>
       <body onload="javascript:checkAccount()">
-         <nav class="navbar navbar-expand-md bg-primary navbar-dark">
-            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#publicNavbar">
-            <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="publicNavbar">
-               <ul class="navbar-nav mr-auto">
-                  <li class="nav-item">
-                     <div class="navbar-brand text-white text-lg">XPAL: Empowering Students</div>
-                  </li>
-               </ul>
-               <ul class="navbar-nav ml-auto">
-                  <li class="nav-item">
-                     <a class="nav-link text-white ml-2" href="portal.html">Home</a>
-                  </li>
-                  <li class="nav-item">
-                     <a class="nav-link text-white ml-2" href="Account/account.html">Account</a>
-                  </li>
-                  <li class="nav-item">
-                     <a class="nav-link text-white ml-2" href="">Academics</a>
-                  </li>
-                  <li class="nav-item">
-                     <a class="nav-link text-white ml-2" href="Timetable/viewTimetable.html">Timetable</a>
-                  </li>
-                  <li class="nav-item">
-                     <a class="nav-link text-white ml-2" href="">Payment</a>
-                  </li>
-                  <li class="nav-item">
-                     <a class="nav-link text-white ml-2" href="">Facility</a>
-                  </li>
-                  <li class="nav-item">
-                     <a class="nav-link text-white ml-2" href="">Ordering</a>
-                  </li>
-                  <li class="nav-item">
-                     <a class="nav-link text-white ml-4 btn btn-danger" href="/index.html" onclick="logOut()">Sign Out</a>
-                  </li>
-               </ul>
-            </div>
-         </nav>
-         <div class="container">
+        <div id="nav-placeholder"></div>
+        <div class="container">
             <div class="row justify-content-center">
                <div class="col-md-12">
                   <div class="card mt-5">
@@ -61,7 +25,53 @@
                         <hr class="mb-1">
                      </div>
                      <div class="container-fluid mb-12" id="contentBox">
-                        <table id="facilityTable" class="table table-striped table-bordered mb-5" style="width:100%"></table>
+                        <table id="facilityTable" class="table table-striped table-bordered mb-3" style="width:100%"></table>
+                        <hr>
+                        <!-- Edit -->
+                        <h5 class="text-center mt-3 mb-3">✏️ Edit Facility</h5>
+                        <form onsubmit="return changeDetails()">
+                            <div class="row justify-content-center">
+                                <div class="col-md-9">
+                                    <div class="form-group">
+                                        <select class="custom-select" name="selection" id="editSelection">
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row justify-content-center">
+                                <div class="col-md-9">
+                                    <div class="form-group">
+                                        <label hidden for="txtName" class="h5"></label>
+                                        <input class="form-control rounded-pill" type="text" placeholder="Updated Name" name="txtName" id="txtName" required />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row justify-content-center">
+                                <div class="col-md-9">
+                                    <div class="form-group">
+                                        <label hidden for="txtDescription"></label>
+                                        <input class="form-control rounded-pill" type="text" placeholder="Updated Description" name="txtDescription" id="txtDescription" required />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row justify-content-center">
+                                <div class="col-md-9">
+                                    <div class="form-group">
+                                        <label hidden for="txtCapacity"></label>
+                                        <input class="form-control rounded-pill" type="number" placeholder="Updated Capacity" name="txtCapacity" id="txtCapacity" required />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row justify-content-center">
+                                <div class="col-md-3 mt-2">
+                                    <button class="btn btn-warning btn-block text-white font-weight-bold">Update</button>
+                                </div>
+                            </div>
+                        </form>
+                        <hr>
+
+                        <!-- Delete -->
                         <h5 class="text-center mt-3 mb-3">🗑️ Delete Facility</h5>
                         <form onsubmit="return deleteFacility()">
                             <div class="row justify-content-center">
@@ -73,20 +83,75 @@
                             </div>
                             </div>
                             <div class="row justify-content-center">
-                            <div class="col-md-2 mt-2">
-                                <button class="btn btn-danger btn-block font-weight-bold">Delete</button>
-                            </div>
-                            <div class="col-md-1 mt-2 mb-4">
-                                <a class="btn btn-primary text-white btn-block font-weight-bold" onclick="javascript:populateFacility()">↻</a>
-                            </div>
+                                <div class="col-md-2 mt-2">
+                                    <button class="btn btn-danger btn-block font-weight-bold">Delete</button>
+                                </div>
                             </div>
                         </form>
+                        <hr>
+
+                        <!-- Create -->
+                        <h5 class="text-center mt-3 mb-3">🆕 Create Facility</h5>
+                        <form onsubmit="return createFacility()">
+                            <div class="row justify-content-center">
+                                <div class="col-md-9">
+                                    <div class="form-group">
+                                        <label hidden for="txtFacilIDCreate" class="h5"></label>
+                                        <input class="form-control rounded-pill" type="text" placeholder="New Facility ID" name="txtFacilIDCreate" id="txtFacilIDCreate" required />
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row justify-content-center">
+                                <div class="col-md-9">
+                                    <div class="form-group">
+                                        <label hidden for="txtNameCreate" class="h5"></label>
+                                        <input class="form-control rounded-pill" type="text" placeholder="New Name" name="txtNameCreate" id="txtNameCreate" required />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row justify-content-center">
+                                <div class="col-md-9">
+                                    <div class="form-group">
+                                        <label hidden for="txtDescriptionCreate"></label>
+                                        <input class="form-control rounded-pill" type="text" placeholder="New Description" name="txtDescriptionCreate" id="txtDescriptionCreate" required />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row justify-content-center">
+                                <div class="col-md-9">
+                                    <div class="form-group">
+                                        <label hidden for="txtCapacityCreate"></label>
+                                        <input class="form-control rounded-pill" type="number" placeholder="New Capacity" name="txtCapacityCreate" id="txtCapacityCreate" required />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row justify-content-center">
+                                <div class="col-md-3 mt-2">
+                                    <button class="btn btn-success btn-block text-white font-weight-bold">Create</button>
+                                </div>
+                            </div>
+                        </form>
+                        <hr class="mb-5">
+
+                        <!-- Back/Refresh Buttons -->
+                        <div class="row justify-content-center">
+                            <div class="col-md-2 mt-2">
+                                <a class="btn btn-primary btn-block font-weight-bold" href="/portal.html">Back</a>
+                            </div>
+                            <div class="col-md-1 mt-2 mb-4">
+                                <a class="btn btn-dark text-white btn-block font-weight-bold" onclick="javascript:populateFacility()">↻</a>
+                            </div>
+                        </div>
                      </div>
                   </div>
                </div>
             </div>
          </div>
          <script>
+            $(function(){
+            $("#nav-placeholder").load("/nav.html");
+            });
             function checkAccount(){
                 accountKey = localStorage.accountKey
                 var content = document.getElementById("cT")
@@ -99,6 +164,7 @@
                     contentAdmin.innerText = "🔑 XPAL Admin: Facility 🔑"
             
                     populateFacility()
+
                 } else {
                     content.innerHTML = "XPAL Portal: Facility"
                     contentAdmin.innerText = ""
@@ -198,6 +264,7 @@
                 var request = new XMLHttpRequest();
                 var table = document.getElementById("facilityTable");
                 var select = document.getElementById("bookingFacility");
+                var select2 = document.getElementById("editSelection");
                 accountKey = localStorage.accountKey
             
                 request.open("GET", "http://localhost:5000/facility");
@@ -221,7 +288,15 @@
                     var insertOption = document.createElement("option");
                     insertOption.textContent = "Select Facility";
                     insertOption.value = "Select Facility";
-                    select.appendChild(insertOption);    
+                    select.appendChild(insertOption); 
+
+                    if (accountKey == 'admin') {
+                        select2.innerHTML = ""
+                        var insertOption2 = document.createElement("option");
+                        insertOption2.textContent = "Select Facility";
+                        insertOption2.value = "Select Facility";
+                        select2.appendChild(insertOption2);
+                    }    
             
                     keys.forEach((key, index) => {
                         var facility = data.Facilities[key];
@@ -238,9 +313,16 @@
                         capacityCell.innerHTML = facility.Capacity;
                         
                         var insertOption = document.createElement("option");
-                            insertOption.textContent = key;
-                            insertOption.value = key;
-                            select.appendChild(insertOption);                  
+                        insertOption.textContent = key;
+                        insertOption.value = key;
+                        select.appendChild(insertOption); 
+                        
+                        if (accountKey == 'admin') {
+                            var insertOption2 = document.createElement("option");
+                            insertOption2.textContent = key;
+                            insertOption2.value = key;
+                            select2.appendChild(insertOption2);  
+                        }                                        
                     });
                 };
             
@@ -311,7 +393,67 @@
             request.send()
 
             return false
-        }
-         </script>
+            }
+
+            function changeDetails() {
+            var request = new XMLHttpRequest()
+
+            const name = document.getElementById("txtName").value
+            const description = document.getElementById("txtDescription").value
+            const capacity = document.getElementById("txtCapacity").value
+            const facilId = document.getElementById("editSelection").value
+            
+            request.open("PUT", "http://localhost:5000/facility/"+ facilId)
+
+            const json = {
+            "Facility": name,
+            "Description": description,
+            "Capacity": capacity,
+            }
+
+            request.onload = function () {     
+                if (request.status === 202) {
+                    populateFacility()
+                    alert("Facility Successfully Updated!")
+
+                } else {
+                    alert("There was an error. Please Try Again!")
+                }
+            }
+            request.send(JSON.stringify(json))
+            }
+
+            function createFacility() {
+                var request = new XMLHttpRequest()
+            
+                const name = document.getElementById("txtNameCreate").value
+                const description = document.getElementById("txtDescriptionCreate").value
+                const capacity = document.getElementById("txtCapacityCreate").value
+                const facilId = document.getElementById("txtFacilIDCreate").value         
+            
+                request.open("POST", "http://localhost:5000/facility/"+ facilId.toString());
+            
+                const json = {
+                "Facility": name,
+                "Description": description,
+                "Capacity": capacity,
+                }
+        
+                request.onload = function () {     
+                    if (request.status === 202) {
+                        populateFacility()
+                        alert("Facility Created Successfully!")
+                    } else if (request.status === 409) {
+                        alert("Facility ID Already in Use!");
+                    } else {
+                        alert("Error! Please Contact Our Staff.");
+                    }
+                }
+    
+                request.send(JSON.stringify(json))
+                return false
+            }
+
+        </script>
       </body>
    </html>

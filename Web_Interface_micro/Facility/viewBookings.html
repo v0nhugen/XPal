@@ -10,47 +10,11 @@
   <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"></script>
   <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"></script>
+  <script src="https://code.jquery.com/jquery-1.10.2.js"></script>
   <link rel="stylesheet" type="text/css" href="src/style.css">
 </head>
 <body onload="javascript:checkAccount()">
-    <nav class="navbar navbar-expand-md bg-primary navbar-dark">
-        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#publicNavbar">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="publicNavbar">
-            <ul class="navbar-nav mr-auto">
-                <li class="nav-item">
-                    <div class="navbar-brand text-white text-lg">XPAL: Empowering Students</div>
-                </li>
-            </ul>
-            <ul class="navbar-nav ml-auto">
-                <li class="nav-item">
-                    <a class="nav-link text-white ml-2" href="portal.html">Home</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link text-white ml-2" href="Account/account.html">Account</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link text-white ml-2" href="">Academics</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link text-white ml-2" href="Timetable/viewTimetable.html">Timetable</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link text-white ml-2" href="">Payment</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link text-white ml-2" href="">Facility</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link text-white ml-2" href="">Ordering</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link text-white ml-4 btn btn-danger" href="/index.html" onclick="logOut()">Sign Out</a>
-                </li>
-            </ul>
-        </div>
-    </nav> 
+    <div id="nav-placeholder"></div>
     <div class="container">
         <div class="row justify-content-center">
             <div class="col-md-12">
@@ -85,6 +49,9 @@
         </div>
     </div>
     <script>
+        $(function(){
+            $("#nav-placeholder").load("/nav.html");
+        });
         function checkAccount(){
             accountKey = localStorage.accountKey
             var content = document.getElementById("cT")
