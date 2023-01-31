@@ -30,6 +30,12 @@ function randomizeSMclassNum() {
 
 }
 
+function randomizeTSID() {
+
+  var string = string(Math.floor(Math.random() * 10)) + string(Math.floor(Math.random() * 10))
+  return string
+}
+
 function submitEdits() {
 
     var classNum = randomizeSMclassNum()
@@ -126,38 +132,77 @@ function createNewTask() {
 
     // GET ALL THE FORM VALUES
 
-    var classNum = randomizeSMclassNum()
+    var newTSID = randomizeTSID();
 
-    var modName = document.getElementById("taskName")
+    var classNum = randomizeSMclassNum();
+
+    var modName = document.getElementById("taskName");
     
-    var sd = document.getElementById("day")
+    var sd = document.getElementById("day");
     var slotDay = select.options[sd.selectedIndex].value
 
-    var st = document.getElementById("startTime")
+    var st = document.getElementById("startTime");
     var startTime = select.options[st.selectedIndex].value
 
-    var ed = document.getElementById("endTime")
+    var ed = document.getElementById("endTime");
     var endTime = select.options[ed.selectedIndex].value
 
-    var modCode = localStorage.getItem("accountID")
-    var modType = "Student"
-    var tcherName = "Student"
-    var tcherSal = "Mr."
-    var cbyID = localStorage.getItem("accountID")
-    var tsID = localStorage.getItem("currentTimeslotID")
+    var modCode = localStorage.getItem("accountID");
+    var modType = "Student";
+    var tcherName = "Student";
+    var tcherSal = "Mr.";
+    var cbyID = localStorage.getItem("accountID");
+    var tsID = localStorage.getItem("currentTimeslotID");
 
     // Create function to check whether it conflicts with current day and timing
-    // checkIfConflicting()
+    result = checkIfConflicting()
 
+    if (result == true) {
+      alert("Conflicting Timeslot")
+    } else if (result == false) {
+      
+      var request = new XMLHttpRequest();
+      request.open("POST", "http://localhost:1000/api/v1/timetable/" + newTSID, true);
+      request.setRequestHeader("Content-Type", "application/json");
+  
+      var payload = JSON.stringify({
+        "Class Number": classNum,
+        "Class Teacher Name": tcherName,
+        "Course Type": modType,
+        "Created By Acocunt ID": cbyID,
+        "End Time": endTime,
+        "Module Code": modCode,
+        "Module Name": modName,
+        "Salutation": tcherSal,
+        "Slot Day": slotDay,
+        "Start Time": startTime
+      });
+  
+      request.onreadystatechange = function() {
+      if (request.readyState === XMLHttpRequest.DONE && request.status === 200) {
+          console.log("Success:", request.responseText);
+      }
+      };
+  
+      request.send(payload);
+
+    }
 }
 
 function checkIfConflicting(day, startTime, endTime, TimetableData) {
 
   TimetableData.forEach(function(value) {
+    if (value["Slot Day"] != day) {
+      var index = TimetableData.indexOf(value);
+      TimetableData.splice(index, 1);
+    }
+  });
+
+  filteredData.forEach(function(value) {
     if (startTime > value["Start Time"] && endTime < value["End Time"]) {
-      
+      return true
     } else {
-      alert("Conflicting Time Slot")
+      return false
     }
   })
 
