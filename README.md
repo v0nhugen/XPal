@@ -2,17 +2,23 @@
 XPAL is a cutting-edge student-school platform that revolutionizes the way students, teachers, and parents interact and engage with each other. With XPAL, students have the power to manage their school life with ease through centralized access to key features like account management, facility booking, food ordering, timetable and academic score management, and fee payment. With a user-friendly interface and streamlined navigation, XPAL streamlines the process and makes student-self-service a breeze. Say goodbye to clunky systems and join the XPAL revolution for a smarter, more efficient, and connected educational experience.
 
 # A Cloud Native Project brought to you by Team KuberNerds
-## Members: 
-- Keane Dominic Travasso
-- Mahshukurrahman S/O Sulthan Abdul Khader
-- Hugo Von Louwen Dorosan 
-- Lai Wai Keat
-- Chng Boon Chong
-- Marcus Hon Wei Yang 
+## Project Members: 
+1. Keane Dominic Travasso
+2. Mahshukurrahman S/O Sulthan Abdul Khader
+3. Hugo Von Louwen Dorosan 
+4. Lai Wai Keat
+5. Chng Boon Chong
+6. Marcus Hon Wei Yang 
 
-## Design Considerations 
+# Design Considerations 
 
 # Domain-Driven Design (DDD) 
+
+Before commencing the development of this application, the team has done extensive research on the concepts of Domain-Driven Design during Assignment 1. To elaborate, DDD is a software design approach used to prioritize the modelling and understanding of complex busines domains. The implementation of DDD helps to emphasize and focus on creating clear understanding of the existing problem space and align them with the language and concepts of domain experts through the usage of ubiquitous language. 
+
+# Implementation of Strategic Design 
+
+# Implementation of Tactical Design
 
 ## Architecture Diagrams
 - High level diagrams that illustrate the relationships between microservices and their components
