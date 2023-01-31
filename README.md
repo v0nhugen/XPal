@@ -1,8 +1,8 @@
 # Project XPAL
 XPAL is a cutting-edge student-school platform that revolutionizes the way students, teachers, and parents interact and engage with each other. With XPAL, students have the power to manage their school life with ease through centralized access to key features like account management, facility booking, food ordering, timetable and academic score management, and fee payment. With a user-friendly interface and streamlined navigation, XPAL streamlines the process and makes student-self-service a breeze. Say goodbye to clunky systems and join the XPAL revolution for a smarter, more efficient, and connected educational experience.
 
-## A Cloud Native Project brought to you by Team KuberNerds
-# Members: 
+# A Cloud Native Project brought to you by Team KuberNerds
+## Members: 
 - Keane Dominic Travasso
 - Mahshukurrahman S/O Sulthan Abdul Khader
 - Hugo Von Louwen Dorosan 
