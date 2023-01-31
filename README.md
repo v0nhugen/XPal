@@ -37,10 +37,11 @@ Phase 1 of the project started off with the team coming together to implement th
   - Food Ordering 
   - Facility Booking
 
-#### Identifying the potential users / Target Audience and their interactions
+#### Identifying the potential users / Target Audience 
 
 - Admin    
 - Students
+- Food Merchant
 
 
 #### Business Functionalities Listed Down based on different types of context: 
