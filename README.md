@@ -3,12 +3,12 @@ XPAL is a cutting-edge student-school platform that revolutionizes the way stude
 
 # A Cloud Native Project brought to you by Team KuberNerds
 ## Project Members: 
-1. Keane Dominic Travasso                   (S10202630G)
-2. Mahshukurrahman S/O Sulthan Abdul Khader (S         )
-3. Hugo Von Louwen Dorosan                  (S         )
-4. Lai Wai Keat                             (S10203389J)
-5. Chng Boon Chong                          (S         )
-6. Marcus Hon Wei Yang                      (S10207469K)
+1. (S10202630G) Keane Dominic Travasso                   
+2. (S         ) Mahshukurrahman S/O Sulthan Abdul Khader 
+3. (S10203389J) Hugo Von Louwen Dorosan                  
+4. (S10203389J) Lai Wai Keat                             
+5. (S         ) Chng Boon Chong                          
+6. (S10207469K) Marcus Hon Wei Yang                      
 
 # Design Considerations 
 
