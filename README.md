@@ -16,17 +16,39 @@ XPAL is a cutting-edge student-school platform that revolutionizes the way stude
 
 Before commencing the development of this application, the team has done extensive research on the concepts of Domain-Driven Design during Assignment 1. To elaborate, DDD is a software design approach used to prioritize the modelling and understanding of complex busines domains. The implementation of DDD helps to emphasize and focus on creating clear understanding of the existing problem space and align them with the language and concepts of domain experts through the usage of ubiquitous language. 
 
-### Phase 1: Implementation of Strategic Design 
+### Phase 1: Implementation of Strategic Design (Defining Domains, Sub-Domains and Context)
 
 Strategic Design is a DDD approach that helped the team to understand and plan out the design of microservice architecture without going too in-depth on "how" the application would be implemented, such as the technology and language platforms that would be used. This phase is extremely important for the team because it prevents us from straying away from the true business capabiltiies of the software. XPAL is a web application that share similar features to the existing NPAL2 App developed by Ngee Ann Polytechnic. Moreover, a defined domain is important in the planning phase of this assignment because it helps to identify the actual business problems that the team is targeting to solve / assist with XPAL.
 
-Phase 1 of the project started off with the team coming together to implement the Strategic Design phase. The team met on 19 January to discuss on the abstract features of the domain, subdomains and context of the application. After the discussion with the team: 
+Phase 1 of the project started off with the team coming together to implement the Strategic Design phase. The team met on 19 January to discuss on the abstract features of the domain, subdomains and context of the application. Subdomains are a way to break down the large and complex business domain into smaller manageable parts. After continuous discussion, the team finalized the following: 
 
-The finalized Business Domain: Student Self-Service System 
-              Sub-Domains    : Student Account, Facility Booking, Food Ordering, Timetable Management, Academic Score Management, Fee Payment
+- Business Domain: Student Self-Service System 
+- Sub-Domain: Authentication & Account Management, Facility Booking, Food Ordering, Timetable Management, Academic Score Management, Fee Payment
+
+#### Differentiating between the different sub-domains
+
+- Generic Subdomains (common, reusable and generic subdomains that can be applied across multiple systems
+  - Authentication and Account Management
+- Core Subdomains (central and most important sub-domains that contribute to the core business values of XPAL)
+  - Timetable Management 
+  - Academic Score Management
+  - Fee Payment
+- Supporting Subdomain (to complement the core subdomains but are not substantial to maintain core businesss values of XPAL)
+  - Food Ordering 
+  - Facility Booking
+
+#### Identifying the potential users / Target Audience
+
+- Admin  
+- Students
 
 
+#### Business Functionalities Listed Down based on different types of context: 
 
+- Admin Context
+
+
+- Student Context
 ### Phase 2: Implementation of Tactical Design
 
 ## Architecture Diagrams
