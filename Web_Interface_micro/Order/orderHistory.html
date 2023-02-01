@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Order History</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" />
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"></script> 
+     <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js"></script>
+     <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"></script>
+    
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"/>
+     <link rel ="stylesheet" type="text/css" href="/Web_Interface_micro/src/style.css"/>
+
+</head>
+<body onload="javascript:checkAccount();javascript:getAllOrders();">
+    <nav class="navbar navbar-expand-md bg-primary navbar-dark">
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-toggle="collapse"
+        data-target="#publicNavbar"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="publicNavbar">
+        <ul class="navbar-nav mr-auto">
+          <li class="nav-item">
+            <div class="navbar-brand text-white text-lg">
+              XPAL: Empowering Students
+            </div>
+          </li>
+        </ul>
+        <ul class="navbar-nav ml-auto">
+          <li class="nav-item">
+            <a class="nav-link text-white ml-2" href="portal.html">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-white ml-2" href="Account/account.html"
+              >Account</a
+            >
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-white ml-2" href="">Academics</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-white ml-2" href="">Timetable</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-white ml-2" href="">Payment</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-white ml-2" href="">Facility</a>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle text-white ml-2" href = "" id = "orderingDropdown"  role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+              Ordering
+            </a>
+            <div class="dropdown-menu" aria-labelledby="orderingDropdown">
+              <a class="dropdown-item" href="../Order/merchant.html">Browse Food</a>
+              <a class="dropdown-item" href="../Order/orderHistory.html">View Order History</a>
+            </div>
+          </li>
+          <li class="nav-item">
+            <a
+              class="nav-link text-white ml-4 btn btn-danger"
+              href="/index.html"
+              onclick="logOut()"
+              >Sign Out</a
+            >
+          </li>
+        </ul>
+      </div>
+    </nav>
+    <div class="container" id="orderHistory">
+      <div class="row justify-content-center mt-2">
+        <div id="order-history-header" class="col-md-4">
+            <h3 class="text-info">Order History</h3>
+        </div>
+        <div class="col-2 ml-4">
+            <button class="btn btn-warning" onclick="javascript:getAllOrders()">Refresh Order Status</button>
+        </div>
+      </div>
+      <div id="order-history-container">
+        <div class="row justify-content-center mt-4">
+            <table class="table">
+                <thead class="thead-dark text-center">
+                  <tr>
+                    <th scope="col">Order #</th>
+                    <th scope="col">Merchant Name</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Order Date & Time</th>
+                    <th scope="col">Total Amount</th>
+                  </tr>
+                </thead>
+                <tbody id="orderHistoryTableBody" >
+                </tbody>
+              </table>
+        </div>
+      </div>
+    </div>
+    <script src="../Order/orderHistory.js"></script>
+</body>
+</html>
