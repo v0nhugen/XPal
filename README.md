@@ -1,29 +1,200 @@
-# XPAL
-6 Micorservices with 1 Console Interface all developed using GO Lang.
+# Project XPAL Ver. 1.0.1
+XPAL is a cutting-edge student-school platform that revolutionizes the way students, teachers, and parents interact and engage with each other. With XPAL, students have the power to manage their school life with ease through centralized access to key features like account management, facility booking, food ordering, timetable and academic score management, and fee payment. With a user-friendly interface and streamlined navigation, XPAL streamlines the process and makes student-self-service a breeze. Say goodbye to clunky systems and join the XPAL revolution for a smarter, more efficient, and connected educational experience.
 
-## Microservice Architechture Diagram
-X
+# A Cloud Native Project brought to you by Team KuberNerds
+## Project Members: 
+1. (S10202630G) Keane Dominic Travasso                   
+2. (S         ) Mahshukurrahman S/O Sulthan Abdul Khader 
+3. (S10203389J) Hugo Von Louwen Dorosan                  
+4. (S10203389J) Lai Wai Keat                             
+5. (S10208460H) Chng Boon Chong                          
+6. (S10207469K) Marcus Hon Wei Yang                      
 
-## Design Considerations
-X
+# Design Considerations 
 
-## Languages / Platforms Used
-- GO Lang
-- MySQL Database 
+## Domain-Driven Design (DDD) 
 
-## Microservices Documentation 
-- Console Interface (Keane)
-- Account (Keane)
-- Fee Payment (Wai Keat)
-- Facility Booking (Marcus)
-- Food Ordering from Canteen (Mahshuk)
-- Review Academic Scores (Boon Chong)
-- Manage Timetable (Louwen)
+Before commencing the development of this application, the team has done extensive research on the concepts of Domain-Driven Design during Assignment 1. To elaborate, DDD is a software design approach used to prioritize the modelling and understanding of complex busines domains. The implementation of DDD helps to emphasize and focus on creating clear understanding of the existing problem space and align them with the language and concepts of domain experts through the usage of ubiquitous language. 
 
-## Team KuberNerds
-- Keane Dominic Travasso
-- Mahshukurrahman S/O Sulthan Abdul Khader
-- Hugo Von Louwen Dorosan 
-- Lai Wai Keat
-- Chng Boon Chong
-- Marcus Hon Wei Yang 
+### Phase 1: Implementation of Strategic Design (Defining Domains, Sub-Domains and Context)
+
+Strategic Design is a DDD approach that helped the team to understand and plan out the design of microservice architecture without going too in-depth on "how" the application would be implemented, such as the technology and language platforms that would be used. This phase is extremely important for the team because it prevents us from straying away from the true business capabiltiies of the software. XPAL is a web application that share similar features to the existing NPAL2 App developed by Ngee Ann Polytechnic. Moreover, a defined domain is important in the planning phase of this assignment because it helps to identify the actual business problems that the team is targeting to solve / assist with XPAL.
+
+Phase 1 of the project started off with the team coming together to implement the Strategic Design phase. The team met on 19 January to discuss on the abstract features of the domain, subdomains and context of the application. Subdomains are a way to break down the large and complex business domain into smaller manageable parts. After continuous discussion, the team finalized the following: 
+
+- Business Domain: Student Self-Service System 
+- Sub-Domain: Authentication & Account Management, Facility Booking, Food Ordering, Timetable Management, Academic Score Management, Fee Payment
+
+#### Differentiating between the different sub-domains
+
+- Generic Subdomains (common, reusable and generic subdomains that can be applied across multiple systems
+  - Authentication and Account Management
+- Core Subdomains (central and most important sub-domains that contribute to the core business values of XPAL)
+  - Timetable Management 
+  - Academic Score Management
+  - Fee Payment
+- Supporting Subdomain (to complement the core subdomains but are not substantial to maintain core businesss values of XPAL)
+  - Food Ordering 
+  - Facility Booking
+
+#### Identifying the potential users / Target Audience 
+
+- Admin    
+- Students
+- Food Merchant
+
+
+#### Business Functionalities Listed Down based on different types of context: 
+
+In the context of XPAL, a student self-service system, the context can be defined as the area of the problem space that deals with student-school interaction and management. The context of XPAL would include entities such as students, teachers, parents, facilities, food, timings, and fees.
+
+The bounded context of XPAL would encompass the features and functionalities of the system, such as student account management, facility booking, food ordering, timetable management, and fee payment. The context of XPAL would help to manage the complexity of the domain by isolating and focusing on the specific aspect of the problem space that deals with student-school interaction and management.
+
+The context of XPAL would also help to align the system's models and entities with the business goals and objectives of providing a centralized and efficient student self-service system that streamlines the various processes and activities associated with student-school interaction. The context of XPAL would provide a clear and focused design that helps to ensure that the system meets the needs of the students, teachers, and parents, and provides a seamless and convenient experience.
+
+Therefore, users with the Admin role in XPAL are able to change and configure some of the settings in the different bounded contexts. Whereas the users with a student role would be able to access these features as an end-user. This separation of roles and responsibilities helps to ensure that the system is secure, manageable, and flexible, and that the user experience is optimized for both the Admins and the students. The different bounded contexts within XPAL would each have their own set of rules and requirements, and the context would provide the boundaries that help to manage the complexity of the domain and ensure that the models and entities are aligned with the business goals and objectives.
+
+### Phase 2: Implementation of Tactical Design
+
+The Tactical Design approach allowed the team to come together and make discussions to think about the application from a more technical perspective. For example, such as the ways and technological considerations used to implement the application. The finalized platforms / languages used are: 
+
+#### Languages / Platforms Used
+##### Backend Development 
+  - GO Language 
+  - MySQL Database
+##### Frontend Development
+  - HTML + Bootstrap  
+  - Javascript
+##### Cloud Deployment
+  - Google Cloud Platform (GCP)
+##### Communication 
+  - Microsoft Teams 
+  - Telegram 
+  - Discord
+  - GitHub
+
+#### Testing
+  - CORS 
+  - Live View
+  - Console
+
+
+Research processes on DDD and software engineering concepts such as loose coupling are also included to ensure that the microservices which are being developed are loosely coupled and have minimal dependencies amongst each other. Furthermore, it is understood that in the Bounded Context of each subdomain, there should be specific microservices which help to solve a specifc task flow / business problem, along with their separated databases, and API's. 
+
+#### Finalized Microservices 
+1. Account Microservice 
+2. Facility Booking Microservice 
+3. Food Ordering Microservice
+4. Timetable Microservice
+5. Results Microservice 
+6. Payment Microservice 
+7. Web Interface Microservice
+
+Furthermore, there will be various ways to describe how context works in each of these microservices. For example, The Student and Merchant microservices would contain features that allow the user to create Student and Merchant accounts and manage their food ordering. Because of this, the term "Order" in the Student and Merchant contexts would mean different things. As a Student, they would be able to place food orders and view their order history. However, for Merchants, they would receive food orders automatically, view ongoing orders, and have the option to accept and fulfill them.
+
+
+Then, each member had is tasked to first develop our microservices separately and test them using our own console interfaces before committing new changes to this repository to ensure that the initially developed REST API endpoints are working properly. 
+
+After that, with those considerations in mind, the team came together to set our data structures, tables and relationships in each of our databases.
+
+# Data Modelling
+## Documentation of data strucutres and relationships used by the microservices
+
+- Account Microsvc.
+  - Account Database
+    - Account Table 
+      - AccountID
+- Facility Booking Microsvc.
+  - Facility Booking Database
+    - Facility Table 
+    - Booking  Table
+- Food Ordering Microsvc.
+  - Food Ordering Database
+    - Orders Table 
+    - Restaurant Table 
+    - Menu Item Table 
+    - Order Item Table
+- Timetable Management Microsvc.
+  - Timetable Management Database
+    - Timetable Table
+    - Timeslot Table
+- Results Microsvc. 
+  - Results Database
+    - Module Table 
+    - TakenModule Table
+    - GPA Table
+
+# Microservice Documentation 
+## Account Microservice
+  ### Features: 
+    - Student
+     - Create Account 
+      - Reset Password
+      - Authentication (Log In / Out)
+      - View Account Informaton 
+      - Edit Account Information 
+    - Admin 
+      - Delete Student Accounts
+   ### Endpoints:
+   
+##  Facility Booking Microservice
+  ### Features: 
+    - Student 
+      - Make Booking 
+      - View Booking History
+      - View Facility
+    - Admin 
+      - Create Facility 
+      - Edit Facility 
+      - View Facility 
+      - Delete Facility
+  ### Endpoints:
+ 
+ ## Timetable Management Microservice
+  ### Features: 
+    - Student 
+      - Create Tasks 
+      - Edit Created Tasks 
+      - Delete Created Tasks
+    - Admin
+      - Add / Edit / Delete Elective Modules 
+      - Add / Edit / Delete Time Slots 
+      
+   ### Endpoints:
+   
+ ## Food Ordering Mircroservice 
+  ### Features:
+    - Student 
+    - Admin
+    - Merchant
+    
+   ### Endpoints:
+   
+ ## Results Microservice
+  ### Features:
+    - Student 
+      - View Current Modules Results
+      - View Cumulative GPA
+      - View Current GPA
+    - Admin 
+      - Edit Grades for Modules for a student
+    
+  ### Endpoints 
+      
+      
+# CI / CD (Continuous Integration / Continuous Developement)
+
+
+# High Cohesion 
+
+# Low Coupling
+      
+
+# Version Release Notes: 
+  - Version 1.0.0 : 31/01/2023 - Working Features for Authentication, Account and Facility Booking Feature / Management 
+  - Version 1.0.1 : 01/01/2023 - Working Features for Timetable Management 
+
+
+# Deployment Instructions 
+
+1. 

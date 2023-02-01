@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XPAL Booking History</title>
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"></script>
+  <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"></script>
+  <script src="https://code.jquery.com/jquery-1.10.2.js"></script>
+  <link rel="stylesheet" type="text/css" href="src/style.css">
+</head>
+<body onload="javascript:checkAccount()">
+    <div id="nav-placeholder"></div>
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-12">
+                <div class="card mt-5">
+                    <div class="card-body">
+                        <h2 class="text-center" id="cT"></h2>
+                        <h2 class="text-center text-warning font-weight-bold" id="cTA"></h2>
+                        <hr class="mb-1">
+                    </div>
+                    <div class="container-fluid mb-12" id="contentBox">
+                        <div class="col-md-12">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h4 class="text-center">📖 Your History</h4>
+                                    <table id="bookingTable" class="table table-striped table-bordered mt-3" style="width:100%">
+                                        
+                                    </table>     
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row justify-content-center mb-5">
+                    <div class="col-md-2 mt-4">
+                        <a class="btn btn-danger btn-block" href="/Facility/facility.html">Back</a>
+                    </div>  
+                    <div class="col-md-1 mt-4">
+                        <a class="btn btn-primary text-white btn-block font-weight-bold" onclick="javascript:populateBooking()">↻</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        $(function(){
+            $("#nav-placeholder").load("/nav.html");
+        });
+        function checkAccount(){
+            accountKey = localStorage.accountKey
+            var content = document.getElementById("cT")
+            var contentAdmin = document.getElementById("cTA")
+
+            if (accountKey == "admin"){
+                content.innerHTML = ""
+                contentAdmin.innerText = "🔑 XPAL Admin: Facility 🔑"
+            } else {
+                content.innerHTML = "XPAL Portal: Booking History"
+                contentAdmin.innerText = ""
+                populateBooking()
+            }
+        }
+        
+        function logOut() {
+            localStorage.removeItem("accountKey");
+        }
+
+        function populateBooking() {
+            accountKey = localStorage.accountKey
+            var table = document.getElementById("bookingTable");
+
+            var request = new XMLHttpRequest();
+
+            request.open("GET", "http://localhost:5000/booking/history/" + accountKey);
+            request.onload = function() {
+                var data = JSON.parse(this.response);
+                var keys = Object.keys(data.History);
+
+                table.innerHTML = "";
+
+                var header = `
+                <thead class="thead-primary">
+                    <tr>
+                        <th scope="col">Facility</th>
+                        <th scope="col">Start Time</th>
+                        <th scope="col">End Time</th>
+                        <th scope="col">Validity</th>
+                    </tr>
+                </thead>`;
+                table.innerHTML = header;
+
+                keys.forEach((key, index) => {
+                    var booking = data.History[key];
+
+                    var row = table.insertRow(index + 1);
+                    var faciltyID = row.insertCell(0);
+                    var startTime = row.insertCell(1);
+                    var endTime = row.insertCell(2);
+                    var validty = row.insertCell(3);
+                    
+                    faciltyID.innerHTML = booking.FacilityId;
+                    startTime.innerHTML = booking.StartTime;
+                    endTime.innerHTML = booking.EndTime;
+                    validty.innerHTML = booking.BookingValidity;
+                });
+            };
+
+        request.send();
+        }
+    </script>
+</body>
+</html>

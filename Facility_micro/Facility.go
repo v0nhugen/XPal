@@ -14,12 +14,14 @@ import (
 	"github.com/gorilla/mux"
 )
 
+// Facility struct holds the properties of a single facility
 type Facility struct {
-	Facility     string `json:"Facility"`
-	Description  string `json:"Description"`
-	Capacity     string `json:"Capacity"`
+	Facility    string `json:"Facility"`
+	Description string `json:"Description"`
+	Capacity    string `json:"Capacity"`
 }
 
+// Booking struct holds the properties of a single booking
 type Booking struct {
 	StudentId       string `json:"StudentId"`
 	FacilityId      string `json:"FacilityId"`
@@ -28,37 +30,49 @@ type Booking struct {
 	BookingValidity string `json:"BookingValidity"`
 }
 
+// AllFacility struct holds a map of all facilities with facility ID as key
 type AllFacility struct {
 	Facilities map[string]Facility `json:"Facility"`
 }
 
+// AllBooking struct holds a map of all bookings with booking ID as key
 type AllBooking struct {
 	Bookings map[string]Booking `json:"Booking"`
 }
 
+// facilitylist holds all facilities
 var facilitylist = map[string]Facility{}
+
+// bookinglist holds all current bookings
 var bookinglist = map[string]Booking{}
+
+// bookinghistorylist holds all completed bookings
 var bookinghistorylist = map[string]Booking{}
 
 func main() {
-
+	// Create new router for handling HTTP requests
 	router := mux.NewRouter()
-	
-	router.HandleFunc("/facility", viewfacility).Methods("GET")
-	router.HandleFunc("/facility/{facilityid}", facility).Methods("POST", "PUT", "DELETE")
 
+	// Handle request to view all facilities and to perform CRUD operations on a specific facility
+	router.HandleFunc("/facility", viewfacility).Methods("GET")
+	router.HandleFunc("/facility/{facilityid}", facility).Methods("POST", "PUT", "DELETE", "OPTIONS")
+
+	// Handle request to view all bookings and to perform CRUD operations on a specific booking
 	router.HandleFunc("/booking", viewbooking).Methods("GET")
-	router.HandleFunc("/booking/{bookingid}/{studentid}/{facilityid}", booking).Methods("POST", "DELETE")
+	router.HandleFunc("/booking/{bookingid}/{studentid}/{facilityid}", booking).Methods("POST", "DELETE", "OPTIONS")
+
+	// Handle request to refresh and update the booking validity
 	router.HandleFunc("/update-booking-validity", updateBookingValidity).Methods("GET")
 
+	// Handle request to view the booking history of a specific student
 	router.HandleFunc("/booking/history/{studentid}", bookinghistory).Methods("GET")
 
+	// Start listening at port 5000
 	fmt.Println("Listening at port 5000")
 	log.Fatal(http.ListenAndServe(":5000", router))
-
 }
 
-//refresh button, updates all bookings to completed and updates the respective capacity of facility 
+// refresh button, updates all bookings to completed and updates the respective capacity of facility
 func updateBookingValidity(w http.ResponseWriter, r *http.Request) {
 	db, err := sql.Open("mysql", "user:password@tcp(127.0.0.1:3306)/facility_db")
 	if err != nil {
@@ -109,7 +123,6 @@ func updateBookingValidity(w http.ResponseWriter, r *http.Request) {
 	w.WriteHeader(http.StatusOK)
 }
 
-
 // Get all the facilities
 func viewfacility(w http.ResponseWriter, r *http.Request) {
 
@@ -119,12 +132,12 @@ func viewfacility(w http.ResponseWriter, r *http.Request) {
 	}
 	defer db.Close()
 
-	//Select all passengers from the passenger table
+	//Select all Facility from the Facility table
 	results, err := db.Query("SELECT * from Facility")
 	if err != nil {
 		fmt.Println(err)
 	}
-
+	facilitylist = map[string]Facility{}
 	for results.Next() {
 
 		var f Facility
@@ -184,7 +197,7 @@ func facility(w http.ResponseWriter, r *http.Request) {
 
 				if pExist {
 
-					fmt.Println("Passenger ID Exists, Updating Passenger Details...")
+					fmt.Println("Facility ID Exists, Updating Facility Details...")
 					updateFacility(params["facilityid"], data)
 
 					w.WriteHeader(http.StatusAccepted) //202
@@ -192,7 +205,7 @@ func facility(w http.ResponseWriter, r *http.Request) {
 				} else {
 
 					w.WriteHeader(http.StatusNotFound) //404
-					fmt.Println("Passenger ID does not exist")
+					fmt.Println("Facility ID does not exist")
 
 				}
 			} else {
@@ -204,7 +217,27 @@ func facility(w http.ResponseWriter, r *http.Request) {
 		}
 
 	} else if r.Method == "DELETE" {
+		_, pExist := facilityExist(params["facilityid"])
+		_, bPExist := pendingBookingsExist(params["facilityid"])
 
+		if pExist {
+			if !bPExist {
+
+				fmt.Println("Facility ID Exists, Deleting...")
+				deleteFacility(params["facilityid"])
+				deleteBooking(params["facilityid"])
+				w.WriteHeader(http.StatusAccepted) //202
+			} else {
+				w.WriteHeader(http.StatusForbidden)//403
+				fmt.Println("There are still pending bookings!")
+			}
+
+		} else {
+
+			w.WriteHeader(http.StatusNotFound) //404
+			fmt.Println("Facility does not exist")
+
+		}
 	}
 
 }
@@ -222,7 +255,7 @@ func createFacility(facilityid string, f Facility) {
 		fmt.Println("Error")
 		fmt.Println(err)
 	} else {
-		fmt.Println("New Passenger Inserted.")
+		fmt.Println("New Facility Inserted.")
 	}
 }
 
@@ -258,7 +291,7 @@ func updateFacility(facilityid string, f Facility) {
 	}
 	defer db.Close()
 
-	_, err = db.Exec("UPDATE Facility SET Facility=?, Description=?, Capacity=? WHERE ID = ?", f.Facility, f.Description, f.Capacity,  facilityid)
+	_, err = db.Exec("UPDATE Facility SET Facility=?, Description=?, Capacity=? WHERE ID = ?", f.Facility, f.Description, f.Capacity, facilityid)
 	//db exec will return rows and primary key
 
 	if err != nil {
@@ -289,7 +322,7 @@ func updateFacilityCapacity(facilityid string) {
 
 }
 
-//check if facility is full or open 
+// check if facility is full or open
 func facilityDown(facilityid string) (Facility, bool) {
 
 	db, err := sql.Open("mysql", "user:password@tcp(127.0.0.1:3306)/facility_db")
@@ -302,7 +335,7 @@ func facilityDown(facilityid string) (Facility, bool) {
 	var id string
 
 	results := db.QueryRow("Select * from Facility where (Capacity = 0 OR Description = 'Closed') AND ID = ?", facilityid)
-	err = results.Scan(&id, &f.Facility, &f.Description, &f.Capacity )
+	err = results.Scan(&id, &f.Facility, &f.Description, &f.Capacity)
 	fmt.Println(err)
 
 	if err == sql.ErrNoRows {
@@ -325,7 +358,7 @@ func viewbooking(w http.ResponseWriter, r *http.Request) {
 	}
 	defer db.Close()
 
-	//Select all passengers from the passenger table
+	//Select all Facility from the Facility table
 	results, err := db.Query("SELECT * from Booking where StudentId = ? ORDER BY EndTime Desc", params["studentid"])
 	if err != nil {
 		fmt.Println(err)
@@ -360,29 +393,26 @@ func booking(w http.ResponseWriter, r *http.Request) {
 
 			if err := json.Unmarshal(body, &data); err == nil {
 
-				//If passenger does not exist, insert into database.
 				_, fDown := facilityDown(params["facilityid"])
 				_, bExist := studentbookingExist(params["studentid"])
-				
-				if !bExist{
-				if !fDown {
 
-					createBooking(params["bookingid"], params["studentid"], params["facilityid"], data) //insert to db //passing values into function
-					w.WriteHeader(http.StatusAccepted)                                                                                                
-					updateFacilityCapacity(params["facilityid"])
-					
-					
+				if !bExist {
+					if !fDown {
+
+						createBooking(params["bookingid"], params["studentid"], params["facilityid"], data)
+						w.WriteHeader(http.StatusAccepted)
+						updateFacilityCapacity(params["facilityid"])
+
+					} else {
+
+						w.WriteHeader(http.StatusForbidden)
+						fmt.Fprintf(w, "Facility is Full")
+					}
 
 				} else {
-
-					w.WriteHeader(http.StatusForbidden) 
-					fmt.Fprintf(w, "Facility is Full")
+					w.WriteHeader(http.StatusConflict)
+					fmt.Println("You already have an existing booking! ")
 				}
-
-			}else{
-				w.WriteHeader(http.StatusConflict)
-				fmt.Println("You already have an existing booking! ")
-			}
 
 			} else {
 				fmt.Println(err)
@@ -392,7 +422,7 @@ func booking(w http.ResponseWriter, r *http.Request) {
 
 }
 
-//create new booking. 
+// create new booking.
 func createBooking(bookingid string, studentid string, facilityid string, b Booking) {
 
 	db, err := sql.Open("mysql", "user:password@tcp(127.0.0.1:3306)/facility_db")
@@ -410,7 +440,7 @@ func createBooking(bookingid string, studentid string, facilityid string, b Book
 	}
 }
 
-//student already has an existing booking
+// student already has an existing booking
 func studentbookingExist(studentid string) (Booking, bool) {
 
 	db, err := sql.Open("mysql", "user:password@tcp(127.0.0.1:3306)/facility_db")
@@ -432,8 +462,7 @@ func studentbookingExist(studentid string) (Booking, bool) {
 	return b, true
 }
 
-
-func bookinghistory(w http.ResponseWriter, r *http.Request){
+func bookinghistory(w http.ResponseWriter, r *http.Request) {
 
 	params := mux.Vars(r)
 
@@ -443,7 +472,7 @@ func bookinghistory(w http.ResponseWriter, r *http.Request){
 	}
 	defer db.Close()
 
-	//get all the trips for a specific passenger id, then order it by tripdate in reverse chronological order
+	//get all the trips for a specific Booking id, then order it by tripdate in reverse chronological order
 	results, err := db.Query("select * from Booking where StudentID = ? ORDER BY StartTime Desc", params["studentid"])
 	if err != nil {
 		fmt.Println("failed to connect ")
@@ -455,7 +484,6 @@ func bookinghistory(w http.ResponseWriter, r *http.Request){
 	for results.Next() {
 		var b Booking
 		var bookingid string
-		
 
 		err := results.Scan(&bookingid, &b.StudentId, &b.FacilityId, &b.StartTime, &b.EndTime, &b.BookingValidity)
 		if err != nil {
@@ -467,7 +495,70 @@ func bookinghistory(w http.ResponseWriter, r *http.Request){
 		//empty map created ontop ; tripid key ; Trip struct
 
 	}
-	data, _ := json.Marshal(map[string]map[string]Booking{"Booking History": bookinghistorylist})
+	data, _ := json.Marshal(map[string]map[string]Booking{"History": bookinghistorylist})
 
 	fmt.Fprintf(w, "%s\n", data)
+}
+
+func deleteFacility(facilityid string) {
+
+	// Connect to database
+	db, err := sql.Open("mysql", "user:password@tcp(127.0.0.1:3306)/facility_db")
+	if err != nil {
+		fmt.Println(err)
+	}
+	defer db.Close()
+
+	_, err = db.Exec("Delete from Facility where ID = ?", facilityid)
+
+	if err != nil {
+		fmt.Println(err)
+
+	} else {
+		fmt.Println("Facility Deleted Successfully.")
+		delete(facilitylist, facilityid)
+	}
+}
+
+func pendingBookingsExist(facilityid string) (Booking, bool) {
+
+	// Connect to database
+	db, err := sql.Open("mysql", "user:password@tcp(127.0.0.1:3306)/facility_db")
+	if err != nil {
+		fmt.Println(err)
+	}
+	defer db.Close()
+
+	var b Booking
+	var id string
+
+	results := db.QueryRow("Select * from Booking where BookingValidity = 'Pending' AND FacilityId = ?", facilityid)
+	err = results.Scan(&id, &b.StudentId, &b.FacilityId, &b.StartTime, &b.EndTime, b.BookingValidity)
+	fmt.Println(err)
+
+	if err == sql.ErrNoRows {
+		return b, false
+	}
+	return b, true
+
+}
+
+func deleteBooking(facilityid string) {
+
+	db, err := sql.Open("mysql", "user:password@tcp(127.0.0.1:3306)/facility_db")
+	if err != nil {
+		fmt.Println(err)
+	}
+	defer db.Close()
+
+	_, err = db.Exec("Delete from Booking where FacilityID = ?", facilityid)
+
+	if err != nil {
+		fmt.Println(err)
+
+	} else {
+		fmt.Println("Completed Bookings Deleted Successfully.")
+		delete(bookinglist, facilityid)
+	}
+
 }
