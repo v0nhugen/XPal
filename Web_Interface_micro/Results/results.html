@@ -1,0 +1,239 @@
+<!-- FOR ICONS -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+<style type="text/css">
+    .table {
+        width: 20%;
+        margin-top: 1px;
+        margin-bottom: 500px;
+        /* text-align: center; */
+    }
+    .header {
+        padding: 30px;
+        text-align: center;
+        background: rgb(37, 37, 242);
+        color: white;
+        font-size: 15px;
+    }
+    .header1 {
+        margin-top: 50px;
+        margin-bottom: 1px;
+        text-align: center;
+        color: black;
+        font-size:3px;
+    }
+    .container {
+        margin-top: 1px;
+    }
+    select {
+        width: 100%;
+        padding: 16px 20px;
+        border: none;
+        border-radius: 4px;
+        background-color: #f1f1f1;
+    }
+    
+</style>
+
+
+<!-- HEAD containing bootstrap -->
+<!DOCTYPE html>
+<html lang="en">
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XPAL Login</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.1/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"></script>
+</head>
+
+<!-- CALLS checkAccount() script to obtain accountID -->
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-md bg-primary navbar-dark">
+    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#publicNavbar">
+        <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="publicNavbar">
+        <ul class="navbar-nav mr-auto">
+            <li class="nav-item">
+                <div class="navbar-brand text-white text-lg">XPAL: Empowering Students</div>
+            </li>
+        </ul>
+        <ul class="navbar-nav ml-auto">
+            <li class="nav-item">
+                <a class="nav-link text-white ml-2" href="portal.html">Home</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link text-white ml-2" href="Account/account.html">Account</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link text-white ml-2" href="">Academics</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link text-white ml-2" href="Timetable/viewTimetable.html">Timetable</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link text-white ml-2" href="">Payment</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link text-white ml-2" href="">Facility</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link text-white ml-2" href="">Ordering</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link text-white ml-4 btn btn-danger" href="/index.html" onclick="logOut()">Sign
+                    Out</a>
+            </li>
+        </ul>
+    </div>
+</nav>
+
+<body onload="javascript:checkAccount()">
+    <div class="header">
+        <img src="../src/images/academics.png" class="rounded-square mb-3 mx-auto" width="120" alt="Academics">
+        <h1>Results</h1>
+        <p>Academic Results</p>
+    </div>
+    <div class="header1">
+        <h4><span>Module Results</span></h4>
+    </div>
+    <div class="table-responsive">
+        <div class="container pt-5" class="ResultsBox">
+            <table class="table table-striped">
+                <tr class="bg-info">
+                    <th class="bg-primary text-white"> Academic Year </th>
+                    <th class="bg-primary text-white"> Academic Semester </th>
+                    <th class="bg-primary text-white"> Module Code </th>
+                    <th class="bg-primary text-white"> Module Grade </th>
+                    <th class="bg-primary text-white"> Module Gradepoints </th>
+                </tr>
+                <tbody id="resultstable">
+
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="header1">
+        <h4>GPA Results</h4>
+    </div>
+    <div class="table-responsive">
+        <div class="container pt-5" class="GPABox">
+            <table class="table table-striped">
+                <tr class="bg-info">
+                    <th class="bg-primary text-white"> Academic Year </th>
+                    <th class="bg-primary text-white"> Academic Semester </th>
+                    <th class="bg-primary text-white"> Current GPA </th>
+                    <th class="bg-primary text-white"> Cumulative GPA </th>
+                </tr>
+                <tbody id="gpaTable">
+
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</body>
+
+
+
+<!-- FOR FUNCTIONS, CALL TO RESULTS MICROSERVICE -->
+<script>
+    // For testing purposes!!!
+    //localStorage.setItem("accountKey", "admin");
+
+    //  var myArray = [
+    //   {'TakenModID': '1','AccountID': 'S10202630','AcadYear': '1','AcadSemester': '1','Mod_code': 'ETI','Grade': 'C','Gradepoints': '16'},
+    //   {'TakenModID': '2','AccountID': 'S10202630','AcadYear': '1','AcadSemester': '1','Mod_code': 'ETI','Grade': 'C','Gradepoints': '16'},
+    // ]
+    var resultsArray = []
+
+    $.ajax({
+        method: 'GET',
+        url: 'http://localhost:5000/api/v1/Results/' + localStorage.accountKey,
+        success: function (response) {
+
+            var returnedData = JSON.parse(response);
+            console.log(returnedData)
+
+            resultsArray = returnedData
+
+            //console.log(resultsArray)
+            //console.log(typeof resultsArray);
+
+            buildResultsTable(resultsArray)
+        }
+    })
+
+    var gpaArray = []
+
+    $.ajax({
+        method: 'GET',
+        url: 'http://localhost:5000/api/v1/GPA/' + localStorage.accountKey,
+        success: function (response) {
+
+            var returnedData = JSON.parse(response);
+            console.log(returnedData)
+
+            gpaArray = returnedData
+
+            //console.log(gpaArray)
+            //console.log(typeof gpaArray);
+
+            buildGpaTable(gpaArray)
+        }
+    })
+
+
+    function buildResultsTable(data) {
+        var table = document.getElementById('resultstable')
+
+        for (var i = 0; i < data.length; i++) {
+            var row = `<tr>
+                            <td>${data[i].AcadYear}</td>
+                            <td>${data[i].AcadSemester}</td>
+                            <td>${data[i].Mod_code}</td>
+                            <td>${data[i].Grade}</td>
+                            <td>${data[i].Gradepoints}</td>
+                        </tr>`
+            table.innerHTML += row
+        }
+    }
+
+    function buildGpaTable(data) {
+        var table = document.getElementById('gpaTable')
+
+        for (var i = 0; i < data.length; i++) {
+                var row = `<tr>
+                            <td>${data[i].AcadYear}</td>
+                            <td>${data[i].AcadSemester}</td>
+                            <td>${data[i].CurrentGpa}</td>
+                            <td>${data[i].CumulativeGpa}</td>
+                        </tr>`
+                table.innerHTML += row
+        }
+    }
+
+    function checkAccount(){
+        accountKey = localStorage.accountKey
+        if (accountKey == "admin"){
+            window.location.href = "resultsadmin.html";
+        } else {
+            //window.location.href = "results copy.html";
+            window.open(url, "_self");
+
+        }
+    }
+
+    function logOut() {
+        localStorage.removeItem("accountKey");
+    }
+</script>
+
+</html>
