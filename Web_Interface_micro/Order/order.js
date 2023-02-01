@@ -37,19 +37,23 @@ class OrderItem {
         this.ItemAmount = ItemAmount;
     }
 }
-var order_microservice_url = "http://localhost:5884"
-var menuItemGetUrl = order_microservice_url + "/order/merchant/menu"
+var order_microservice_url = "http://localhost:5884/order"
+var menuItemGetUrl = order_microservice_url + "/merchant/menu"
 function checkAccount(){
     accountKey = localStorage.accountKey
-    var content = document.getElementById("cT")
-    var contentAdmin = document.getElementById("cTA")
+    var content = document.getElementById("searchForm");
+
+   // var contentAdmin = document.getElementById("cTA")
 
     var accountContent = document.getElementById("contentBox")
 
     if (accountKey == "admin"){
-        //content.innerHTML = ""
+      //content.innerHTML = ""
+      document.getElementById("merchantSelectList").innerHTML = ""
+      generateMerchantDropDown();
+      
         // contentAdmin.innerText = "🔑 XPAL Admin: Account 🔑"
-        listAccounts()
+        //listAccounts()
     } else {
         //content.innerHTML = "XPAL Portal: Account"
         //contentAdmin.innerText = ""
@@ -59,6 +63,45 @@ function checkAccount(){
 
   //       accountDetails()
 }
+
+//ADMIN OR MERCHANT FUNCTIONS
+function generateMerchantDropDown(){
+  var request = new XMLHttpRequest();
+  let merchantDiv = document.getElementById("merchantList");
+  var url = order_microservice_url+"/merchant";
+  
+  request.open("GET",url);
+  request.send()
+  request.onload = function(){
+    if (request.status == 200){
+        var merchantListDropDownHtml = '<option selected>--- Select A Merchant --- </option>'
+        let output = JSON.parse(this.response);
+        let merchantList = output["Available Merchants"];
+        for (var key in merchantList) {
+          var merchant = merchantList[key];
+          merchantListDropDownHtml += ` <option value="${merchant["MerchantName"]}">${merchant["MerchantName"]}</option> `
+        }
+        document.getElementById("merchantSelectList").innerHTML = merchantListDropDownHtml;
+
+        
+    }
+  }
+}
+
+function generateOrderList(selectElement){
+  let request = new XMLHttpRequest();
+  request.open("GET",order_microservice_url+`/info?merchantName=${selectElement.value}`)
+  request.send();
+  request.onload = function(){
+    if (request.status == 200){
+      console.log(this.response)
+    }else if (request.status = 204){
+      document.querySelector("#merchantBanner div").innerHTML = `<div class = "alert alert-danger" role = "alert"> ${this.response}</div>`
+    }
+  }
+}
+
+//STUDENT FUNCTIONS
 function loadAllMerchants(){
     var request = new XMLHttpRequest();
     let merchantDiv = document.getElementById("merchantList");

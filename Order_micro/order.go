@@ -208,7 +208,6 @@ func manageOrder(w http.ResponseWriter, r *http.Request) {
 
 	queryString := r.URL.Query()
 	merchantName := queryString.Get("merchantName")
-	merchantID,_ := strconv.Atoi("merchantId")
 	studentID := queryString.Get("studentId")
 
 	if r.Method == http.MethodPost { // create new order
@@ -236,7 +235,7 @@ func manageOrder(w http.ResponseWriter, r *http.Request) {
 		if order_db, err := sql.Open("mysql", "user:password@tcp(127.0.0.1:3306)/order_db"); err == nil {
 
 			//Merchant
-			orderList := getOrderInfo(*order_db, merchantID, "", "LATEST_FOR_MERCHANT")
+			orderList := getOrderInfo(*order_db, merchantName, "", "LATEST_FOR_MERCHANT")
 			switch len(orderList) {
 			case 0:
 				w.WriteHeader(http.StatusNoContent)
@@ -322,7 +321,7 @@ func getOrderHistory(w http.ResponseWriter, r *http.Request) {
 
 		if order_db, err := sql.Open("mysql", "user:password@tcp(127.0.0.1:3306)/order_db"); err == nil {
 
-			if orderList := getOrderInfo(*order_db, 0, studentId, "HISTORY_FOR_STUDENT"); len(orderList) > 0 {
+			if orderList := getOrderInfo(*order_db,"" , studentId, "HISTORY_FOR_STUDENT"); len(orderList) > 0 {
 				resBody, _ := json.Marshal(map[string][]Order{"Order History": orderList})
 				w.WriteHeader(http.StatusOK)
 				fmt.Fprintf(w, "%v", bytes.NewBuffer(resBody))
@@ -516,7 +515,7 @@ func generateNewOrder(order_db sql.DB, newOrder Order, itemList []OrderItem) (bo
 	return success, int(orderId)
 }
 
-func getOrderInfo(order_db sql.DB, merchantId int, studentID string, searchType string) []Order {
+func getOrderInfo(order_db sql.DB, merchantName string, studentID string, searchType string) []Order {
 	var (
 		currentOrder Order
 		orderList    []Order
@@ -524,8 +523,8 @@ func getOrderInfo(order_db sql.DB, merchantId int, studentID string, searchType 
 		query        string
 	)
 	if strings.Contains(searchType, "LATEST_FOR_MERCHANT") {
-		query = fmt.Sprintf("SELECT o.OrderID,o.OrderStatus,o.OrderTime, o.TotalAmount,o.StudentId, m.ItemDescription,oi.Quantity,oi.ItemAmount,oi.UpsizeOption FROM Orders o INNER JOIN OrderItem oi ON o.OrderID=oi.OrderID INNER JOIN MenuItem m ON oi.ItemID=m.ItemID WHERE UPPER(o.OrderStatus) = 'CONFIRMED' AND o.MerchantID = %v ORDER BY o.OrderTime ASC", merchantId)
-
+		query = fmt.Sprintf("SELECT o.OrderID,o.OrderStatus,o.OrderTime, o.TotalAmount,o.StudentId, m.ItemDescription,oi.Quantity,oi.ItemAmount,oi.UpsizeOption FROM Orders o INNER JOIN OrderItem oi ON o.OrderID=oi.OrderID INNER JOIN MenuItem m ON oi.ItemID=m.ItemID WHERE UPPER(o.OrderStatus) = 'CONFIRMED' AND o.MerchantID = (SELECT MerchantID FROM Merchant WHERE UPPER(MerchantName) LIKE '%v') ORDER BY o.OrderTime ASC", "%" +strings.ToUpper(merchantName)+"%")
+		
 	} else if strings.Contains(searchType, "HISTORY_FOR_STUDENT") {
 		query = fmt.Sprintf("SELECT o.OrderID,o.OrderStatus,o.OrderTime, o.TotalAmount,o.StudentId, mr.MerchantName, m.ItemDescription,oi.Quantity,oi.ItemAmount,oi.UpsizeOption FROM Orders o INNER JOIN OrderItem oi ON o.OrderID=oi.OrderID INNER JOIN MenuItem m ON oi.ItemID=m.ItemID INNER JOIN Merchant mr ON mr.MerchantID = o.MerchantID WHERE UPPER(StudentId) LIKE '%v' ORDER BY o.OrderTime ASC", "%"+strings.ToUpper(studentID)+"%")
 	}

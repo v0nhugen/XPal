@@ -19,7 +19,6 @@ function getAllOrders(){
 
         }
         if (orderList.length == 0){
-            console.log("lol")
             document.getElementById("order-history-container").innerHTML = errorHtml
         }else{
             let dtFormat = new Intl.DateTimeFormat('en-US',{
