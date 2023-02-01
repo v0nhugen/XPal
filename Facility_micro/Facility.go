@@ -218,13 +218,19 @@ func facility(w http.ResponseWriter, r *http.Request) {
 
 	} else if r.Method == "DELETE" {
 		_, pExist := facilityExist(params["facilityid"])
+		_, bPExist := pendingBookingsExist(params["facilityid"])
 
 		if pExist {
+			if !bPExist {
 
-			fmt.Println("Facility ID Exists, Deleting...")
-			deleteFacility(params["facilityid"])
-
-			w.WriteHeader(http.StatusAccepted) //202
+				fmt.Println("Facility ID Exists, Deleting...")
+				deleteFacility(params["facilityid"])
+				deleteBooking(params["facilityid"])
+				w.WriteHeader(http.StatusAccepted) //202
+			} else {
+				w.WriteHeader(http.StatusForbidden)//403
+				fmt.Println("There are still pending bookings!")
+			}
 
 		} else {
 
@@ -512,4 +518,47 @@ func deleteFacility(facilityid string) {
 		fmt.Println("Facility Deleted Successfully.")
 		delete(facilitylist, facilityid)
 	}
+}
+
+func pendingBookingsExist(facilityid string) (Booking, bool) {
+
+	// Connect to database
+	db, err := sql.Open("mysql", "user:password@tcp(127.0.0.1:3306)/facility_db")
+	if err != nil {
+		fmt.Println(err)
+	}
+	defer db.Close()
+
+	var b Booking
+	var id string
+
+	results := db.QueryRow("Select * from Booking where BookingValidity = 'Pending' AND FacilityId = ?", facilityid)
+	err = results.Scan(&id, &b.StudentId, &b.FacilityId, &b.StartTime, &b.EndTime, b.BookingValidity)
+	fmt.Println(err)
+
+	if err == sql.ErrNoRows {
+		return b, false
+	}
+	return b, true
+
+}
+
+func deleteBooking(facilityid string) {
+
+	db, err := sql.Open("mysql", "user:password@tcp(127.0.0.1:3306)/facility_db")
+	if err != nil {
+		fmt.Println(err)
+	}
+	defer db.Close()
+
+	_, err = db.Exec("Delete from Booking where FacilityID = ?", facilityid)
+
+	if err != nil {
+		fmt.Println(err)
+
+	} else {
+		fmt.Println("Completed Bookings Deleted Successfully.")
+		delete(bookinglist, facilityid)
+	}
+
 }
