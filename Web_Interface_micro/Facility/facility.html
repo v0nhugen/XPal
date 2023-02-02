@@ -393,6 +393,8 @@
                     populateFacility()
                 } else if (request.status === 404) {
                     alert("Facility Cannot Be Found!");
+                } else if (request.status === 403) {
+                    alert("There Are Existing Bookings! Facility Could Not Be Deleted");
                 }
             }
             request.send()
