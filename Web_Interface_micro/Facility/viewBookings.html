@@ -64,6 +64,7 @@
                 content.innerHTML = "XPAL Portal: Booking History"
                 contentAdmin.innerText = ""
                 populateBooking()
+                refreshBooking()
             }
         }
         
@@ -72,6 +73,7 @@
         }
 
         function populateBooking() {
+            refreshBooking()
             accountKey = localStorage.accountKey
             var table = document.getElementById("bookingTable");
 
@@ -112,6 +114,14 @@
             };
 
         request.send();
+        }
+
+        function refreshBooking() {
+            var request = new XMLHttpRequest();
+
+            request.open("GET", "http://localhost:5000/update-booking-validity");
+            request.onload = function() {};
+            request.send();
         }
     </script>
 </body>

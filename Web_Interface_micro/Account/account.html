@@ -290,6 +290,7 @@
 
             request.onload = function () {     
                 if (request.status === 202) {
+                    listAccounts()
                     alert("Account Deleted Successfully!");
                 } else if (request.status === 404) {
                     alert("Account Cannot Be Found!");

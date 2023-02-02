@@ -340,13 +340,18 @@
             
                 const endTimeInt = parseInt(startTime) + parseInt(bookingHours);
                 const endTime = endTimeInt.toString() + ":00"
-            
+                
+                const today = new Date();
+                today.setHours(today.getHours() + 8); // GMT +8
+                const hours = today.getHours();
+                const dateString = today.toISOString().split('T')[0];
+
                 // Check if Time is more than 18:00
                 if (endTimeInt > 18) {
                     alert("Booking Time Exceeds Closing Time. Please Enter A New Timing!")
+                } else if (parseInt(startTime) < hours) {
+                    alert("The Booking Start Time Has Passed! Try Again.")
                 } else {
-                    const today = new Date();
-                    const dateString = today.toISOString().split('T')[0];
                     const bookingId = "FB" + new Date().toISOString().slice(0, -5).replace(/[^0-9]/g, '');
             
                     request.open("POST", "http://localhost:5000/booking/"+ bookingId.toString() + "/" + userId.toString() + "/" + facilityId.toString());
@@ -388,6 +393,8 @@
                     populateFacility()
                 } else if (request.status === 404) {
                     alert("Facility Cannot Be Found!");
+                } else if (request.status === 403) {
+                    alert("There Are Existing Bookings! Facility Could Not Be Deleted");
                 }
             }
             request.send()
