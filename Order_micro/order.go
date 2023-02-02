@@ -248,7 +248,7 @@ func manageOrder(w http.ResponseWriter, r *http.Request) {
 			}
 			defer order_db.Close()
 		}
-	} else if r.Method == http.MethodOptions {
+	} else if r.Method == http.MethodPut||r.Method == http.MethodOptions {
 		orderID, _ := strconv.Atoi(queryString.Get("orderId"))
 
 		orderStatusId, _ := strconv.Atoi(queryString.Get("orderStatus"))
@@ -527,7 +527,7 @@ func getOrderInfo(order_db sql.DB, merchantName string, studentID string, search
 		query = fmt.Sprintf("SELECT o.OrderID,o.OrderStatus,o.OrderTime, o.TotalAmount,o.StudentId, o.MerchantID,m.ItemDescription,oi.Quantity,oi.ItemAmount,oi.UpsizeOption FROM Orders o INNER JOIN OrderItem oi ON o.OrderID=oi.OrderID INNER JOIN MenuItem m ON oi.ItemID=m.ItemID WHERE UPPER(o.OrderStatus) IN ('CONFIRMED','PREPARING') AND o.MerchantID = (SELECT MerchantID FROM Merchant WHERE UPPER(MerchantName) LIKE '%v') ORDER BY o.OrderTime ASC", "%" +strings.ToUpper(merchantName)+"%")
 		
 	} else if strings.Contains(searchType, "HISTORY_FOR_STUDENT") {
-		query = fmt.Sprintf("SELECT o.OrderID,o.OrderStatus,o.OrderTime, o.TotalAmount,o.StudentId, mr.MerchantName, m.ItemDescription,oi.Quantity,oi.ItemAmount,oi.UpsizeOption FROM Orders o INNER JOIN OrderItem oi ON o.OrderID=oi.OrderID INNER JOIN MenuItem m ON oi.ItemID=m.ItemID INNER JOIN Merchant mr ON mr.MerchantID = o.MerchantID WHERE UPPER(StudentId) LIKE '%v' ORDER BY o.OrderTime ASC", "%"+strings.ToUpper(studentID)+"%")
+		query = fmt.Sprintf("SELECT o.OrderID,o.OrderStatus,o.OrderTime, o.TotalAmount,o.StudentId, mr.MerchantName, m.ItemDescription,oi.Quantity,oi.ItemAmount,oi.UpsizeOption FROM Orders o INNER JOIN OrderItem oi ON o.OrderID=oi.OrderID INNER JOIN MenuItem m ON oi.ItemID=m.ItemID INNER JOIN Merchant mr ON mr.MerchantID = o.MerchantID WHERE UPPER(StudentId) LIKE '%v' ORDER BY o.OrderTime DESC", "%"+strings.ToUpper(studentID)+"%")
 	}
 	results, dbErr := order_db.Query(query)
 

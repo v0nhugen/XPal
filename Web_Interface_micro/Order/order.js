@@ -37,6 +37,17 @@ class OrderItem {
         this.ItemAmount = ItemAmount;
     }
 }
+$(function(){
+  $("#nav-placeholder").load("../nav.html");
+  });
+if (localStorage.accountKey != "admin"){
+  $('#searchForm .input-group').hide()
+  $('input#searchBox').show();
+}else{
+  $('#searchForm .input-group').show()
+  $('input#searchBox').hide();
+
+}
 var order_microservice_url = "http://localhost:5884/order"
 var menuItemGetUrl = order_microservice_url + "/merchant/menu"
 function checkAccount(){
@@ -275,7 +286,7 @@ function generateOrderList(selectElement){
 function loadAllMerchants(){
     var request = new XMLHttpRequest();
     let merchantDiv = document.getElementById("merchantList");
-    var url = order_microservice_url+"/order/merchant";
+    var url = order_microservice_url+"/merchant";
     
     request.open("GET",url);
     request.send()
@@ -333,7 +344,7 @@ function loadAllMerchants(){
 
 function getMenuItems(merchantName){
     
-    var url = merchantName != "" ? order_microservice_url+"/order/merchant/menu"+"?merchantName="+merchantName:order_microservice_url+"/order/merchant/menu";
+    var url = merchantName != "" ? order_microservice_url+"/merchant/menu"+"?merchantName="+merchantName:order_microservice_url+"/merchant/menu";
     var request = new XMLHttpRequest();
     request.open("GET",url);
     request.send();

@@ -37,6 +37,14 @@ class OrderItem {
         this.ItemAmount = ItemAmount;
     }
 }
+$(function(){
+  $("#nav-placeholder").load("../nav.html");
+});
+
+let studentId ="" 
+if (localStorage.accountKey !="admin"){
+  studentId = localStorage.accountKey;
+}
 let merchantName = localStorage.getItem("merchantName");
 let sendOrderBtn = document.getElementById("sendOrderBtn");
 sendOrderBtn.disabled = true;
@@ -54,7 +62,7 @@ let url = "http://localhost:5884/order"
           if (accountKey == "admin"){
               //content.innerHTML = ""
               // contentAdmin.innerText = "🔑 XPAL Admin: Account 🔑"
-              listAccounts()
+              
           } else {
               //content.innerHTML = "XPAL Portal: Account"
               //contentAdmin.innerText = ""
@@ -84,7 +92,7 @@ let url = "http://localhost:5884/order"
                 }
             }
         
-        let postUrl = url + "/info"+"?merchantName="+merchantName+"&studentId="+"S10206567D";
+        let postUrl = url + "/info"+"?merchantName="+merchantName+"&studentId="+studentId;
         let request = new XMLHttpRequest();
         request.open("POST",postUrl);
         
@@ -104,10 +112,12 @@ let url = "http://localhost:5884/order"
         console.log(jsonInfo)
         request.send(JSON.stringify(jsonInfo));
         request.onload = function(){
-            if (request.response == 201){
+            if (request.status == 201){
+              console.log("hi")
               document.getElementById("sendOrderBtn").innerText = "Order Sent Successfully!";
-                document.getElementById("calculateTotal").style.display = none;
+                $("#calculateTotal").hide();
                 document.getElementById("sendOrderBtn").disabled = true;
+                window.location.href = "../Order/orderHistory.html";
             }
         }
     }

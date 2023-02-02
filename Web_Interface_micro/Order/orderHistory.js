@@ -1,5 +1,10 @@
 var studentId = localStorage.accountKey;
-studentId = 'S10206567D'
+if (localStorage.accountKey == "admin"){
+    document.getElementById("orderHistory").innerHTML = `<div class ="alert alert-danger mt-5"> You are not allowed to access this webpage!</div>`
+}
+$(function(){
+    $("#nav-placeholder").load("../nav.html");
+  });
 var orderUrl = `http://localhost:5884/order/history/${studentId}`
 let request = new XMLHttpRequest()
 var orderList = []
@@ -76,10 +81,13 @@ function completeOrder(OrderID,StudentID){
     request.send()
     request.onload = function(){
         if (request.status == 200){
-
+            getAllOrders()
         //    element.parentElement.style.display = "none";
         //    element.parentElement.previousElementSibling.previousElementSibling.previousElementSibling.innerText = "COLLECTED"
 
+        }else if (request.status == 500){//error completing order
+            
+            getAllOrders();
         }
     }
 }
