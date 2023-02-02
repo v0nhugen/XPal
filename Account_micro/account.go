@@ -81,7 +81,7 @@ func account(w http.ResponseWriter, r *http.Request) {
 	// Retrieves the accountid specified in the API Endpoint which will be used to either Get, Post or Put.
 	accountValue = params["accountid"]
 
-	// Check if account ID in passengerValue Exists in Map
+	// Check if account ID in accountValue Exists in Map
 	accountDetails, exists := account_list[accountValue]
 
 	inputAccount := Account{}
@@ -180,7 +180,7 @@ func passwordUpdate(w http.ResponseWriter, r *http.Request) {
 	accountValue = params["accountid"]
 	newPass := params["password"]
 
-	// Check if account ID in passengerValue Exists in Map
+	// Check if account ID in accoountValue Exists in Map
 	inputAccount, exists := account_list[accountValue]
 
 	if exists {

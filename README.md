@@ -1,10 +1,12 @@
-# Project XPAL Ver. 1.0.1
-XPAL is a cutting-edge student-school platform that revolutionizes the way students, teachers, and parents interact and engage with each other. With XPAL, students have the power to manage their school life with ease through centralized access to key features like account management, facility booking, food ordering, timetable and academic score management, and fee payment. With a user-friendly interface and streamlined navigation, XPAL streamlines the process and makes student-self-service a breeze. Say goodbye to clunky systems and join the XPAL revolution for a smarter, more efficient, and connected educational experience.
+
+# Project XPAL Ver. 1.0.1 
+
+XPAL is a cutting-edge student-school platform that revolutionizes the way students, teachers, and parents interact and engage with each other. With XPAL, students have the power to manage their school life with ease through centralized access to key features like account management, facility booking, food ordering, timetable and academic score management. With a user-friendly interface and streamlined navigation, XPAL streamlines the process and makes student-self-service a breeze. Say goodbye to clunky systems and join the XPAL revolution for a smarter, more efficient, and connected educational experience.
 
 # A Cloud Native Project brought to you by Team KuberNerds
 ## Project Members: 
 1. (S10202630G) Keane Dominic Travasso                   
-2. (S         ) Mahshukurrahman S/O Sulthan Abdul Khader 
+2. (S10204884H) Mahshukurrahman S/O Sulthan Abdul Khader 
 3. (S10203389J) Hugo Von Louwen Dorosan                  
 4. (S10203389J) Lai Wai Keat                             
 5. (S10208460H) Chng Boon Chong                          
@@ -23,7 +25,7 @@ Strategic Design is a DDD approach that helped the team to understand and plan o
 Phase 1 of the project started off with the team coming together to implement the Strategic Design phase. The team met on 19 January to discuss on the abstract features of the domain, subdomains and context of the application. Subdomains are a way to break down the large and complex business domain into smaller manageable parts. After continuous discussion, the team finalized the following: 
 
 - Business Domain: Student Self-Service System 
-- Sub-Domain: Authentication & Account Management, Facility Booking, Food Ordering, Timetable Management, Academic Score Management, Fee Payment
+- Sub-Domain: Authentication & Account Management, Facility Booking, Food Ordering, Timetable Management, Academic Score Management
 
 #### Differentiating between the different sub-domains
 
@@ -32,7 +34,6 @@ Phase 1 of the project started off with the team coming together to implement th
 - Core Subdomains (central and most important sub-domains that contribute to the core business values of XPAL)
   - Timetable Management 
   - Academic Score Management
-  - Fee Payment
 - Supporting Subdomain (to complement the core subdomains but are not substantial to maintain core businesss values of XPAL)
   - Food Ordering 
   - Facility Booking
@@ -87,8 +88,7 @@ Research processes on DDD and software engineering concepts such as loose coupli
 3. Food Ordering Microservice
 4. Timetable Microservice
 5. Results Microservice 
-6. Payment Microservice 
-7. Web Interface Microservice
+6. Web Interface Microservice
 
 Furthermore, there will be various ways to describe how context works in each of these microservices. For example, The Student and Merchant microservices would contain features that allow the user to create Student and Merchant accounts and manage their food ordering. Because of this, the term "Order" in the Student and Merchant contexts would mean different things. As a Student, they would be able to place food orders and view their order history. However, for Merchants, they would receive food orders automatically, view ongoing orders, and have the option to accept and fulfill them.
 
@@ -103,7 +103,6 @@ After that, with those considerations in mind, the team came together to set our
 - Account Microsvc.
   - Account Database
     - Account Table 
-      - AccountID
 - Facility Booking Microsvc.
   - Facility Booking Database
     - Facility Table 
@@ -125,19 +124,41 @@ After that, with those considerations in mind, the team came together to set our
     - GPA Table
 
 # Microservice Documentation 
-## Account Microservice
+## Account Microservice 🧑‍🎓
   ### Features: 
     - Student
-     - Create Account 
+      - Create New Student Account 
       - Reset Password
       - Authentication (Log In / Out)
-      - View Account Informaton 
-      - Edit Account Information 
+      - View Student Account Informaton 
+      - Edit Student Account Information 
     - Admin 
+      - Create New Student Account 
       - Delete Student Accounts
+      - Authentication (Log In / Out)
+      - View Student Account Informaton 
+      - Edit Student Account Information 
+      
    ### Endpoints:
-   
-##  Facility Booking Microservice
+   - **/api/v1/account (GET)** 
+    - *allaccount* function is called, returns a map of all the accounts in the database
+   - **/api/v1/account/{accountid} (GET, POST, PUT, DELETE, OPTIONS)**
+    - calls the *account function* users can get, add or update a specific account based on the accountid. 
+    - path parameters: accountid
+   - **/api/v1/password/{accountid}/{password} (GET)**
+    - calls the *passwordupdate* function, user will enter new username and password to reset the password in the     database. 
+    - path parameters: accountid, password
+
+  ### Status Codes: 
+  
+  - **http.StatusAccepted (202)** - This status code is used when a new account profile is created or an existing account profile is updated successfully.
+  - **http.StatusNotFound (404)** - This status code is used when the specified account profile is not found in the database, or if an error occurs in the validation process.
+  - **http.StatusConflict (409)** - This status code is used when a new account profile is being created with an already existing Account ID.
+
+
+
+  ### Functions: 
+##  Facility Booking Microservice 🏢
   ### Features: 
     - Student 
       - Make Booking 
@@ -148,9 +169,35 @@ After that, with those considerations in mind, the team came together to set our
       - Edit Facility 
       - View Facility 
       - Delete Facility
+      
   ### Endpoints:
- 
- ## Timetable Management Microservice
+  - **/facility (GET)**
+    - calls the *viewfacility* function which retrieves all the facilities from the database
+  - **/facility/{facilityid} (GET, POST, PUT, DELETE, OPTIONS)**
+    - calls the *facility* function to create, update, edit and delete specific facilities (Admin-feature)
+    - path parameters: facilityid 
+  - **/booking (GET)**
+    - calls the *viewbooking* which retrieves all the bookings from the database.
+  - **/booking/{bookingid}/{studentid}/{facilityid} (POST, OPTIONS)**
+    - calls the *booking* function to allow students to create booking.
+    - path parameters: bookingid, studentid, facilityid
+  - **/booking/history/{studentid} (GET)**
+    - calls the *viewbooking* function which retrieves the booking history for a specific student from the database.
+    - path parameters: studentid 
+   - **/update-booking-validity (GET)**
+    - calls the "updateBookingValidity* function that to refresh and update the validity of bookings
+
+  ### Status Codes: 
+  - **http.StatusOk       (200)** 
+  - **http.StatusAccepted (201)**
+  - **http.StatusCreated  (202)**
+  - **http.StatusForbidden(403)**
+  - **http.StatusNotFound (404)**
+  - **http.StatusConflict (409)** 
+   
+    
+    
+ ## Timetable Management Microservice 📅
   ### Features: 
     - Student 
       - Create Tasks 
@@ -161,16 +208,46 @@ After that, with those considerations in mind, the team came together to set our
       - Add / Edit / Delete Time Slots 
       
    ### Endpoints:
-   
- ## Food Ordering Mircroservice 
+   - /api/v1/timetable (GET)
+   - /api/v1/timetable/class/{classNum} (GET)
+   - /api/v1/timetable/module/{moduleCode} (GET)
+   - /api/v1/timetable/{timeslotID} (GET, POST, PUT, DELETE, OPTIONS)
+   - /api/v1/electives (GET)
+   - /api/v1/electives/student/{userID} (GET)
+   - /api/v1/electives/{ID} (GET, POST, PUT, DELETE, OPTIONS)
+
+   ### Status Codes: 
+  - **http.StatusOk       (200)** 
+  - **http.StatusAccepted (201)**
+  - **http.StatusCreated  (202)**
+  - **http.StatusForbidden(403)**
+  - **http.StatusNotFound (404)**
+  - **http.StatusConflict (409)** 
+
+
+ ## Food Ordering Mircroservice 🍎
   ### Features:
     - Student 
     - Admin
     - Merchant
     
    ### Endpoints:
+   - **/order/merchant  (GET, POST)**
+   - **/order/merchant/menu (GET, POST, PUT)**
+   - **/order/info (GET, POST, PUT)**
+   - **/order/status (GET, PUT)**
+   - **/order/history/{studentId} (GET)**
+
+
+  ### Status Codes: 
+  - **http.StatusOk       (200)** 
+  - **http.StatusAccepted (201)**
+  - **http.StatusCreated  (202)**
+  - **http.StatusForbidden(403)**
+  - **http.StatusNotFound (404)**
+  - **http.StatusConflict (409)** 
    
- ## Results Microservice
+ ## Results Microservice 📊
   ### Features:
     - Student 
       - View Current Modules Results
@@ -180,20 +257,34 @@ After that, with those considerations in mind, the team came together to set our
       - Edit Grades for Modules for a student
     
   ### Endpoints 
-      
-      
+  - **/api/v1/Modules (GET)**
+  - **/api/v1/Results/{accountID} (GET, PUT, OPTIONS)**
+  - **/api/v1/GPA/{accountID} (GET)**
+
+
+ ### Status Codes: 
+  - **http.StatusOk       (200)** 
+  - **http.StatusAccepted (201)**
+  - **http.StatusCreated  (202)**
+  - **http.StatusForbidden(403)**
+  - **http.StatusNotFound (404)**
+  - **http.StatusConflict (409)** 
+
+
 # CI / CD (Continuous Integration / Continuous Developement)
 
 
 # High Cohesion 
 
 # Low Coupling
-      
 
+# Containerization Process
+      
 # Version Release Notes: 
   - Version 1.0.0 : 31/01/2023 - Working Features for Authentication, Account and Facility Booking Feature / Management 
   - Version 1.0.1 : 01/01/2023 - Working Features for Timetable Management 
 
+# Looking Into the Future: (Possible Improvements)
 
 # Deployment Instructions 
 
