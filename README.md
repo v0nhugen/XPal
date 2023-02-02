@@ -32,7 +32,6 @@ Phase 1 of the project started off with the team coming together to implement th
 - Core Subdomains (central and most important sub-domains that contribute to the core business values of XPAL)
   - Timetable Management 
   - Academic Score Management
-  - Fee Payment
 - Supporting Subdomain (to complement the core subdomains but are not substantial to maintain core businesss values of XPAL)
   - Food Ordering 
   - Facility Booking
