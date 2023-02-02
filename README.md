@@ -141,11 +141,13 @@ After that, with those considerations in mind, the team came together to set our
       
    ### Endpoints:
    - **/api/v1/account (GET)** 
-    - view the map of accounts, *allaccount* function returns a map of all the accounts
+    - *allaccount* function is called, returns a map of all the accounts in the database
    - **/api/v1/account/{accountid} (GET, POST, PUT, DELETE, OPTIONS)**
-    - get, add or update a specific account based on the accountid. *account function is called* 
+    - calls the *account function* users can get, add or update a specific account based on the accountid. 
+    - path parameters: accountid
    - **/api/v1/password/{accountid}/{password} (GET)**
-    - *passwordupdate* function is called. user will enter new username and password to reset the password in the       database. 
+    - calls the *passwordupdate* function, user will enter new username and password to reset the password in the     database. 
+    - path parameters: accountid, password
 
   ### Status Codes: 
   
@@ -155,7 +157,6 @@ After that, with those considerations in mind, the team came together to set our
 
   - **http.StatusConflict (409)** - This status code is used when a new account profile is being created with an already existing Account ID.
 
-  - **http.StatusNotFound (404)** - This status code is used when the specified account profile is not found in the database, or if an error occurs in the validation process.
 
 
   ### Functions: 
@@ -174,12 +175,26 @@ After that, with those considerations in mind, the team came together to set our
       
   ### Endpoints:
   - **/facility (GET)**
+    - calls the *viewfacility* function which retrieves all the facilities from the database
   - **/facility/{facilityid} (GET, POST, PUT, DELETE, OPTIONS)**
+    - calls the *facility* function to create, update, edit and delete specific facilities (Admin-feature)
+    - path parameters: facilityid 
   - **/booking (GET)**
+    - calls the *viewbooking* which retrieves all the bookings from the database.
   - **/booking/{bookingid}/{studentid}/{facilityid} (POST, OPTIONS)**
-  - **/update-booking-validity (GET)**
+    - calls the *booking* function to allow students to create booking.
+    - path parameters: bookingid, studentid, facilityid
   - **/booking/history/{studentid} (GET)**
- 
+    - calls the *viewbooking* function which retrieves the booking history for a specific student from the database.
+    - path parameters: studentid 
+   - **/update-booking-validity (GET)**
+    - calls the "updateBookingValidity* function that to refresh and update the validity of bookings
+
+  ### Status Codes: 
+    
+   
+    
+    
  ## Timetable Management Microservice 📅
   ### Features: 
     - Student 
