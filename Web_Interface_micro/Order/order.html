@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+  <html>
+    <head>
+      <meta charset="UTF-8" />
+      <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>XPAL Food Ordering</title>
+      <link
+        rel="stylesheet"
+        href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css"
+      />
+      <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"></script>
+      <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"></script>
+
+      <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"
+      />
+      <link
+        rel="stylesheet"
+        type="text/css"
+        href="/Web_Interface_micro/src/style.css"
+      />
+    </head>
+
+    <body onload="javascript:checkAccount()">
+      <nav class="navbar navbar-expand-md bg-primary navbar-dark">
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-toggle="collapse"
+          data-target="#publicNavbar"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="publicNavbar">
+          <ul class="navbar-nav mr-auto">
+            <li class="nav-item">
+              <div class="navbar-brand text-white text-lg">
+                XPAL: Empowering Students
+              </div>
+            </li>
+          </ul>
+          <ul class="navbar-nav ml-auto">
+            <li class="nav-item">
+              <a class="nav-link text-white ml-2" href="portal.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-white ml-2" href="Account/account.html"
+                >Account</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-white ml-2" href="">Academics</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-white ml-2" href="">Timetable</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-white ml-2" href="">Payment</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-white ml-2" href="">Facility</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-white ml-2" href="">Ordering</a>
+            </li>
+            <li class="nav-item">
+              <a
+                class="nav-link text-white ml-4 btn btn-danger"
+                href="/index.html"
+                onclick="logOut()"
+                >Sign Out</a
+              >
+            </li>
+          </ul>
+        </div>
+      </nav>
+      <div class="container" id="order">
+        <div class="row justify-content-center">
+          <div class="col-md-6 mt-5" id="searchForm">
+            <div class="input-group mb-3">
+              <div class="input-group-prepend">
+                <label
+                  class="input-group-text bg-info text-white font-weight-bold"
+                  for="inputGroupSelect01"
+                  >Merchant Name</label
+                >
+              </div>
+              <select
+                class="custom-select"
+                onchange="javascript:generateOrderList(this)"
+                id="merchantSelectList"
+              >
+                <!-- <option selected>--- Select A Merchant --- </option>
+                <option value="1">One</option>
+                <option value="2">Two</option>
+                <option value="3">Three</option> -->
+              </select>
+            </div>
+            <!-- <div>
+                <input
+                  id="searchBox" class="form-control mb-3" placeholder="What Are You Craving?"/>
+                <button class="btn btn-primary" id="searchBtn" type="submit" onclick="javascript:loadAllMerchants()">
+                  <i class="fa fa-search">Search</i>
+                </button>
+              </div> -->
+          </div>
+        </div>
+        <div class="row justify-content-center p-3" id="merchantBanner">
+          <div class="col-md-12">
+            <ul id="merchantList"></ul>
+          </div>
+        </div>
+      </div>
+      <script src="order.js"></script>
+    </body>
+  </html>
+</html>

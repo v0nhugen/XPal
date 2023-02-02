@@ -1,10 +1,10 @@
 # Project XPAL Ver. 1.0.1
-XPAL is a cutting-edge student-school platform that revolutionizes the way students, teachers, and parents interact and engage with each other. With XPAL, students have the power to manage their school life with ease through centralized access to key features like account management, facility booking, food ordering, timetable and academic score management, and fee payment. With a user-friendly interface and streamlined navigation, XPAL streamlines the process and makes student-self-service a breeze. Say goodbye to clunky systems and join the XPAL revolution for a smarter, more efficient, and connected educational experience.
+XPAL is a cutting-edge student-school platform that revolutionizes the way students, teachers, and parents interact and engage with each other. With XPAL, students have the power to manage their school life with ease through centralized access to key features like account management, facility booking, food ordering, timetable and academic score management. With a user-friendly interface and streamlined navigation, XPAL streamlines the process and makes student-self-service a breeze. Say goodbye to clunky systems and join the XPAL revolution for a smarter, more efficient, and connected educational experience.
 
 # A Cloud Native Project brought to you by Team KuberNerds
 ## Project Members: 
 1. (S10202630G) Keane Dominic Travasso                   
-2. (S         ) Mahshukurrahman S/O Sulthan Abdul Khader 
+2. (S10204884H) Mahshukurrahman S/O Sulthan Abdul Khader 
 3. (S10203389J) Hugo Von Louwen Dorosan                  
 4. (S10203389J) Lai Wai Keat                             
 5. (S10208460H) Chng Boon Chong                          
@@ -23,7 +23,7 @@ Strategic Design is a DDD approach that helped the team to understand and plan o
 Phase 1 of the project started off with the team coming together to implement the Strategic Design phase. The team met on 19 January to discuss on the abstract features of the domain, subdomains and context of the application. Subdomains are a way to break down the large and complex business domain into smaller manageable parts. After continuous discussion, the team finalized the following: 
 
 - Business Domain: Student Self-Service System 
-- Sub-Domain: Authentication & Account Management, Facility Booking, Food Ordering, Timetable Management, Academic Score Management, Fee Payment
+- Sub-Domain: Authentication & Account Management, Facility Booking, Food Ordering, Timetable Management, Academic Score Management
 
 #### Differentiating between the different sub-domains
 
@@ -87,8 +87,7 @@ Research processes on DDD and software engineering concepts such as loose coupli
 3. Food Ordering Microservice
 4. Timetable Microservice
 5. Results Microservice 
-6. Payment Microservice 
-7. Web Interface Microservice
+6. Web Interface Microservice
 
 Furthermore, there will be various ways to describe how context works in each of these microservices. For example, The Student and Merchant microservices would contain features that allow the user to create Student and Merchant accounts and manage their food ordering. Because of this, the term "Order" in the Student and Merchant contexts would mean different things. As a Student, they would be able to place food orders and view their order history. However, for Merchants, they would receive food orders automatically, view ongoing orders, and have the option to accept and fulfill them.
 
@@ -125,7 +124,7 @@ After that, with those considerations in mind, the team came together to set our
     - GPA Table
 
 # Microservice Documentation 
-## Account Microservice
+## Account Microservice 🧑‍🎓
   ### Features: 
     - Student
      - Create Account 
@@ -136,8 +135,8 @@ After that, with those considerations in mind, the team came together to set our
     - Admin 
       - Delete Student Accounts
    ### Endpoints:
-   
-##  Facility Booking Microservice
+  
+##  Facility Booking Microservice 🏢
   ### Features: 
     - Student 
       - Make Booking 
@@ -150,7 +149,7 @@ After that, with those considerations in mind, the team came together to set our
       - Delete Facility
   ### Endpoints:
  
- ## Timetable Management Microservice
+ ## Timetable Management Microservice 📅
   ### Features: 
     - Student 
       - Create Tasks 
@@ -162,7 +161,7 @@ After that, with those considerations in mind, the team came together to set our
       
    ### Endpoints:
    
- ## Food Ordering Mircroservice 
+ ## Food Ordering Mircroservice 🍎
   ### Features:
     - Student 
     - Admin
@@ -170,7 +169,7 @@ After that, with those considerations in mind, the team came together to set our
     
    ### Endpoints:
    
- ## Results Microservice
+ ## Results Microservice 📊
   ### Features:
     - Student 
       - View Current Modules Results
@@ -188,8 +187,9 @@ After that, with those considerations in mind, the team came together to set our
 # High Cohesion 
 
 # Low Coupling
-      
 
+# Containerization Process
+      
 # Version Release Notes: 
   - Version 1.0.0 : 31/01/2023 - Working Features for Authentication, Account and Facility Booking Feature / Management 
   - Version 1.0.1 : 01/01/2023 - Working Features for Timetable Management 

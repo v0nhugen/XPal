@@ -26,21 +26,20 @@ type Merchant struct {
 	MerchantLocation string `json:"MerchantLocation"`
 }
 type MenuItem struct {
-	
 	ItemDescription string   `json:"ItemDescription"`
 	Price           float32  `json:"Price"`
 	UpsizeOption    bool     `json:"UpsizeOption"`
 	UpsizePrice     *float32 `json:"UpsizePrice"`
 }
 type Order struct {
-	OrderID     int         `json:"OrderID"`
-	MerchantID  int         `json:"MerchantID"`
-	MerchantName string 	`json:"MerchantName"`
-	OrderStatus string      `json:"OrderStatus"`
-	StudentID   string      `json:"StudentID"`
-	TotalAmount float32     `json:"TotalAmount"`
-	OrderTime   time.Time   `json:"OrderTime"`
-	Items       []OrderItem `json:"OrderItem"`
+	OrderID      int         `json:"OrderID"`
+	MerchantID   int         `json:"MerchantID"`
+	MerchantName string      `json:"MerchantName"`
+	OrderStatus  string      `json:"OrderStatus"`
+	StudentID    string      `json:"StudentID"`
+	TotalAmount  float32     `json:"TotalAmount"`
+	OrderTime    time.Time   `json:"OrderTime"`
+	Items        []OrderItem `json:"OrderItem"`
 }
 type OrderItem struct {
 	ItemDescription string  `json:"ItemDescription"`
@@ -69,6 +68,7 @@ func main() {
 func manageMerchant(w http.ResponseWriter, r *http.Request) {
 	//initialise database variable
 	w.Header().Set("Content-Type", "application/json")
+	w.Header().Set("Access-Control-Allow-Origin", "*")
 	var newMerchantData Merchant
 
 	if r.Method == http.MethodPost {
@@ -108,12 +108,20 @@ func manageMerchant(w http.ResponseWriter, r *http.Request) {
 	} else if r.Method == http.MethodGet {
 		var resBody map[string][]Merchant = map[string][]Merchant{}
 		if order_db, err := sql.Open("mysql", "user:password@tcp(127.0.0.1:3306)/order_db"); err == nil {
-			merchantList := getMerchants(order_db)
 
-			resBody["Available Merchants"] = merchantList
-			output, _ := json.Marshal(resBody)
-			w.WriteHeader(http.StatusOK)
-			fmt.Fprintf(w, "%v", bytes.NewBuffer(output))
+			merchantList := getMerchants(order_db)
+			if len(merchantList) > 0 {
+				resBody["Available Merchants"] = merchantList
+				output, _ := json.Marshal(resBody)
+				w.WriteHeader(http.StatusOK)
+				fmt.Fprintf(w, "%v", bytes.NewBuffer(output))
+
+			} else {
+				output, _ := json.Marshal(map[string]string{"Error": "No Merchants Found"})
+				w.WriteHeader(http.StatusNotFound)
+				fmt.Fprintf(w, "%v", bytes.NewBuffer(output))
+
+			}
 			defer order_db.Close()
 		}
 	} else {
@@ -124,6 +132,7 @@ func manageMerchant(w http.ResponseWriter, r *http.Request) {
 // MenuItems API function
 func manageMenuItems(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-Type", "application/json")
+	w.Header().Set("Access-Control-Allow-Origin", "*")
 
 	merchantName := r.URL.Query().Get("merchantName")
 	var itemList []MenuItem = []MenuItem{}
@@ -195,9 +204,10 @@ func manageMenuItems(w http.ResponseWriter, r *http.Request) {
 
 func manageOrder(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-Type", "application/json")
+	w.Header().Set("Access-Control-Allow-Origin", "*")
+
 	queryString := r.URL.Query()
-	merchantID, _ := strconv.Atoi(queryString.Get("merchantId"))
-	
+	merchantName := queryString.Get("merchantName")
 	studentID := queryString.Get("studentId")
 
 	if r.Method == http.MethodPost { // create new order
@@ -209,13 +219,15 @@ func manageOrder(w http.ResponseWriter, r *http.Request) {
 		orderTime := time.Now() //log time of request as the Time of order
 
 		itemList := newOrderList["New Order"]["Items"]
-		newOrder := Order{MerchantID: merchantID, StudentID: studentID, OrderStatus: orderStatus_List[0], OrderTime: orderTime, TotalAmount: computeOrderTotal(itemList)} // orderStatus_List[0] refers to CONFIRMED status
+		newOrder := Order{MerchantName: merchantName, StudentID: studentID, OrderStatus: orderStatus_List[0], OrderTime: orderTime, TotalAmount: computeOrderTotal(itemList)} // orderStatus_List[0] refers to CONFIRMED status
 		if order_db, err := sql.Open("mysql", "user:password@tcp(127.0.0.1:3306)/order_db"); err == nil {
 			if success, orderID := generateNewOrder(*order_db, newOrder, itemList); success {
 				resBody := map[string]int{"New Order ID": orderID}
 				output, _ := json.Marshal(resBody)
 				w.WriteHeader(http.StatusCreated)
 				fmt.Fprintf(w, "%v", bytes.NewBuffer(output))
+			}else{
+				w.WriteHeader(http.StatusInternalServerError)
 			}
 			defer order_db.Close()
 		}
@@ -223,7 +235,7 @@ func manageOrder(w http.ResponseWriter, r *http.Request) {
 		if order_db, err := sql.Open("mysql", "user:password@tcp(127.0.0.1:3306)/order_db"); err == nil {
 
 			//Merchant
-			orderList := getOrderInfo(*order_db, merchantID,"","LATEST_FOR_MERCHANT")
+			orderList := getOrderInfo(*order_db, merchantName, "", "LATEST_FOR_MERCHANT")
 			switch len(orderList) {
 			case 0:
 				w.WriteHeader(http.StatusNoContent)
@@ -253,7 +265,7 @@ func manageOrder(w http.ResponseWriter, r *http.Request) {
 				fmt.Fprintf(w, "%v", bytes.NewBuffer(output))
 			}
 			defer order_db.Close()
-		}else{
+		} else {
 			w.WriteHeader(http.StatusNotFound)
 			output, _ := json.Marshal(map[string]string{"Error": "Order Not Found, please provide a valid orderId"})
 			fmt.Fprintf(w, "%v", bytes.NewBuffer(output))
@@ -265,6 +277,7 @@ func manageOrder(w http.ResponseWriter, r *http.Request) {
 }
 func manageOrderStatus(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-Type", "application/json")
+	w.Header().Set("Access-Control-Allow-Origin", "*")
 
 	if r.Method == http.MethodPut { // prepare order OR complete order | indexes: 1==> 'PREPARING', 2==>'READY FOR COLLECTION' 3 ==> 'COLLECTED'
 
@@ -299,28 +312,31 @@ func manageOrderStatus(w http.ResponseWriter, r *http.Request) {
 	}
 }
 
-func getOrderHistory(w http.ResponseWriter, r *http.Request){
-	w.Header().Set("Content-Type","application/json")
-	if r.Method == http.MethodGet{
+func getOrderHistory(w http.ResponseWriter, r *http.Request) {
+	w.Header().Set("Content-Type", "application/json")
+	w.Header().Set("Access-Control-Allow-Origin", "*")
+
+	if r.Method == http.MethodGet {
 		studentId := mux.Vars(r)["studentId"]
 
 		if order_db, err := sql.Open("mysql", "user:password@tcp(127.0.0.1:3306)/order_db"); err == nil {
-			
-			if orderList := getOrderInfo(*order_db,0,studentId,"HISTORY_FOR_STUDENT");len(orderList) > 0{
-				resBody,_ :=json.Marshal(map[string][]Order{"Order History":orderList})
+
+			if orderList := getOrderInfo(*order_db,"" , studentId, "HISTORY_FOR_STUDENT"); len(orderList) > 0 {
+				resBody, _ := json.Marshal(map[string][]Order{"Order History": orderList})
 				w.WriteHeader(http.StatusOK)
-				fmt.Fprintf(w,"%v",bytes.NewBuffer(resBody))
-			}else{
-				resBody,_ :=json.Marshal(map[string]string{"Error":"No orders found"})
+				fmt.Fprintf(w, "%v", bytes.NewBuffer(resBody))
+			} else {
+				resBody, _ := json.Marshal(map[string]string{"Error": "No orders found"})
 				w.WriteHeader(http.StatusNotFound)
-				fmt.Fprintf(w,"%v",bytes.NewBuffer(resBody))
+				fmt.Fprintf(w, "%v", bytes.NewBuffer(resBody))
 			}
 			defer order_db.Close()
 		}
-	}else{
+	} else {
 		w.WriteHeader(http.StatusMethodNotAllowed)
 	}
 }
+
 // this function validates the fields of a new merchant listing
 func validateMerchantData(merchantData Merchant) (bool, []byte) {
 	var locations []string = []string{"MAKAN PLACE", "FOOD CLUB", "MUNCH"}
@@ -479,7 +495,7 @@ func generateNewOrder(order_db sql.DB, newOrder Order, itemList []OrderItem) (bo
 	var (
 		success bool
 	)
-	result, err := order_db.Exec("INSERT INTO Orders(OrderStatus, MerchantID, OrderTime, TotalAmount, StudentId) VALUES(?,?,?,?,?)", newOrder.OrderStatus, newOrder.MerchantID, newOrder.OrderTime, newOrder.TotalAmount, newOrder.StudentID)
+	result, err := order_db.Exec("INSERT INTO Orders(OrderStatus, MerchantID, OrderTime, TotalAmount, StudentId) VALUES(?,(SELECT MerchantID FROM Merchant WHERE MerchantName LIKE ?),?,?,?)", newOrder.OrderStatus, "%"+newOrder.MerchantName+"%", newOrder.OrderTime, newOrder.TotalAmount, newOrder.StudentID)
 	if err != nil {
 		log.Fatalf("Database Error: %v", err.Error())
 	}
@@ -499,34 +515,34 @@ func generateNewOrder(order_db sql.DB, newOrder Order, itemList []OrderItem) (bo
 	return success, int(orderId)
 }
 
-func getOrderInfo(order_db sql.DB, merchantId int,studentID string,searchType string) []Order {
+func getOrderInfo(order_db sql.DB, merchantName string, studentID string, searchType string) []Order {
 	var (
 		currentOrder Order
 		orderList    []Order
 		rawTime_     []uint8 //variable will convert raw byte reprsentation of datetime into Time.time
-		query string
+		query        string
 	)
-	if strings.Contains(searchType,"LATEST_FOR_MERCHANT"){
-		query = fmt.Sprintf("SELECT o.OrderID,o.OrderStatus,o.OrderTime, o.TotalAmount,o.StudentId, m.ItemDescription,oi.Quantity,oi.ItemAmount,oi.UpsizeOption FROM Orders o INNER JOIN OrderItem oi ON o.OrderID=oi.OrderID INNER JOIN MenuItem m ON oi.ItemID=m.ItemID WHERE UPPER(o.OrderStatus) = 'CONFIRMED' AND o.MerchantID = %v ORDER BY o.OrderTime ASC", merchantId)
-
-	}else if strings.Contains(searchType,"HISTORY_FOR_STUDENT"){
-		query = fmt.Sprintf("SELECT o.OrderID,o.OrderStatus,o.OrderTime, o.TotalAmount,o.StudentId, mr.MerchantName, m.ItemDescription,oi.Quantity,oi.ItemAmount,oi.UpsizeOption FROM Orders o INNER JOIN OrderItem oi ON o.OrderID=oi.OrderID INNER JOIN MenuItem m ON oi.ItemID=m.ItemID INNER JOIN Merchant mr ON mr.MerchantID = o.MerchantID WHERE UPPER(StudentId) LIKE '%v' ORDER BY o.OrderTime ASC","%"+strings.ToUpper(studentID)+"%")
+	if strings.Contains(searchType, "LATEST_FOR_MERCHANT") {
+		query = fmt.Sprintf("SELECT o.OrderID,o.OrderStatus,o.OrderTime, o.TotalAmount,o.StudentId, m.ItemDescription,oi.Quantity,oi.ItemAmount,oi.UpsizeOption FROM Orders o INNER JOIN OrderItem oi ON o.OrderID=oi.OrderID INNER JOIN MenuItem m ON oi.ItemID=m.ItemID WHERE UPPER(o.OrderStatus) = 'CONFIRMED' AND o.MerchantID = (SELECT MerchantID FROM Merchant WHERE UPPER(MerchantName) LIKE '%v') ORDER BY o.OrderTime ASC", "%" +strings.ToUpper(merchantName)+"%")
+		
+	} else if strings.Contains(searchType, "HISTORY_FOR_STUDENT") {
+		query = fmt.Sprintf("SELECT o.OrderID,o.OrderStatus,o.OrderTime, o.TotalAmount,o.StudentId, mr.MerchantName, m.ItemDescription,oi.Quantity,oi.ItemAmount,oi.UpsizeOption FROM Orders o INNER JOIN OrderItem oi ON o.OrderID=oi.OrderID INNER JOIN MenuItem m ON oi.ItemID=m.ItemID INNER JOIN Merchant mr ON mr.MerchantID = o.MerchantID WHERE UPPER(StudentId) LIKE '%v' ORDER BY o.OrderTime ASC", "%"+strings.ToUpper(studentID)+"%")
 	}
-	results,dbErr := order_db.Query(query)
+	results, dbErr := order_db.Query(query)
 
 	if dbErr != nil {
 		log.Fatalf("Database Error: %v", dbErr.Error())
 	}
 	for results.Next() {
 		var (
-			o  Order
-			oi OrderItem
+			o       Order
+			oi      OrderItem
 			scanErr error
 		)
-		if strings.Contains(searchType,"LATEST_FOR_MERCHANT"){
-		scanErr = results.Scan(&o.OrderID, &o.OrderStatus, &rawTime_, &o.TotalAmount, &o.StudentID, &oi.ItemDescription, &oi.Quantity, &oi.ItemAmount, &oi.UpsizeOption)
-		}else if strings.Contains(searchType,"HISTORY_FOR_STUDENT"){
-			scanErr = results.Scan(&o.OrderID, &o.OrderStatus, &rawTime_, &o.TotalAmount, &o.StudentID, &o.MerchantName,&oi.ItemDescription, &oi.Quantity, &oi.ItemAmount, &oi.UpsizeOption)
+		if strings.Contains(searchType, "LATEST_FOR_MERCHANT") {
+			scanErr = results.Scan(&o.OrderID, &o.OrderStatus, &rawTime_, &o.TotalAmount, &o.StudentID, &oi.ItemDescription, &oi.Quantity, &oi.ItemAmount, &oi.UpsizeOption)
+		} else if strings.Contains(searchType, "HISTORY_FOR_STUDENT") {
+			scanErr = results.Scan(&o.OrderID, &o.OrderStatus, &rawTime_, &o.TotalAmount, &o.StudentID, &o.MerchantName, &oi.ItemDescription, &oi.Quantity, &oi.ItemAmount, &oi.UpsizeOption)
 
 		}
 		orderTime, timeErr := time.Parse("2006-01-02 15:04:05", string(rawTime_))
@@ -547,7 +563,6 @@ func getOrderInfo(order_db sql.DB, merchantId int,studentID string,searchType st
 			currentOrder = orderList[len(orderList)-1] //update the orderList to latest order
 		}
 	}
-
 
 	return orderList
 }
