@@ -135,6 +135,9 @@ After that, with those considerations in mind, the team came together to set our
     - Admin 
       - Delete Student Accounts
    ### Endpoints:
+   - /api/v1/account
+   - /api/v1/account/{accountid} (GET, POST, PUT, DELETE, OPTIONS)
+   - /api/v1/password/{accountid}/{password}
   
 ##  Facility Booking Microservice 🏢
   ### Features: 
@@ -147,7 +150,14 @@ After that, with those considerations in mind, the team came together to set our
       - Edit Facility 
       - View Facility 
       - Delete Facility
+      
   ### Endpoints:
+  - /facility (GET)
+  - /facility/{facilityid} (GET, POST, PUT, DELETE, OPTIONS)
+  - /booking (GET)
+  - /booking/{bookingid}/{studentid}/{facilityid} (POST, OPTIONS)
+  - /update-booking-validity (GET)
+  - /booking/history/{studentid} (GET)
  
  ## Timetable Management Microservice 📅
   ### Features: 
@@ -160,7 +170,15 @@ After that, with those considerations in mind, the team came together to set our
       - Add / Edit / Delete Time Slots 
       
    ### Endpoints:
-   
+   - /api/v1/timetable (GET)
+   - /api/v1/timetable/class/{classNum} (GET)
+   - /api/v1/timetable/module/{moduleCode} (GET)
+   - /api/v1/timetable/{timeslotID} (GET, POST, PUT, DELETE, OPTIONS)
+   - /api/v1/electives (GET)
+   - /api/v1/electives/student/{userID} (GET)
+   - /api/v1/electives/{ID} (GET, POST, PUT, DELETE, OPTIONS)
+
+
  ## Food Ordering Mircroservice 🍎
   ### Features:
     - Student 
@@ -168,6 +186,11 @@ After that, with those considerations in mind, the team came together to set our
     - Merchant
     
    ### Endpoints:
+   - /order/merchant  (GET, POST)
+   - /order/merchant/menu (GET, POST, PUT)
+   - /order/info (GET, POST, PUT)
+   - /order/status (GET, PUT)
+   - /order/history/{studentId} (GET)
    
  ## Results Microservice 📊
   ### Features:
@@ -179,8 +202,11 @@ After that, with those considerations in mind, the team came together to set our
       - Edit Grades for Modules for a student
     
   ### Endpoints 
-      
-      
+  - /api/v1/Modules (GET)
+  - /api/v1/Results/{accountID} (GET, PUT, OPTIONS)
+  - /api/v1/GPA/{accountID} (GET)
+
+
 # CI / CD (Continuous Integration / Continuous Developement)
 
 
