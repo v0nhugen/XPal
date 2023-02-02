@@ -37,23 +37,20 @@ class OrderItem {
         this.ItemAmount = ItemAmount;
     }
 }
-$(function(){
-  $("#nav-placeholder").load("../nav.html");
-  });
-if (localStorage.accountKey != "admin"){
-  $('#searchForm .input-group').hide()
-  $('input#searchBox').show();
-}else{
-  $('#searchForm .input-group').show()
-  $('input#searchBox').hide();
 
-}
 var order_microservice_url = "http://localhost:5884/order"
 var menuItemGetUrl = order_microservice_url + "/merchant/menu"
 function checkAccount(){
     accountKey = localStorage.accountKey
     var content = document.getElementById("searchForm");
-
+    $(function(){
+      $("#nav-placeholder").load("../nav.html");
+      });
+    if (localStorage.accountKey != "admin"){
+      
+    }else{
+      
+    }
    // var contentAdmin = document.getElementById("cTA")
 
     var accountContent = document.getElementById("contentBox")
@@ -62,10 +59,16 @@ function checkAccount(){
       //content.innerHTML = ""
       document.getElementById("merchantSelectList").innerHTML = ""
       generateMerchantDropDown();
-      
+      $('#searchForm .input-group').show()
+      $('input#searchBox').hide();
+      $('#searchBtn').hide();
         // contentAdmin.innerText = "🔑 XPAL Admin: Account 🔑"
         //listAccounts()
     } else {
+      $('#searchForm .input-group').hide()
+      $('input#searchBox').show();
+      $('.alert-danger').show();
+      $('#searchBtn').show();
         //content.innerHTML = "XPAL Portal: Account"
         //contentAdmin.innerText = ""
 
@@ -94,7 +97,6 @@ function generateMerchantDropDown(){
         }
         document.getElementById("merchantSelectList").innerHTML = merchantListDropDownHtml;
 
-        
     }
   }
 }
@@ -274,8 +276,8 @@ function generateOrderList(selectElement){
       document.getElementById("orderListAccordion").innerHTML = orderContentHtml;
     }else if (request.status = 204){
       document.getElementById("no-order-banner").innerText = `No orders found for ${selectElement.value}. Please wait and refresh the menu :)`
-      $('#no-order-banner').show()
-
+      $('#no-order-banner').show();
+      $('#merchantBanner .alert-danger').removeClass('d-none');
       $("#orderListAccordion").hide();
       
     }
