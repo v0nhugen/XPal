@@ -101,7 +101,6 @@ After that, with those considerations in mind, the team came together to set our
 - Account Microsvc.
   - Account Database
     - Account Table 
-      - AccountID
 - Facility Booking Microsvc.
   - Facility Booking Database
     - Facility Table 
@@ -151,15 +150,12 @@ After that, with those considerations in mind, the team came together to set our
   ### Status Codes: 
   
   - **http.StatusAccepted (202)** - This status code is used when a new account profile is created or an existing account profile is updated successfully.
-
   - **http.StatusNotFound (404)** - This status code is used when the specified account profile is not found in the database, or if an error occurs in the validation process.
-
   - **http.StatusConflict (409)** - This status code is used when a new account profile is being created with an already existing Account ID.
 
 
 
   ### Functions: 
-  
 ##  Facility Booking Microservice 🏢
   ### Features: 
     - Student 
@@ -190,7 +186,11 @@ After that, with those considerations in mind, the team came together to set our
     - calls the "updateBookingValidity* function that to refresh and update the validity of bookings
 
   ### Status Codes: 
-    
+  - **http.StatusCreated  (201)** - This status code 
+  - **http.StatusAccepted (202)**
+  - **http.StatusForbidden(403)**
+  - **http.StatusNotFound (404)**
+  - **http.StatusConflict (209)** 
    
     
     
