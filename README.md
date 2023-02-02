@@ -127,17 +127,38 @@ After that, with those considerations in mind, the team came together to set our
 ## Account Microservice 🧑‍🎓
   ### Features: 
     - Student
-     - Create Account 
+      - Create New Student Account 
       - Reset Password
       - Authentication (Log In / Out)
-      - View Account Informaton 
-      - Edit Account Information 
+      - View Student Account Informaton 
+      - Edit Student Account Information 
     - Admin 
+      - Create New Student Account 
       - Delete Student Accounts
+      - Authentication (Log In / Out)
+      - View Student Account Informaton 
+      - Edit Student Account Information 
+      
    ### Endpoints:
-   - /api/v1/account
-   - /api/v1/account/{accountid} (GET, POST, PUT, DELETE, OPTIONS)
-   - /api/v1/password/{accountid}/{password}
+   - **/api/v1/account (GET)** 
+    - view the map of accounts, *allaccount* function returns a map of all the accounts
+   - **/api/v1/account/{accountid} (GET, POST, PUT, DELETE, OPTIONS)**
+    - get, add or update a specific account based on the accountid. *account function is called* 
+   - **/api/v1/password/{accountid}/{password} (GET)**
+    - *passwordupdate* function is called. user will enter new username and password to reset the password in the       database. 
+
+  ### Status Codes: 
+  
+  - **http.StatusAccepted (202)** - This status code is used when a new account profile is created or an existing account profile is updated successfully.
+
+  - **http.StatusNotFound (404)** - This status code is used when the specified account profile is not found in the database, or if an error occurs in the validation process.
+
+  - **http.StatusConflict (409)** - This status code is used when a new account profile is being created with an already existing Account ID.
+
+  - **http.StatusNotFound (404)** - This status code is used when the specified account profile is not found in the database, or if an error occurs in the validation process.
+
+
+  ### Functions: 
   
 ##  Facility Booking Microservice 🏢
   ### Features: 
@@ -152,12 +173,12 @@ After that, with those considerations in mind, the team came together to set our
       - Delete Facility
       
   ### Endpoints:
-  - /facility (GET)
-  - /facility/{facilityid} (GET, POST, PUT, DELETE, OPTIONS)
-  - /booking (GET)
-  - /booking/{bookingid}/{studentid}/{facilityid} (POST, OPTIONS)
-  - /update-booking-validity (GET)
-  - /booking/history/{studentid} (GET)
+  - **/facility (GET)**
+  - **/facility/{facilityid} (GET, POST, PUT, DELETE, OPTIONS)**
+  - **/booking (GET)**
+  - **/booking/{bookingid}/{studentid}/{facilityid} (POST, OPTIONS)**
+  - **/update-booking-validity (GET)**
+  - **/booking/history/{studentid} (GET)**
  
  ## Timetable Management Microservice 📅
   ### Features: 
@@ -186,11 +207,11 @@ After that, with those considerations in mind, the team came together to set our
     - Merchant
     
    ### Endpoints:
-   - /order/merchant  (GET, POST)
-   - /order/merchant/menu (GET, POST, PUT)
-   - /order/info (GET, POST, PUT)
-   - /order/status (GET, PUT)
-   - /order/history/{studentId} (GET)
+   - **/order/merchant  (GET, POST)**
+   - **/order/merchant/menu (GET, POST, PUT)**
+   - **/order/info (GET, POST, PUT)**
+   - **/order/status (GET, PUT)**
+   - **/order/history/{studentId} (GET)**
    
  ## Results Microservice 📊
   ### Features:
@@ -202,9 +223,9 @@ After that, with those considerations in mind, the team came together to set our
       - Edit Grades for Modules for a student
     
   ### Endpoints 
-  - /api/v1/Modules (GET)
-  - /api/v1/Results/{accountID} (GET, PUT, OPTIONS)
-  - /api/v1/GPA/{accountID} (GET)
+  - **/api/v1/Modules (GET)**
+  - **/api/v1/Results/{accountID} (GET, PUT, OPTIONS)**
+  - **/api/v1/GPA/{accountID} (GET)**
 
 
 # CI / CD (Continuous Integration / Continuous Developement)
@@ -220,6 +241,7 @@ After that, with those considerations in mind, the team came together to set our
   - Version 1.0.0 : 31/01/2023 - Working Features for Authentication, Account and Facility Booking Feature / Management 
   - Version 1.0.1 : 01/01/2023 - Working Features for Timetable Management 
 
+# Looking Into the Future: (Possible Improvements)
 
 # Deployment Instructions 
 
