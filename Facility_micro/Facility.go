@@ -228,6 +228,7 @@ func facility(w http.ResponseWriter, r *http.Request) {
 				deleteBooking(params["facilityid"])
 				w.WriteHeader(http.StatusAccepted) //202
 			} else {
+				
 				w.WriteHeader(http.StatusForbidden)//403
 				fmt.Println("There are still pending bookings!")
 			}
