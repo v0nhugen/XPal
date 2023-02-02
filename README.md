@@ -188,11 +188,12 @@ After that, with those considerations in mind, the team came together to set our
     - calls the "updateBookingValidity* function that to refresh and update the validity of bookings
 
   ### Status Codes: 
-  - **http.StatusCreated  (201)** - This status code 
-  - **http.StatusAccepted (202)**
+  - **http.StatusOk       (200)** 
+  - **http.StatusAccepted (201)**
+  - **http.StatusCreated  (202)**
   - **http.StatusForbidden(403)**
   - **http.StatusNotFound (404)**
-  - **http.StatusConflict (209)** 
+  - **http.StatusConflict (409)** 
    
     
     
@@ -215,6 +216,14 @@ After that, with those considerations in mind, the team came together to set our
    - /api/v1/electives/student/{userID} (GET)
    - /api/v1/electives/{ID} (GET, POST, PUT, DELETE, OPTIONS)
 
+   ### Status Codes: 
+  - **http.StatusOk       (200)** 
+  - **http.StatusAccepted (201)**
+  - **http.StatusCreated  (202)**
+  - **http.StatusForbidden(403)**
+  - **http.StatusNotFound (404)**
+  - **http.StatusConflict (409)** 
+
 
  ## Food Ordering Mircroservice 🍎
   ### Features:
@@ -228,6 +237,15 @@ After that, with those considerations in mind, the team came together to set our
    - **/order/info (GET, POST, PUT)**
    - **/order/status (GET, PUT)**
    - **/order/history/{studentId} (GET)**
+
+
+  ### Status Codes: 
+  - **http.StatusOk       (200)** 
+  - **http.StatusAccepted (201)**
+  - **http.StatusCreated  (202)**
+  - **http.StatusForbidden(403)**
+  - **http.StatusNotFound (404)**
+  - **http.StatusConflict (409)** 
    
  ## Results Microservice 📊
   ### Features:
@@ -242,6 +260,15 @@ After that, with those considerations in mind, the team came together to set our
   - **/api/v1/Modules (GET)**
   - **/api/v1/Results/{accountID} (GET, PUT, OPTIONS)**
   - **/api/v1/GPA/{accountID} (GET)**
+
+
+ ### Status Codes: 
+  - **http.StatusOk       (200)** 
+  - **http.StatusAccepted (201)**
+  - **http.StatusCreated  (202)**
+  - **http.StatusForbidden(403)**
+  - **http.StatusNotFound (404)**
+  - **http.StatusConflict (409)** 
 
 
 # CI / CD (Continuous Integration / Continuous Developement)
