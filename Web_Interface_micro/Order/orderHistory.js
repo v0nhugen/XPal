@@ -45,18 +45,42 @@ function getAllOrders(){
                         fontColor = 'text-success';
                         break;
                 }
-                orderDate = new Date(orderList[o]["OrderTime"])
-                tableHtml +=  `<tr class= 'text-align-center'>
+                orderDate = new Date(orderList[o]["OrderTime"]);
+                if (orderList[o]["OrderStatus"] == "READY FOR COLLECTION"){
+                    tableHtml += `<tr class= 'text-align-center'>
                 <th scope="row">${orderList[o]["OrderID"]}</th>
                 <td>${orderList[o]["MerchantName"]}</td>
                 <td class='${fontColor} font-weight-bold'>${orderList[o]["OrderStatus"]}</td>
                 <td>${dtFormat.format(orderDate)}</td>
-                <td>$${parseFloat(orderList[o]["TotalAmount"]).toFixed(2)}</td> </tr>`
+                <td>$${parseFloat(orderList[o]["TotalAmount"]).toFixed(2)}</td>
+                <td><button class ="btn btn-success" onclick ="javascript:completeOrder(${orderList[o]["OrderID"]},'${localStorage.accountKey}',3)">Collect Order</button></td>
+                </tr>`
+                }else{
+                    tableHtml +=  `<tr class= 'text-align-center'>
+                    <th scope="row">${orderList[o]["OrderID"]}</th>
+                    <td>${orderList[o]["MerchantName"]}</td>
+                    <td class='${fontColor} font-weight-bold'>${orderList[o]["OrderStatus"]}</td>
+                    <td>${dtFormat.format(orderDate)}</td> <td>$${parseFloat(orderList[o]["TotalAmount"]).toFixed(2)}</td> </tr>`
+                }
             }
             
             document.getElementById("orderHistoryTableBody").innerHTML = tableHtml
         }
     
+    }
+}
+function completeOrder(OrderID,StudentID){
+    
+    url = `http://localhost:5884/order/info?orderId=${OrderID}&orderStatus=3&studentId=${StudentID}`;
+    request.open("PUT",url);
+    request.send()
+    request.onload = function(){
+        if (request.status == 200){
+
+        //    element.parentElement.style.display = "none";
+        //    element.parentElement.previousElementSibling.previousElementSibling.previousElementSibling.innerText = "COLLECTED"
+
+        }
     }
 }
 function checkAccount(){

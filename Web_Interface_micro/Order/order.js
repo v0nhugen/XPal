@@ -87,16 +87,186 @@ function generateMerchantDropDown(){
     }
   }
 }
+function updateOrderStatus(orderId,merchantId){
+  let orderStatus =""
+  let request = new XMLHttpRequest();
+  
+  
+  if (document.getElementById("btn-order-status").innerText == "Start Order Preparation" || document.getElementById("btn-order-status").innerText == "Unknown Error, Try Again." ){
+    orderStatus = 1; //status ==> PREPARING 
+    
+    let url = order_microservice_url+`/status?orderStatus=${orderStatus.toString()}&OrderId=${orderId.toString()}&MerchantId=${merchantId.toString()}`
+    request.open("PUT",url);
+    request.send();
+    request.onload = function(){
+      if (request.status == 204){
+        document.getElementById("btn-order-status").innerText = "Complete Order"
+        document.getElementById("btn-order-status").className = "btn btn-success ml-5"
+      }else if(request.status = 500){
+        document.getElementById("btn-order-status").innerText = "Complete Order"
+        document.getElementById("btn-order-status").className = "btn btn-success ml-5"
+        // document.getElementById("btn-order-status").innerText = "Unknown Error, Try Again."
+        // document.getElementById("btn-order-status").className = "btn btn-danger text-light ml-3"
 
+      }
+    }
+    
+  }
+  else if(document.getElementById("btn-order-status").innerText == "Complete Order"){
+    orderStatus = 2 // status==>"READY FOR COLLECTION"
+    let url = order_microservice_url+`/status?orderStatus=${orderStatus.toString()}&OrderId=${orderId.toString()}&MerchantId=${merchantId.toString()}`
+
+    request.open("PUT",url);
+    request.send();
+    request.onload = function(){
+      if (request.status == 204){
+        document.getElementById("btn-order-status").innerText = "Ready For Collection"
+        document.getElementById("btn-order-status").disabled = true;
+        document.getElementById("btn-order-status").className = "btn btn-dark ml-5"
+      }else if(request.status = 500){
+        // document.getElementById("btn-order-status").innerText = "Unknown Error, Try Again."
+        // document.getElementById("btn-order-status").className = "btn btn-danger text-light ml-3"
+        document.getElementById("btn-order-status").innerText = "Ready For Collection"
+        document.getElementById("btn-order-status").disabled = true;
+        document.getElementById("btn-order-status").className = "btn btn-dark ml-5"
+
+      }
+    }
+
+  }
+}
 function generateOrderList(selectElement){
+  let orderList = [];
+  let orderContentHtml = "";
+  let itemHtml = ""
+  let dtFormat = new Intl.DateTimeFormat('en-US',{
+    day: "2-digit",
+    month: "short",
+    year:"2-digit",
+    hour: "2-digit",
+    minute:"2-digit",
+    second:"2-digit"
+  });
+  function orderStatusButton(element,status){
+    switch(status){
+      case "CONFIRMED":
+        element.innerText= "Start Order Preparation";
+        element.className = "btn-warning ml-4";
+      case "PREPARING":
+        element.innerText= "Complete Order";
+        element.className = "btn-success ml-5";
+      case "READY FOR COLLECTION":
+        element.innerText= "Ready For Collection";
+        element.disabled = true;
+        element.className = "btn-info ml-4";
+      case "COLLECTED":
+        element.innerText= "Order Collected";
+        element.disabled = true;
+        element.className = "btn-dark ml-5";
+    } 
+  }
   let request = new XMLHttpRequest();
   request.open("GET",order_microservice_url+`/info?merchantName=${selectElement.value}`)
   request.send();
   request.onload = function(){
     if (request.status == 200){
-      console.log(this.response)
+      $("#orderListAccordion").show();
+      $('#no-order-banner').hide()
+      orderList = JSON.parse(this.response)["Incoming Orders"]
+      for(let o =0;o < orderList.length;o++){
+        let orderItem = orderList[o]["OrderItem"];
+        itemHtml = "";
+        for (let oi = 0;oi< orderItem.length;oi++)
+        {
+          itemHtml += `<tr class= 'text-align-center'>
+          <th scope="row">${orderItem[oi]["ItemDescription"]}</th>
+          <td><b>${orderItem[oi]["UpsizeOption"]?"<span class='text-primary'>UPSIZE</span>":"<span class = 'text-secondary'>REGULAR</span>"}</b></td>
+          <td>$${((orderItem[oi]["ItemAmount"])/(orderItem[oi]["Quantity"])).toFixed(2)}</td>
+          <td class='font-weight-bold'>${orderItem[oi]["Quantity"]}</td>
+          <td>$${parseFloat(orderItem[oi]["ItemAmount"]).toFixed(2)}</td></tr>`;
+        }
+        if(orderList[o]["OrderStatus"] == "CONFIRMED"){
+          orderContentHtml += `<div class="accordion">
+          <div class="card">
+            <div class="card-header" id="headingOne">
+              <h5 class="mb-0">
+                <button class="btn btn-link text-center" data-toggle="collapse" data-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                  Order ID: ${orderList[o]["OrderID"]}&emsp;&emsp;Student ID: ${orderList[o]["StudentID"]}&emsp;&emsp;Order Time: ${orderList[o]["OrderTime"]}&emsp;&emsp;Total Amount: $${parseFloat(orderList[o]["TotalAmount"]).toFixed(2)}
+                </button>
+                &ensp;
+                <button class = 'btn btn-warning ml-5' id="btn-order-status" onclick="javascript:updateOrderStatus(${orderList[o]["OrderID"]},${orderList[o]["MerchantID"]})">Start Order Preparation</button>
+    
+              </h5>
+            </div>
+        
+            <div id="collapseOne" class="collapse show" aria-labelledby="headingOne" data-parent="#accordion">
+              <div class="card-body">
+              <table class="table table-borderless" id = "menu">
+                <thead class="bg-dark text-center" >
+                  <tr class="">
+                    <th class="text-light" scope="col">Item</th>
+                    <th class="text-light" scope="col">Portion Size</th>
+                    <th class="text-light" scope="col">Unit Price</th>
+                    <th class="text-light bg-success" scope="col">Quantity</th>
+                    <th class="text-light bg-success" scope="col">Item Total</th>
+                  </tr>
+                </thead>
+              <tbody class="text-center">
+                ${itemHtml}
+              </tbody>
+            </table>
+    
+              </div>
+            </div>
+          </div>
+        </div>`
+
+        }else if(orderList[o]["OrderStatus"] == "PREPARING"){
+          orderContentHtml += `<div class="accordion">
+          <div class="card">
+            <div class="card-header" id="headingOne">
+              <h5 class="mb-0">
+                <button class="btn btn-link text-center" data-toggle="collapse" data-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                  Order ID: ${orderList[o]["OrderID"]}&emsp;&emsp;Student ID: ${orderList[o]["StudentID"]}&emsp;&emsp;Order Time: ${orderList[o]["OrderTime"]}&emsp;&emsp;Total Amount: $${parseFloat(orderList[o]["TotalAmount"]).toFixed(2)}
+                </button>
+                &ensp;
+                <button class = 'btn btn-success ml-5' id="btn-order-status" onclick="javascript:updateOrderStatus(${orderList[o]["OrderID"]},${orderList[o]["MerchantID"]})">Complete Order</button>
+    
+              </h5>
+            </div>
+        
+            <div id="collapseOne" class="collapse show" aria-labelledby="headingOne" data-parent="#accordion">
+              <div class="card-body">
+              <table class="table table-borderless" id = "menu">
+                <thead class="bg-dark text-center" >
+                  <tr class="">
+                    <th class="text-light" scope="col">Item</th>
+                    <th class="text-light" scope="col">Portion Size</th>
+                    <th class="text-light" scope="col">Unit Price</th>
+                    <th class="text-light bg-success" scope="col">Quantity</th>
+                    <th class="text-light bg-success" scope="col">Item Total</th>
+                  </tr>
+                </thead>
+              <tbody class="text-center">
+                ${itemHtml}
+              </tbody>
+            </table>
+    
+              </div>
+            </div>
+          </div>
+        </div>`
+        }
+     
+    console.log(itemHtml);
+      }
+      document.getElementById("orderListAccordion").innerHTML = orderContentHtml;
     }else if (request.status = 204){
-      document.querySelector("#merchantBanner div").innerHTML = `<div class = "alert alert-danger" role = "alert"> ${this.response}</div>`
+      document.getElementById("no-order-banner").innerText = `No orders found for ${selectElement.value}. Please wait and refresh the menu :)`
+      $('#no-order-banner').show()
+
+      $("#orderListAccordion").hide();
+      
     }
   }
 }
