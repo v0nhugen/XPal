@@ -282,19 +282,21 @@ Throughout the course of the assignment, the team used (CI) which is a software 
 Overall, the goal of CD is to automate the build, testing, and deployment processes, making it easier and faster to release new software updates to users. By committing changes to the codebase regularly and moving the software through a well-defined pipeline, our team was able to reduce the time and effort required to release new updates, while also reducing the risk of bugs and downtime. Additionally, by committing changes to the codebase frequently and regularly, it becomes easier and more efficient for the team to keep track of progress, ensure that the codebase remains up-to-date, and allow others to review changes and provide feedback. Not only that, moving the software from a Continuous Integration (CI) environment to a live server for testing is also a step taken to approach the CD process. After the code has been built and tested in the CI environment, it is then deployed to a live server for further testing and validation. This helps ensure that the software works as expected in a production-like environment, and that any issues can be discovered and addressed before the software is released to our end-users.
 
 
-# Containerization 
+# Striving Towards: HC, LC (High Coupling, Low Cohesion)
 
-# Kubernetes 
+## High Cohesion 
 
+Cohesion is a software engineering concept that refers to the degree or metric of the elements in our microservice belong together. This means that the elements in each of our microservices should be tightly related and are unitied to achieve a single purpose, which is the abiliy to properly represent the behaviors of our end-users. A microservice that has low cohesion is one that contains unrelated elements of features, which is a point where our team would want to completely avoid. So, what are the advantages of having high cohesion? Firstly, it makes the overall design of our application much more readable, followed by the name of our microservices which accurately describe their main purpose. This allows better collaboration between our team members and build intuition and context on what each microservice does at its core by elimating the element of surprise that one might face when reading code that has unnecessary features / confusion. Having high cohesion also means taht our code is more maintainable, and changes and unit tests can be executed more fluently since mistakes can be more forgiving and easy to spot. Overall, having high cohesion allows parts of our project to become more reusabe and reflect a better quality of software design. To strive for highly cohesive application, ur team is consistently testing and reviewing the structure and elements that exist in our current microservices and are working on replacing / removing those that are irrelevant. For example, the team had discussions during unit testing sprints to ensure that there are no unnecessary features in-place for the Timetable and Result management Microservices. 
 
-# High Cohesion 
-
-Cohesion refers to 
-
-# Low Coupling (Loose Coupling)
+## Low Coupling (Loose Coupling)
 
 The question that our team often ask ourselves are: How much do our different microservices depend on each other? We wish to design our microservices as independent as possible, so that changes made to different microservices would not heavily affect the others. By striving towards low coupling, our team can easily make changes to one microservice without worrying about the impact of the change that could happen to other microservices. Low coupling also makes it much easier to design, write, and test code since our modules are independent. We also get the benefit of easy to reuse and compose-able modules. Therefore, problems are also isolated to small, self-contained units of code. Moreover, high coupling would be a scenario that we want to completely avoid, to prevent any of our microservices to know too much / have too high of a dependency to another. To put this into perspective, the accounts microservice is independent of the functionalities of the facility booking and food orering microservice.
 
+
+
+# Containerization 
+
+# Kubernetes 
 
       
 # Version Release Notes: 
