@@ -1,6 +1,8 @@
 
 # Project XPAL Ver. 1.0.1 
 
+![image](https://user-images.githubusercontent.com/74162897/216703075-fa0e38ec-8a2c-4c54-8d1e-91842769b629.png)
+
 XPAL is a cutting-edge student-school platform that revolutionizes the way students, teachers, and parents interact and engage with each other. With XPAL, students have the power to manage their school life with ease through centralized access to key features like account management, facility booking, food ordering, timetable and academic score management. With a user-friendly interface and streamlined navigation, XPAL streamlines the process and makes student-self-service a breeze. Say goodbye to clunky systems and join the XPAL revolution for a smarter, more efficient, and connected educational experience.
 
 # A Cloud Native Project brought to you by Team KuberNerds
@@ -305,9 +307,9 @@ The question that our team often ask ourselves are: How much do our different mi
 
 
 # Sprint Meeting Summary
-
+- 19-01-2023 : Strategic / Tactical Design Phase, Discussion on the business and sub-domains, context, and business functionalities
 - 04-02-2023 : Creation of New Google Cloud Platform Project, Developed Cloud Architecture Diagram
-- 05-02-2023 : 
+- 05-02-2023 : Containerzing everything 
  
 
 
