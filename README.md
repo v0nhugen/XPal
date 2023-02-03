@@ -289,7 +289,11 @@ Overall, the goal of CD is to automate the build, testing, and deployment proces
 
 # High Cohesion 
 
-# Low Coupling
+Cohesion refers to 
+
+# Low Coupling (Loose Coupling)
+
+The question that our team often ask ourselves are: How much do our different microservices depend on each other? We wish to design our microservices as independent as possible, so that changes made to different microservices would not heavily affect the others. By striving towards low coupling, our team can easily make changes to one microservice without worrying about the impact of the change that could happen to other microservices. Low coupling also makes it much easier to design, write, and test code since our modules are independent. We also get the benefit of easy to reuse and compose-able modules. Therefore, problems are also isolated to small, self-contained units of code. Moreover, high coupling would be a scenario that we want to completely avoid, to prevent any of our microservices to know too much / have too high of a dependency to another. To put this into perspective, the accounts microservice is independent of the functionalities of the facility booking and food orering microservice.
 
 
       
