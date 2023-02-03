@@ -306,9 +306,11 @@ Overall, the goal of CD is to automate the build, testing, and deployment proces
 
 
 # Looking Into the Future: (Possible Improvements)
-- Increase Validation 
-- Improve User Experience for the Front-End
-- Better and more professional use of http Status Codes
+- Increase Validation, since there could be possible underlying aspects of the code that was not validated in the short time of developing this application. Our team hopes to tackle these possible errors in the future.
+- Improve User Experience for the Front-End by making navigation more simple and funcitons more digestible. The team has plans to implement usability testing in the future for our end-users.
+- Better and more professional use of http Status Codes to better reflect the overall status of our service when used in a production environment.
+- Look towards better structuring and software architecture / better and more efficient programming practices
+- Strive towards high coupling and low cohesion between microservices
 
 # Deployment Instructions 
 
