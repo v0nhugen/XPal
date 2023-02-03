@@ -271,20 +271,43 @@ After that, with those considerations in mind, the team came together to set our
   - **http.StatusConflict (409)** 
 
 
-# CI / CD (Continuous Integration / Continuous Developement)
+# CI / CD (Continuous Integration / Continuous Delivery)
+
+## Continuous Integration
+Throughout the course of the assignment, the team used (CI) which is a software development practice where the developers regularly merge their code changes into this single, centralized GitHub repository. Then, this repository is built and tested with every code change to ensure that the integration of new changes doesn't break existing functionality. For instance, when a new admin feature is added to the Facility Booking Microservice, two developers will come together to identify and fix integration issues early in the development process, which will reduce the time and cost of fixing bugs later in the development lifecycle. Version Control is used to track the changs of our code overtime, allowing all the developers to collaborate while maintaining a history of all the changes that are made. Not only that , this allows us to also rollback changes if soemething goes wrong with our code. Furthrermore, continuous testing is also done for the microservices and the web interface to ensure that the system is functioning correctly and meets the desired quality standards before moving on to deployment process. To give an example, the integration of API functions are also focused on to frequently to ensure that the software is always working across all the microservices.
+
+
+## Continuous Delivery
+
+Overall, the goal of CD is to automate the build, testing, and deployment processes, making it easier and faster to release new software updates to users. By committing changes to the codebase regularly and moving the software through a well-defined pipeline, our teams was able to reduce the time and effort required to release new updates, while also reducing the risk of bugs and downtime.Additionally, by committing changes to the codebase frequently and regularly, the team can keep track of progress, ensure that the codebase remains up-to-date, and allow others to review changes and provide feedback. Not only that, moving the software from a Continuous Integration (CI) environment to a live server for testing is also a step taken to approach the CD process. After the code has been built and tested in the CI environment, it is then deployed to a live server for further testing and validation. This helps ensure that the software works as expected in a production-like environment, and that any issues can be discovered and addressed before the software is released to our end-users.
+
+
+# Containerization 
+
+# Kubernetes 
 
 
 # High Cohesion 
 
 # Low Coupling
 
-# Containerization Process
+
       
 # Version Release Notes: 
   - Version 1.0.0 : 31/01/2023 - Working Features for Authentication, Account and Facility Booking Feature / Management 
   - Version 1.0.1 : 01/01/2023 - Working Features for Timetable Management 
 
+
+# Sprint Meeting Summary
+
+- 04-02-2023 : Creation of New Google Cloud Platform Project, Developed Cloud Architecture Diagram
+ 
+
+
 # Looking Into the Future: (Possible Improvements)
+- Increase Validation 
+- Improve User Experience
+- 
 
 # Deployment Instructions 
 
