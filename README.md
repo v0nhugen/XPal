@@ -312,6 +312,6 @@ Overall, the goal of CD is to automate the build, testing, and deployment proces
 - Look towards better structuring and software architecture / better and more efficient programming practices
 - Strive towards high coupling and low cohesion between microservices
 
-# Deployment Instructions 
-
-1. 
+# Try out X-PAL today! 
+## Live Deployment (Latest Version)
+## Local Deployment
