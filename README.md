@@ -146,11 +146,14 @@ After that, with those considerations in mind, the team came together to set our
       - Edit Student Account Information 
       
    ### Endpoints:
+   
    - **/api/v1/account (GET)** 
     - *allaccount* function is called, returns a map of all the accounts in the database
+    
    - **/api/v1/account/{accountid} (GET, POST, PUT, DELETE, OPTIONS)**
     - calls the *account function* users can get, add or update a specific account based on the accountid. 
     - path parameters: accountid
+    
    - **/api/v1/password/{accountid}/{password} (GET)**
     - calls the *passwordupdate* function, user will enter new username and password to reset the password in the     database. 
     - path parameters: accountid, password
