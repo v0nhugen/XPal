@@ -100,6 +100,8 @@ Then, each member had is tasked to first develop our microservices separately an
 After that, with those considerations in mind, the team came together to set our data structures, tables and relationships in each of our databases.
 
 # Data Modelling
+
+## Database Structure Diagram
 ## Documentation of data strucutres and relationships used by the microservices
 
 - Account Microsvc.
@@ -126,6 +128,8 @@ After that, with those considerations in mind, the team came together to set our
     - GPA Table
 
 # Microservice Documentation 
+
+## Microservice Architecture Diagram 
 ## Account Microservice 🧑‍🎓
   ### Features: 
     - Student
@@ -297,6 +301,8 @@ The question that our team often ask ourselves are: How much do our different mi
 
 
 # Containerization 
+
+## Cloud Architecture Diagram 
 
 # Kubernetes 
 
