@@ -57,13 +57,13 @@ func moduleFunc(w http.ResponseWriter, r *http.Request) {
 	if r.Method == "GET" {
 		db, err := sql.Open("mysql", "user:password@tcp(127.0.0.1:3306)/results_db")
 		if err != nil {
-			panic(err.Error())
+			w.WriteHeader(http.StatusInternalServerError)
 		}
 
 		results, err := db.Query("SELECT * FROM Module")
 		defer db.Close()
 		if err != nil {
-			panic(err.Error())
+			w.WriteHeader(http.StatusInternalServerError)
 		}
 
 		// Empty Slice
@@ -73,7 +73,7 @@ func moduleFunc(w http.ResponseWriter, r *http.Request) {
 			var m Module
 			err = results.Scan(&m.Mod_code, &m.Mod_name, &m.Mod_units, &m.Mod_type)
 			if err != nil {
-				panic(err.Error())
+				w.WriteHeader(http.StatusInternalServerError)
 			}
 			allModules = append(allModules, m)
 		}
@@ -103,13 +103,13 @@ func resultsFunc(w http.ResponseWriter, r *http.Request) {
 			// Get all taken module results from logged student account
 			db, err := sql.Open("mysql", "user:password@tcp(127.0.0.1:3306)/results_db")
 			if err != nil {
-				panic(err.Error())
+				w.WriteHeader(http.StatusInternalServerError)
 			}
 
 			results, err := db.Query("SELECT * FROM TakenModule WHERE accountID = ?", loggedAccountID)
 			defer db.Close()
 			if err != nil {
-				panic(err.Error())
+				w.WriteHeader(http.StatusInternalServerError)
 			}
 
 			// Empty Slice
@@ -119,7 +119,7 @@ func resultsFunc(w http.ResponseWriter, r *http.Request) {
 				var tm TakenModule
 				err = results.Scan(&tm.TakenModID, &tm.AccountID, &tm.AcadYear, &tm.AcadSemester, &tm.Mod_code, &tm.Grade, &tm.Gradepoints)
 				if err != nil {
-					panic(err.Error())
+					w.WriteHeader(http.StatusInternalServerError)
 				}
 				allTakenModules = append(allTakenModules, tm)
 			}
@@ -136,13 +136,13 @@ func resultsFunc(w http.ResponseWriter, r *http.Request) {
 			// Get all taken module results from all student accounts
 			db, err := sql.Open("mysql", "user:password@tcp(127.0.0.1:3306)/results_db")
 			if err != nil {
-				panic(err.Error())
+				w.WriteHeader(http.StatusInternalServerError)
 			}
 
 			results, err := db.Query("SELECT * FROM TakenModule")
 			defer db.Close()
 			if err != nil {
-				panic(err.Error())
+				w.WriteHeader(http.StatusInternalServerError)
 			}
 
 			// Empty Slice
@@ -152,7 +152,7 @@ func resultsFunc(w http.ResponseWriter, r *http.Request) {
 				var tm TakenModule
 				err = results.Scan(&tm.TakenModID, &tm.AccountID, &tm.AcadYear, &tm.AcadSemester, &tm.Mod_code, &tm.Grade, &tm.Gradepoints)
 				if err != nil {
-					panic(err.Error())
+					w.WriteHeader(http.StatusInternalServerError)
 				}
 				allTakenModules = append(allTakenModules, tm)
 			}
@@ -167,12 +167,12 @@ func resultsFunc(w http.ResponseWriter, r *http.Request) {
 			//====================================
 			db, err := sql.Open("mysql", "user:password@tcp(127.0.0.1:3306)/results_db")
 			if err != nil {
-				panic(err.Error())
+				w.WriteHeader(http.StatusInternalServerError)
 			}
 			results, err := db.Query("SELECT * FROM Module")
 			defer db.Close()
 			if err != nil {
-				panic(err.Error())
+				w.WriteHeader(http.StatusInternalServerError)
 			}
 			// Empty Slice
 			var allModules []Module
@@ -181,7 +181,7 @@ func resultsFunc(w http.ResponseWriter, r *http.Request) {
 				var m Module
 				err = results.Scan(&m.Mod_code, &m.Mod_name, &m.Mod_units, &m.Mod_type)
 				if err != nil {
-					panic(err.Error())
+					w.WriteHeader(http.StatusInternalServerError)
 				}
 				allModules = append(allModules, m)
 			}
@@ -232,7 +232,7 @@ func resultsFunc(w http.ResponseWriter, r *http.Request) {
 					//====================================
 					db, err := sql.Open("mysql", "user:password@tcp(127.0.0.1:3306)/results_db")
 					if err != nil {
-						panic(err.Error())
+						w.WriteHeader(http.StatusInternalServerError)
 					}
 					db.Exec("UPDATE TakenModule SET grade = ?, gradepoints = ? WHERE takenModID = ?", &etm.Grade, &etm.Gradepoints, &etm.TakenModID)
 					defer db.Close()
@@ -270,13 +270,13 @@ func gpaFunc(w http.ResponseWriter, r *http.Request) {
 			//====================================
 			db, err := sql.Open("mysql", "user:password@tcp(127.0.0.1:3306)/results_db")
 			if err != nil {
-				panic(err.Error())
+				w.WriteHeader(http.StatusInternalServerError)
 			}
 
 			results, err := db.Query("SELECT * FROM GPA WHERE accountID = ?", loggedAccountID)
 			defer db.Close()
 			if err != nil {
-				panic(err.Error())
+				w.WriteHeader(http.StatusInternalServerError)
 			}
 
 			// Empty Slice
@@ -286,7 +286,7 @@ func gpaFunc(w http.ResponseWriter, r *http.Request) {
 				var g GPA
 				err = results.Scan(&g.GpaID, &g.AccountID, &g.AcadYear, &g.AcadSemester, &g.CurrentGpa, &g.CumulativeGpa)
 				if err != nil {
-					panic(err.Error())
+					w.WriteHeader(http.StatusInternalServerError)
 				}
 				allGPA = append(allGPA, g)
 			}
@@ -307,12 +307,12 @@ func updatingGPARecords(loggedAccountID string) {
 	//====================================
 	db, err := sql.Open("mysql", "user:password@tcp(127.0.0.1:3306)/results_db")
 	if err != nil {
-		panic(err.Error())
+		log.Fatal(err.Error())
 	}
 	results, err := db.Query("SELECT * FROM TakenModule WHERE accountID = ?", loggedAccountID)
 	defer db.Close()
 	if err != nil {
-		panic(err.Error())
+		log.Fatal(err.Error())
 	}
 
 	// Empty Slice
@@ -322,7 +322,7 @@ func updatingGPARecords(loggedAccountID string) {
 		var tm TakenModule
 		err = results.Scan(&tm.TakenModID, &tm.AccountID, &tm.AcadYear, &tm.AcadSemester, &tm.Mod_code, &tm.Grade, &tm.Gradepoints)
 		if err != nil {
-			panic(err.Error())
+			log.Fatal(err.Error())
 		}
 		allTakenModules = append(allTakenModules, tm)
 	}
@@ -348,7 +348,7 @@ func updatingGPARecords(loggedAccountID string) {
 		var m Module
 		err = results2.Scan(&m.Mod_code, &m.Mod_name, &m.Mod_units, &m.Mod_type)
 		if err != nil {
-			panic(err.Error())
+			log.Fatal(err.Error())
 		}
 		allModules = append(allModules, m)
 	}

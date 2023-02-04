@@ -228,8 +228,8 @@ func facility(w http.ResponseWriter, r *http.Request) {
 				deleteBooking(params["facilityid"])
 				w.WriteHeader(http.StatusAccepted) //202
 			} else {
-				
-				w.WriteHeader(http.StatusForbidden)//403
+
+				w.WriteHeader(http.StatusForbidden) //403
 				fmt.Println("There are still pending bookings!")
 			}
 
@@ -265,7 +265,7 @@ func facilityExist(facilityid string) (Facility, bool) {
 
 	db, err := sql.Open("mysql", "user:password@tcp(127.0.0.1:3306)/facility_db")
 	if err != nil {
-		panic(err.Error())
+		log.Fatal(err.Error())
 	}
 	defer db.Close()
 
@@ -328,7 +328,7 @@ func facilityDown(facilityid string) (Facility, bool) {
 
 	db, err := sql.Open("mysql", "user:password@tcp(127.0.0.1:3306)/facility_db")
 	if err != nil {
-		panic(err.Error())
+		log.Fatal(err.Error())
 	}
 	defer db.Close()
 
@@ -446,7 +446,7 @@ func studentbookingExist(studentid string) (Booking, bool) {
 
 	db, err := sql.Open("mysql", "user:password@tcp(127.0.0.1:3306)/facility_db")
 	if err != nil {
-		panic(err.Error())
+		log.Fatal(err.Error())
 	}
 	defer db.Close()
 
