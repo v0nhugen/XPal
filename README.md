@@ -264,17 +264,21 @@ After that, with those considerations in mind, the team came together to set our
     
   ### Endpoints 
   - **/api/v1/Modules (GET)**
+    - Returns all modules in a list.
   - **/api/v1/Results/{accountID} (GET, PUT, OPTIONS)**
+    - (When Logged as Student) GET: Returns list of modules taken specific to the accountID entered in TakenModule Table
+    -  (When Logged as Admin) GET: Returns whole list of Taken Modules from ALL STUDENTS in TakenModule Table
+    -  (When logged as Admin) PUT: Updates a specified TakenModule object from a student. Only Grade field is to be updated!
   - **/api/v1/GPA/{accountID} (GET)**
+    - Returns list of GPAs based on the student login. (Admin has no rights/ functions here) Calculation done in backend.
+
 
 
  ### Status Codes: 
-  - **http.StatusOk       (200)** 
-  - **http.StatusAccepted (201)**
-  - **http.StatusCreated  (202)**
-  - **http.StatusForbidden(403)**
-  - **http.StatusNotFound (404)**
-  - **http.StatusConflict (409)** 
+  - **http.StatusAccepted (202)**
+  - **http.StatusInternalServerError (500)**
+  - **http.StatusBadRequest (400)**
+
 
 
 # CI / CD (Continuous Integration / Continuous Delivery)
