@@ -93,12 +93,48 @@ INSERT INTO TakenModule (accountID, acadYear, acadSemester, mod_code, grade, gra
 VALUES ("S12345678", 1, 1, "SE", "A", 16.00);
 
 INSERT INTO TakenModule (accountID, acadYear, acadSemester, mod_code, grade, gradepoints)
-VALUES ("S12345678", 1, 1, "PROID", "B+", 9.9);
+VALUES ("S12345678", 1, 1, "PROID", "B+", 9.90);
 
 INSERT INTO TakenModule (accountID, acadYear, acadSemester, mod_code, grade, gradepoints)
-VALUES ("S12345678", 1, 1, "DUX", "D+", 5.2);
+VALUES ("S12345678", 1, 1, "DUX", "D+", 5.20);
+
+INSERT INTO TakenModule (accountID, acadYear, acadSemester, mod_code, grade, gradepoints)
+VALUES ("S29364234", 1, 1, "DUX", "A", 16.00);
+
+INSERT INTO TakenModule (accountID, acadYear, acadSemester, mod_code, grade, gradepoints)
+VALUES ("S29364234", 1, 1, "DF", "B-", 5.40);
+
+INSERT INTO TakenModule (accountID, acadYear, acadSemester, mod_code, grade, gradepoints)
+VALUES ("S29364234", 1, 1, "ETI", "C", 8.00);
+
+INSERT INTO TakenModule (accountID, acadYear, acadSemester, mod_code, grade, gradepoints)
+VALUES ("S29364234", 1, 2, "ANWT", "C-", 3.40);
+
+INSERT INTO TakenModule (accountID, acadYear, acadSemester, mod_code, grade, gradepoints)
+VALUES ("S29364234", 1, 2, "EFS", "B", 12.00);
+
+INSERT INTO TakenModule (accountID, acadYear, acadSemester, mod_code, grade, gradepoints)
+VALUES ("S07834503", 1, 1, "DUX", "A+", 17.20);
+
+INSERT INTO TakenModule (accountID, acadYear, acadSemester, mod_code, grade, gradepoints)
+VALUES ("S07834503", 1, 1, "DF", "C", 4.00);
+
+INSERT INTO TakenModule (accountID, acadYear, acadSemester, mod_code, grade, gradepoints)
+VALUES ("S07834503", 1, 2, "ETI", "C", 8.00);
+
+INSERT INTO TakenModule (accountID, acadYear, acadSemester, mod_code, grade, gradepoints)
+VALUES ("S07834503", 1, 2, "ANWT", "B", 6.00);
+
+INSERT INTO TakenModule (accountID, acadYear, acadSemester, mod_code, grade, gradepoints)
+VALUES ("S07834503", 2, 3, "EFS", "C-", 6.80);
+
+INSERT INTO TakenModule (accountID, acadYear, acadSemester, mod_code, grade, gradepoints)
+VALUES ("S07834503", 2, 3, "EFS", "A", 16.00);
+
 
 SELECT * FROM TakenModule
+
+DROP TABLE TakenModule
 
 
 /* 
@@ -151,6 +187,42 @@ VALUES ("S12345678", 3, 5, 0.00, 0.00);
 
 INSERT INTO GPA (accountID, acadYear, acadSemester, currentGpa, cumulativeGpa)
 VALUES ("S12345678", 3, 6, 0.00, 0.00);
+
+INSERT INTO GPA (accountID, acadYear, acadSemester, currentGpa, cumulativeGpa)
+VALUES ("S29364234", 1, 1, 0.00, 0.00);
+
+INSERT INTO GPA (accountID, acadYear, acadSemester, currentGpa, cumulativeGpa)
+VALUES ("S29364234", 1, 2, 0.00, 0.00);
+
+INSERT INTO GPA (accountID, acadYear, acadSemester, currentGpa, cumulativeGpa)
+VALUES ("S29364234", 2, 3, 0.00, 0.00);
+
+INSERT INTO GPA (accountID, acadYear, acadSemester, currentGpa, cumulativeGpa)
+VALUES ("S29364234", 2, 4, 0.00, 0.00);
+
+INSERT INTO GPA (accountID, acadYear, acadSemester, currentGpa, cumulativeGpa)
+VALUES ("S29364234", 3, 5, 0.00, 0.00);
+
+INSERT INTO GPA (accountID, acadYear, acadSemester, currentGpa, cumulativeGpa)
+VALUES ("S29364234", 3, 6, 0.00, 0.00);
+
+INSERT INTO GPA (accountID, acadYear, acadSemester, currentGpa, cumulativeGpa)
+VALUES ("S07834503", 1, 1, 0.00, 0.00);
+
+INSERT INTO GPA (accountID, acadYear, acadSemester, currentGpa, cumulativeGpa)
+VALUES ("S07834503", 1, 2, 0.00, 0.00);
+
+INSERT INTO GPA (accountID, acadYear, acadSemester, currentGpa, cumulativeGpa)
+VALUES ("S07834503", 2, 3, 0.00, 0.00);
+
+INSERT INTO GPA (accountID, acadYear, acadSemester, currentGpa, cumulativeGpa)
+VALUES ("S07834503", 2, 4, 0.00, 0.00);
+
+INSERT INTO GPA (accountID, acadYear, acadSemester, currentGpa, cumulativeGpa)
+VALUES ("S07834503", 3, 5, 0.00, 0.00);
+
+INSERT INTO GPA (accountID, acadYear, acadSemester, currentGpa, cumulativeGpa)
+VALUES ("S07834503", 3, 6, 0.00, 0.00);
 
 SELECT * FROM GPA
 
