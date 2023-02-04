@@ -313,7 +313,7 @@ one of the questions that we often ask ourselves are: How much do our different 
   - Secondary zone: asia-southeast1-b
 
 ### Front End Deployment with App Engine on GCP 
-- App Engine is a Google Cloud Platform (GCP) platform for developing and hosting web applications. It is a fully managed service, which means that Google manages the underlying infrastructure and tasks such as automatic scaling, resource allocation, and management. The team takes advantage of these features by hosting the front-end microservice on App Engine, allowing them to focus on developing the microservice rather than managing the underlying infrastructure. This can lead to a more efficient development process and faster microservice deployment. Furthermore, App Engine's automatic scaling can ensure that the microservice can handle varying levels of traffic without the need for manual intervention.
+- App Engine is a Google Cloud Platform (GCP) platform for developing and hosting web applications. It is a fully managed service, which means that Google manages the underlying infrastructure and tasks such as automatic scaling, resource allocation, and management. The team takes advantage of these features by hosting the front-end microservice on App Engine, allowing us to focus more on developing our microservice rather than managing the underlying infrastructure. Therefore, this can lead to a more efficient development process and faster microservice deployment. Furthermore, App Engine's automatic scaling can ensure that the microservice can handle varying levels of traffic without the need for manual intervention.
 
 # Containerization 
 
