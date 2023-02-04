@@ -28,11 +28,43 @@
     z-index: 2;
     cursor: pointer;
   }
+
+
+input[type=submit] {
+  background-color: #04AA6D;
+  color: white;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  float: right;
+}
+
+input[type=delete] {
+  background-color: #FF0000;
+  color: white;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+input[type=submit]:hover {
+  background-color: #45a049;
+}
+
+
   </style>
 </head>
 <body>
 
   <div id="nav-placeholder"></div>
+
+  <div onclick="window.location.href = './createTimeslot.html'">
+    <input type="submit" value="Create Task">
+  </div>
+
+  <br>
 
   <div class="cd-schedule cd-schedule--loading margin-top-lg margin-bottom-lg js-cd-schedule">
     <div class="cd-schedule__timeline">

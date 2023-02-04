@@ -5,7 +5,7 @@ USE timetable_db;
 # Creating Tables
 # CREATE TABLE Timetable (accountID varchar(10) NOT NULL PRIMARY KEY, studentName varchar(255));
 CREATE TABLE Timeslot (ID varchar(3), module_code varchar(10) NOT NULL, PRIMARY KEY(ID, module_code), slotDay varchar(15), classNumber varchar(6), module_name varchar(255), classTeacherName varchar(50), classTeacherSalutation enum("Mr.", "Mrs.", "Ms.", "Mdm.", "Dr."), classStartTime time, classEndTime time, createdbyAccountId varchar(255), moduleType enum("Core", "Elective", "PLP", "Student"));
-CREATE TABLE ModulesTaken (ID varchar(3), accountID varchar(10) NOT NULL, module_code varchar(6), PRIMARY KEY(accountID, module_code), module_name varchar(255), classNumber varchar(6));
+CREATE TABLE ModulesTaken (ID varchar(3), accountID varchar(10) NOT NULL, module_code varchar(10), PRIMARY KEY(accountID, module_code), module_name varchar(255), classNumber varchar(6));
 
 #===============================[Creating Rows for Timeslot]===============================#
 # Admin Initiated
@@ -28,7 +28,7 @@ INSERT INTO Timeslot (ID, module_code, slotDay, classNumber, module_name, classT
 INSERT INTO ModulesTaken (ID, accountID, module_code, module_name, classNumber) VALUES("1", "S10202630", "DUX", "Design User Experience", "D03"); # Wed
 INSERT INTO ModulesTaken (ID, accountID, module_code, module_name, classNumber) VALUES("2", "S10202630", "PCG", "Pastoral Care", "IT01"); # Mon
 INSERT INTO ModulesTaken (ID, accountID, module_code, module_name, classNumber) VALUES("3", "S10202630", "CCL", "Connecting with Communities - Local", "CCL01"); # Fri
-INSERT INTO ModulesTaken (ID, accountID, module_code, module_name, classNumber) VALUES("4", "S10202630", "SM0001", "Complete Tutorials", "SM0001"); # Mon
+INSERT INTO ModulesTaken (ID, accountID, module_code, module_name, classNumber) VALUES("4", "S10202630", "S10202630", "Complete Tutorials", "SM0001"); # Mon
 INSERT INTO ModulesTaken (ID, accountID, module_code, module_name, classNumber) VALUES("6", "S10202630", "DST", "Design Science Techniques", "DST03"); # Tue
 
 # S98765432

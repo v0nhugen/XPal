@@ -31,7 +31,7 @@ function randomizeSMclassNum() {
 }
 
 function randomizeTSID() {
-  var string = string(Math.floor(Math.random() * 10)) + string(Math.floor(Math.random() * 10))
+  var string = String(Math.floor(Math.random() * 10)) + String(Math.floor(Math.random() * 10))
   return string
 }
 
@@ -157,15 +157,13 @@ function submitEdits() {
       request.send(payload);
 
 
-      updateElecs(classNum);
+      updateElecs(classNum, modName);
 
 
     }
 }
 
-function updateElecs(classNum) {
-
-      //var elecID = obtainElectiveID(localStorage.getItem("currentClassNumber"));
+function updateElecs(classNum, modName, modCode) {
 
       electivesData.forEach(function(value, key) {
         if (classNum === value["Class Number"]) {
@@ -179,8 +177,8 @@ function updateElecs(classNum) {
 
       var payload = JSON.stringify({
         "Class Number": classNum,
-        "First Name": createdByAccountID,
-        "Module Code": modCode,
+        "First Name": modCode,
+        "Module Code": classNum,
         "Module Name": modName,
       });
 
@@ -242,26 +240,21 @@ function createNewTask() {
     // GET ALL THE FORM VALUES
 
     var newTSID = randomizeTSID();
-
     var classNum = randomizeSMclassNum();
 
-    var modName = document.getElementById("taskName");
+    var modName = document.getElementById("taskName").value;
     
     var sd = document.getElementById("day");
-    var slotDay = select.options[sd.selectedIndex].value
+    var slotDay = sd.options[sd.selectedIndex].value;
 
-    var st = document.getElementById("startTime");
-    var startTime = select.options[st.selectedIndex].value
-
-    var ed = document.getElementById("endTime");
-    var endTime = select.options[ed.selectedIndex].value
+    var startTime = (document.getElementById("startTime").value).slice(0, 2) + ":" + "00" + ":" + "00";
+    var endTime = (document.getElementById("endTime").value).slice(0, 2) + ":" + "00" + ":" + "00";
 
     var modCode = localStorage.getItem("accountKey");
     var modType = "Student";
     var tcherName = "Student";
-    var tcherSal = "Mr.";
+    var tcherSal = "Mr."; 
     var cbyID = localStorage.getItem("accountKey");
-    var tsID = localStorage.getItem("currentTimeslotID");
 
     // Create function to check whether it conflicts with current day and timing
     result = checkIfConflicting(slotDay, startTime, endTime)
@@ -278,7 +271,7 @@ function createNewTask() {
         "Class Number": classNum,
         "Class Teacher Name": tcherName,
         "Course Type": modType,
-        "Created By Acocunt ID": cbyID,
+        "Created By Account ID": cbyID,
         "End Time": endTime,
         "Module Code": modCode,
         "Module Name": modName,
@@ -294,8 +287,37 @@ function createNewTask() {
       };
 
       request.send(payload);
+      addNewElec(classNum, modCode, modName);
 
     }
+}
+
+function addNewElec(classNum, modCode, modName) {
+
+  var num1 = Math.floor(Math.random() * 10);
+  var num2 = Math.floor(Math.random() * 10);
+  var num3 = Math.floor(Math.random() * 10);
+  var eID = String(num1) + String(num2) + String(num3)
+
+  var request = new XMLHttpRequest();
+  request.open("POST", "http://localhost:1000/api/v1/electives/" + eID, true);
+  request.setRequestHeader("Content-Type", "application/json");
+
+  var payload = JSON.stringify({
+    "Class Number": classNum,
+    "First Name": localStorage.getItem("accountKey"),
+    "Module Code": modCode,
+    "Module Name": modName,
+  });
+
+  request.onreadystatechange = function() {
+  if (request.readyState === XMLHttpRequest.DONE && request.status === 200) {
+      console.log("Success:", request.responseText);
+  }
+  };
+
+  request.send(payload);
+
 }
 
 function checkIfConflicting(day, startTime, endTime) {
@@ -319,7 +341,7 @@ function checkIfConflicting(day, startTime, endTime) {
 function DeleteTask() {
 
   var request = new XMLHttpRequest();
-  request.open("DELETE", "http://localhost:1000/api/v1/timetable/" + localStorage.getItem("currentTimeslotID"), true);
+  request.open("DELETE", "http://localhost:1000/api/v1/timetable/" + String(localStorage.getItem("currentTimeslotID")), true);
   request.setRequestHeader("Content-Type", "application/json");
   
   request.onreadystatechange = function() {
