@@ -306,7 +306,7 @@ one of the questions that we often ask ourselves are: How much do our different 
 # Deploying to CloudSQL on GCP 
 
 ## High Availability (Enabling Multiple Zones on GCP)
-- In Google Cloud SQL, enabling multiple zones means replicating your SQL instance data to multiple zones within our region. This provides high availability for our database in the event of a zone failure, allowing us to continuously read and write data from a secondary instance in another zone. Not only that, having multiple zones can also reduce latency for read-only instances, as we can choose to connect to the instance in the zone closest to our users in Sinagpore. By doing this, we can also minimize our overall application downtimes in any instance where zone failure occurs.
+- In Google Cloud SQL, enabling multiple zones means replicating your SQL instance data to multiple zones within our region. This provides high availability for our database in the event of a zone failure, allowing us to continuously read and write data from a secondary instance in another zone. Not only that, having multiple zones can also reduce latency for read-only instances, as we can choose to connect to the instance in the zone closest to our users in Singapore. By doing this, we can also minimize our overall application downtimes in any instance where zone failure occurs.
   - Region: asia-southeast1 (Singapore)
   - Primary zone: asia-southeast1-a
   - Secondary zone: asia-southeast1-b
