@@ -149,7 +149,7 @@ After that, with those considerations in mind, the team came together to set our
    
    - **/api/v1/account (GET)** 
    
-    - *allaccount* function is called, returns a map of all the accounts in the database
+    - *allaccount* function is called, returns a map of all the accounts in the database.
     
    - **/api/v1/account/{accountid} (GET, POST, PUT, DELETE, OPTIONS)**
    
@@ -158,18 +158,24 @@ After that, with those considerations in mind, the team came together to set our
     
    - **/api/v1/password/{accountid}/{password} (GET)**
    
-    - calls the *passwordupdate* function, user will enter new username and password to reset the password in the     database. 
+    - calls the *passwordupdate* function, user will enter new username and password to reset the password in the database. 
     - path parameters: accountid, password
 
   ### Status Codes: 
   
-  - **http.StatusAccepted (202)** - This status code is used when a new account profile is created or an existing account profile is updated successfully.
-  - **http.StatusNotFound (404)** - This status code is used when the specified account profile is not found in the database, or if an error occurs in the validation process.
-  - **http.StatusConflict (409)** - This status code is used when a new account profile is being created with an already existing Account ID.
-
-
-
-  ### Functions: 
+  -**http.StatusAccepted (202)** 
+  
+    - This status code is used when a new account profile is created or an existing account profile is updated successfully.
+    
+  -**http.StatusNotFound (404)** 
+  
+    - This status code is used when the specified account profile is not found in the database, or if an error occurs in the validation process.
+    
+  -**http.StatusConflict (409)**
+  
+    - This status code is used when a new account profile is being created with an already existing Account ID.
+    
+  
 ##  Facility Booking Microservice 🏢
   ### Features: 
     - Student 
@@ -183,31 +189,58 @@ After that, with those considerations in mind, the team came together to set our
       - Delete Facility
       
   ### Endpoints:
-  - **/facility (GET)**
-    - calls the *viewfacility* function which retrieves all the facilities from the database
-  - **/facility/{facilityid} (GET, POST, PUT, DELETE, OPTIONS)**
-    - calls the *facility* function to create, update, edit and delete specific facilities (Admin-feature)
+  
+  -**/facility (GET)**
+  
+    - calls the *viewfacility* function which retrieves all the facilities from the database.
+    
+  -**/facility/{facilityid} (GET, POST, PUT, DELETE, OPTIONS)**
+  
+    - calls the *facility* function to create, update, edit and delete specific facilities (Admin-feature).
     - path parameters: facilityid 
-  - **/booking (GET)**
-    - calls the *viewbooking* which retrieves all the bookings from the database.
-  - **/booking/{bookingid}/{studentid}/{facilityid} (POST, OPTIONS)**
+    
+  -**/booking (GET)**
+  
+    - calls the *viewbooking* function which retrieves all the bookings from the database.
+    
+  -**/booking/{bookingid}/{studentid}/{facilityid} (POST, DELETE, OPTIONS)**
+  
     - calls the *booking* function to allow students to create booking.
     - path parameters: bookingid, studentid, facilityid
-  - **/booking/history/{studentid} (GET)**
+
+
+  -**/booking/history/{studentid} (GET)**
+  
     - calls the *viewbooking* function which retrieves the booking history for a specific student from the database.
     - path parameters: studentid 
-   - **/update-booking-validity (GET)**
-    - calls the "updateBookingValidity* function that to refresh and update the validity of bookings
+    
+  -**/update-booking-validity (GET)**
+  
+    - calls the "updateBookingValidity* function to refresh and update the validity of bookings
 
   ### Status Codes: 
-  - **http.StatusOk       (200)** 
-  - **http.StatusAccepted (201)**
-  - **http.StatusCreated  (202)**
-  - **http.StatusForbidden(403)**
-  - **http.StatusNotFound (404)**
-  - **http.StatusConflict (409)** 
-   
+  -**http.StatusOk (200)**
+  
+    - This status code is used indicates a successful request.
     
+  -**http.StatusAccepted (202)**
+  
+    - This status code is used when a facility is created, updated, and deleted successfully. Also when a booking is created successfully. 
+    
+  -**http.StatusForbidden(403)**
+  
+    - This status code is returned when an admin tries to delete a booking that still has existing bookings that are not completed. It is also returned when a student tries to make a booking to a facility that is already full in capacity. 
+  
+  -**http.StatusNotFound (404)**
+  
+    - This status code is returned when the admin tries to update or delete a facility that does not exist in the database. 
+  -**http.StatusConflict (409)** 
+  
+    - This status code is returned when a student tries to make a booking when he already has an existing one that is still in progress. It is also used when a facility ID used on creation is the same as one found in the database.
+
+ -**http.StatusInternalServerError (500)**
+ 
+    - This status code is used when server encounters an unexpected condition that prevented it from fulfilling a request. 
     
  ## Timetable Management Microservice 📅
   ### Features: 
@@ -220,21 +253,53 @@ After that, with those considerations in mind, the team came together to set our
       - Add / Edit / Delete Time Slots 
       
    ### Endpoints:
-   - /api/v1/timetable (GET)
-   - /api/v1/timetable/class/{classNum} (GET)
-   - /api/v1/timetable/module/{moduleCode} (GET)
-   - /api/v1/timetable/{timeslotID} (GET, POST, PUT, DELETE, OPTIONS)
-   - /api/v1/electives (GET)
-   - /api/v1/electives/student/{userID} (GET)
-   - /api/v1/electives/{ID} (GET, POST, PUT, DELETE, OPTIONS)
+   -**/api/v1/timetable (GET)**
+    
+     - calls the *timetableFilter* function to 
+     
+   -**/api/v1/timetable/class/{classNum} (GET)**
+   
+      - calls the *timetableClassNum* function to 
+      - path parameters: classNum
+      
+   -**/api/v1/timetable/module/{moduleCode} (GET)**
+   
+      - calls the *timetableModCode* function to 
+      - path parameters: moduleCode
+      
+   -**/api/v1/timetable/{timeslotID} (GET, POST, PUT, DELETE, OPTIONS)**
+   
+      - calls the *timetableEdit* function to 
+      - path parameters: timeslotID
+      
+   -**/api/v1/electives (GET)**
+   
+      - calls the *electivesFilter* function to
+      
+   -**/api/v1/electives/student/{userID} (GET)**
+   
+      - calls the *electivesuserID* function to 
+      - path parameters: userID
+      
+   -**/api/v1/electives/{ID} (GET, POST, PUT, DELETE, OPTIONS)**
+   
+      - calls the *electivesEdit* function to
+      - path parameters: ID
 
    ### Status Codes: 
-  - **http.StatusOk       (200)** 
-  - **http.StatusAccepted (201)**
-  - **http.StatusCreated  (202)**
-  - **http.StatusForbidden(403)**
-  - **http.StatusNotFound (404)**
-  - **http.StatusConflict (409)** 
+   
+  -**http.StatusAccepted (202)**
+  
+      - This status code is used when a timeslot is successfully created or updated in the timetable, and when an elective module is updated successfully. 
+      
+  -**http.StatusNotFound (404)**
+  
+      - This status code is returned when the student tries to update a timeslot or elective that does not exist in the database.
+      
+      
+  -**http.StatusConflict (409)** 
+  
+      - This status code is returned when the user tries to create a new elective or timeslot that already exists in the database. 
 
 
  ## Food Ordering Mircroservice 🍎
@@ -244,20 +309,63 @@ After that, with those considerations in mind, the team came together to set our
     - Merchant
     
    ### Endpoints:
-   - **/order/merchant  (GET, POST)**
-   - **/order/merchant/menu (GET, POST, PUT)**
-   - **/order/info (GET, POST, PUT)**
-   - **/order/status (GET, PUT)**
-   - **/order/history/{studentId} (GET)**
-
+   -**/order/merchant  (GET, POST)**
+   
+    - calls the *manageMerchant* function to
+    
+   -**/order/merchant/menu (GET, POST, PUT)**
+   
+    - calls the *manageMenuItems* function to
+    
+   -**/order/info (GET, POST, PUT)**
+   
+    - calls the *manageOrder* function to
+    
+   -**/order/status (GET, PUT)**
+   
+    - calls the *manageOrderStatus* function to
+    
+   -**/order/history/{studentId} (GET)**
+   
+    - calls the *getOrderHistory* function to
+    - path parametes: studentId
+    
 
   ### Status Codes: 
-  - **http.StatusOk       (200)** 
-  - **http.StatusAccepted (201)**
-  - **http.StatusCreated  (202)**
-  - **http.StatusForbidden(403)**
-  - **http.StatusNotFound (404)**
-  - **http.StatusConflict (409)** 
+  
+  -**http.StatusOk (200)** 
+    
+    - This status code is used when the merchantList is successfully retrieved from the database, when the items sold by merchant are successfully retrieved, when there are incoming order for the merchant, when an order is completed, and when order history is successfully retrieved for the student.
+  
+  -**http.StatusCreated (201)**
+  
+    - This status code is returned when a new merchant or new menu item is created by the admin, or when new food order is successfully created by the student.
+  
+  
+  -**http.StatusBadRequest (400)**
+  
+     - This status code is returned when invalid data fields are being input by the user.
+  
+  
+  -**http.StatusNotFound (404)**
+  
+    - This status code is returned when no merchant is found in the map, when a merchant / menu items does not exist, when an order is not found, and also when order history for student does not exist.
+  
+  
+  -**http.StatusMethodNotAllowed (405)**
+  
+    - This status code is returned to indicate when a client sends a request to the server using a method that is not supported by the requested source.
+  
+  
+  -**http.StatusConflict (409)** 
+  
+    - This status code is returned when a duplicate merchant record is found, or when the merchant tries to add a menu item that already exists.
+  
+  
+  -**http.StatusInternalServerError (500)**
+  
+    - This status code is used when server encounters an unexpected condition that prevented it from fulfilling a request. 
+  
    
  ## Results Microservice 📊
   ### Features:
@@ -266,26 +374,41 @@ After that, with those considerations in mind, the team came together to set our
       - View Cumulative GPA
       - View Current GPA
     - Admin 
-      - Edit Grades for Modules for a student
+      - View list of taken Modules from all students
+      - Edit Grades for the Modules taken by a Student
     
   ### Endpoints 
-  - **/api/v1/Modules (GET)**
-    - Returns all modules in a list.
-  - **/api/v1/Results/{accountID} (GET, PUT, OPTIONS)**
+  -**/api/v1/Modules (GET)**
+ 
+    - calls the *moduleFunc* function to return all the modules in a list.
+    
+  -**/api/v1/Results/{accountID} (GET, PUT, OPTIONS)**
+  
+    
+    - calls the *resultsFunc* function to return the list of student modules taken specifically to the accountID that is entered. Whereas for the admin,  returns a list of taken modules from all students in the TakenModule Table, and enables the admin to update the specified grade field for field for the TakenModule object for a student.
+    - path parameters: accountID 
+    
+  -**/api/v1/GPA/{accountID} (GET)**
+  
+     - calls the *gpaFunc* function to return a list of GPAs based on the student login (Admin has not rights / functions here) Calculations are done in backend.
+     - path parameters: accountID
+
+
+    - Old Description 
     - (When Logged as Student) GET: Returns list of modules taken specific to the accountID entered in TakenModule Table
     -  (When Logged as Admin) GET: Returns whole list of Taken Modules from ALL STUDENTS in TakenModule Table
     -  (When logged as Admin) PUT: Updates a specified TakenModule object from a student. Only Grade field is to be updated!
-  - **/api/v1/GPA/{accountID} (GET)**
-    - Returns list of GPAs based on the student login. (Admin has no rights/ functions here) Calculation done in backend.
-
-
 
  ### Status Codes: 
-  - **http.StatusAccepted (202)**
-  - **http.StatusInternalServerError (500)**
-  - **http.StatusBadRequest (400)**
-
-
+ 
+  -**http.StatusAccepted (202)**
+  
+    - This status code is used when the list of modules and results for student's taken modules are retrieved successfully for the student. It is also used when the admin is is able to get all taken module results from all student accounts, and when the admin is able to successfully update the grade for a module taken by a student. Not only that, the code is also returned when GPA data is successfully retrieved from the database.
+    
+  
+  -**http.StatusBadRequest (400)**
+  
+     - This status code is returned when invalid data fields are being input by the user.
 
 # CI / CD (Continuous Integration / Continuous Delivery)
 
@@ -334,8 +457,8 @@ one of the questions that we often ask ourselves are: How much do our different 
 
 
 # Sprint Meeting Summary
-- 19-01-2023 : Strategic / Tactical Design Phase, Discussion on the business and sub-domains, context, and business functionalities
-- 04-02-2023 : Creation of New Google Cloud Platform Project, Developed Cloud Architecture Diagram, Updated SQL Scripts for CloudSQL 
+- 19-01-2023 : Strategic / Tactical Design Phase, Discussion on the business and sub-domains, context, and business functionalities.
+- 04-02-2023 : Creation of New Google Cloud Platform Project, Developed Cloud Architecture Diagram, Updated SQL Scripts for CloudSQL and instance creation.
 - 05-02-2023 : Containerzing everything 
  
 
