@@ -100,6 +100,8 @@ Then, each member had is tasked to first develop our microservices separately an
 After that, with those considerations in mind, the team came together to set our data structures, tables and relationships in each of our databases.
 
 # Data Modelling
+
+## Database Structure Diagram
 ## Documentation of data strucutres and relationships used by the microservices
 
 - Account Microsvc.
@@ -126,6 +128,8 @@ After that, with those considerations in mind, the team came together to set our
     - GPA Table
 
 # Microservice Documentation 
+
+## Microservice Architecture Diagram 
 ## Account Microservice 🧑‍🎓
   ### Features: 
     - Student
@@ -298,6 +302,8 @@ The question that our team often ask ourselves are: How much do our different mi
 
 # Containerization 
 
+## Cloud Architecture Diagram 
+
 # Kubernetes 
 
       
@@ -323,3 +329,10 @@ The question that our team often ask ourselves are: How much do our different mi
 # Try out X-PAL today! 
 ## Live Deployment (Latest Version)
 ## Local Deployment
+Local Deployment is Easy thanks to GitHub!
+1. Clone this GitHub Repository to your Desktop.
+2. Run the 5 SQL Scripts Found in the '# SQL Scripts' Folder.
+3. Open the Repository in Visual Studios Code or a Similar Code Editor and Navigate to the Microservices: account.go, facility.go, order.go, results.go, and timetable.go.
+4. Run and Debug those Microservices to Get Them Up and Running.
+5. Navigate to /Web_Interface_micro/index.html and Run it in Live Server or any Alternative.
+6. Use the Application with All The Features Locally!
