@@ -1,5 +1,5 @@
 
-# Project XPAL Ver. 1.0.1 
+# Project XPAL Ver. 1.0.2
 
 ![image](https://user-images.githubusercontent.com/74162897/216703075-fa0e38ec-8a2c-4c54-8d1e-91842769b629.png)
 
@@ -453,7 +453,8 @@ one of the questions that we often ask ourselves are: How much do our different 
       
 # Version Release Notes: 
   - Version 1.0.0 : 31/01/2023 - Working Features for Authentication, Account and Facility Booking Feature / Management 
-  - Version 1.0.1 : 01/01/2023 - Working Features for Timetable Management 
+  - Version 1.0.1 : 01/02/2023 - Working Features for Timetable Management 
+  - Version 1.0.2 : 05/02/2023 - Working Features for Food Ordering, Results Features 
 
 
 # Sprint Meeting Summary
