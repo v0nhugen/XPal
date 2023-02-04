@@ -314,20 +314,22 @@ The question that our team often ask ourselves are: How much do our different mi
 
 # Sprint Meeting Summary
 - 19-01-2023 : Strategic / Tactical Design Phase, Discussion on the business and sub-domains, context, and business functionalities
-- 04-02-2023 : Creation of New Google Cloud Platform Project, Developed Cloud Architecture Diagram
+- 04-02-2023 : Creation of New Google Cloud Platform Project, Developed Cloud Architecture Diagram, Updated SQL Scripts for CloudSQL 
 - 05-02-2023 : Containerzing everything 
  
 
 
 # Looking Into the Future: (Possible Improvements)
-- Increase Validation, since there could be possible underlying aspects of the code that was not validated in the short time of developing this application. Our team hopes to tackle these possible errors in the future.
+- Increase Validation, since there could be possible underlying aspects of the code that was not validated in the short time of developing this   application. Our team hopes to tackle these possible errors in the future.
 - Improve User Experience for the Front-End by making navigation more simple and funcitons more digestible. The team has plans to implement usability testing in the future for our end-users.
 - Better and more professional use of http Status Codes to better reflect the overall status of our service when used in a production environment.
 - Look towards better structuring and software architecture / better and more efficient programming practices
 - Strive towards high coupling and low cohesion between microservices
 
 # Try out X-PAL today! 
+
 ## Live Deployment (Latest Version)
+
 ## Local Deployment
 Local Deployment is Easy thanks to GitHub!
 1. Clone this GitHub Repository to your Desktop.
