@@ -11,7 +11,7 @@ let courseName = [];
 let TSID = []
 
 localStorage.setItem("currentTimeslotID", "");
-accountID = localStorage.getItem("accountID");
+accountID = localStorage.getItem("accountKey");
 
 var accountID = "S10202630";
 
@@ -48,6 +48,13 @@ function getAPIinfo(url, mapVar) {
                         TSID.push(value["ID"])
                     }
                 })
+
+                timetableData.forEach(function(value, key) {
+                if (classNumbers[i] === value["Class Number"]) {
+                    console.log(key)
+                    TSID.push(key)
+                }
+                });
                 
             }
 
@@ -133,7 +140,7 @@ function getAPIinfo(url, mapVar) {
                             <li class="cd-schedule__event">
                                 <a data-start="${startTimes[i]}" data-end="${endTimes[i]}" data-content="${modules[i]} ${classNumbers[i]}" data-event="event-2" href="#0">
                                 <em class="cd-schedule__name">${modules[i]} - ${courseName[i]} ${classNumbers[i]} ${day[i]}</em>
-                                <input type="hidden" id="TSID" name="TSID" value="${}">
+                                <input type="hidden" id="TSID" name="TSID">
                                 </a>
                             </li>
                         `

@@ -15,8 +15,12 @@ obtained from api GET or local storage or system initiated
 
 */
 
+var header = document.getElementById("header")
+header.innerHTML += `${localStorage.getItem("currentTimeslotID")}`
+
 function clearTSID() {
   localStorage.setItem("currentTimeslotID", "")
+  window.location.href = './viewTimetable.html';
 }
 
 function randomizeSMclassNum() {
@@ -48,7 +52,7 @@ function submitEdits() {
     var ed = document.getElementById("endTime")
     var endTime = select.options[ed.selectedIndex].value
 
-    var modCode = localStorage.getItem("accountID")
+    var modCode = localStorage.getItem("accountKey")
     var modType = "Student"
     var tcherName = "Student"
     var tcherSal = "Mr."
@@ -142,11 +146,11 @@ function createNewTask() {
     var ed = document.getElementById("endTime");
     var endTime = select.options[ed.selectedIndex].value
 
-    var modCode = localStorage.getItem("accountID");
+    var modCode = localStorage.getItem("accountKey");
     var modType = "Student";
     var tcherName = "Student";
     var tcherSal = "Mr.";
-    var cbyID = localStorage.getItem("accountID");
+    var cbyID = localStorage.getItem("accountKey");
     var tsID = localStorage.getItem("currentTimeslotID");
 
     // Create function to check whether it conflicts with current day and timing
