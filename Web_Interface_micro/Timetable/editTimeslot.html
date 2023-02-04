@@ -106,7 +106,7 @@ input[type=delete]:hover {
 <p>Resize the browser window to see the effect. When the screen is less than 600px wide, make the two columns stack on top of each other instead of next to each other.</p>
 .
 <div class="container">
-  <form action="/action_page.php">
+  
     <div class="row">
       <div class="col-25">
         <label for="taskName">Name of Task</label>
@@ -155,13 +155,20 @@ input[type=delete]:hover {
         <input type="delete" value="Delete">
       </div>
     </div>
-  </form>
+    <div id="modCode"></div>
 </div>
 
 <script>
   $(function(){
     $("#nav-placeholder").load("/nav.html");
   });
+</script>
+
+<script>
+
+var header = document.getElementById("header")
+header.innerHTML += `<h1>${localStorage.getItem("currentTimeslotID")}</h1>`
+
 </script>
 
 </body>

@@ -110,10 +110,10 @@ func main() {
 
 	router := mux.NewRouter()
 	// router.HandleFunc("/api/v1/timetable", timetableFilter)
+	router.HandleFunc("/api/v1/timetable/{timeslotID}", timetableEdit).Methods("PUT", "POST", "DELETE", "OPTIONS")
 	router.HandleFunc("/api/v1/timetable", timetableFilter)
 	router.HandleFunc("/api/v1/timetable/class/{classNum}", timetableClassNum).Methods("GET")
 	router.HandleFunc("/api/v1/timetable/module/{moduleCode}", timetableModCode).Methods("GET")
-	router.HandleFunc("/api/v1/timetable/{timeslotID}", timetableEdit).Methods("PUT", "POST", "DELETE", "OPTIONS")
 
 	router.HandleFunc("/api/v1/electives", electivesFilter)
 	router.HandleFunc("/api/v1/electives/student/{userID}", electivesuserID).Methods("GET")
@@ -307,7 +307,6 @@ func timetableEdit(w http.ResponseWriter, r *http.Request) {
 		fmt.Println(err)
 		return
 	}
-	fmt.Println(string(ts))
 
 	if _, exists := timeslotList[tsID]; exists {
 		if r.Method == "DELETE" {
@@ -393,6 +392,8 @@ func electivesEdit(w http.ResponseWriter, r *http.Request) {
 
 	if _, exists := modulesTakenList[ID]; exists {
 		if r.Method == "DELETE" {
+
+			fmt.Printf(ID)
 
 			_, err := db.Exec("DELETE FROM ModulesTaken WHERE ID=?", ID)
 			if err != nil {

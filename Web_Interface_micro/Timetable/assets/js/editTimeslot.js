@@ -15,11 +15,9 @@ obtained from api GET or local storage or system initiated
 
 */
 
-var header = document.getElementById("header")
-header.innerHTML += `${localStorage.getItem("currentTimeslotID")}`
-
 function clearTSID() {
   localStorage.setItem("currentTimeslotID", "")
+  localStorage.setItem("currentClassNumber", "")
   window.location.href = './viewTimetable.html';
 }
 
@@ -28,7 +26,7 @@ function randomizeSMclassNum() {
   var num2 = Math.floor(Math.random() * 10);
   var num3 = Math.floor(Math.random() * 10);
   var num4 = Math.floor(Math.random() * 10);
-  var string = "SM" + string(num1) + string(num2) + string(num3) + string(num4)
+  var string = "SM" + String(num1) + String(num2) + String(num3) + String(num4)
   return string
 }
 
@@ -37,54 +35,166 @@ function randomizeTSID() {
   return string
 }
 
-function submitEdits() {
 
-    var classNum = randomizeSMclassNum()
+let timetableData = new Map();
+let electivesData = new Map();
 
-    var modName = document.getElementById("taskName")
-    
-    var sd = document.getElementById("day")
-    var slotDay = select.options[sd.selectedIndex].value
+let day = [];
+let modules = [];
+let classNumbers = [];
+let startTimes = [];
+let endTimes = [];
+let createdByAccountID = [];
+let courseName = [];
+let TSID = []
 
-    var st = document.getElementById("startTime")
-    var startTime = select.options[st.selectedIndex].value
+accountID = localStorage.getItem("accountKey");
 
-    var ed = document.getElementById("endTime")
-    var endTime = select.options[ed.selectedIndex].value
+var accountID = "S10202630";
 
-    var modCode = localStorage.getItem("accountKey")
-    var modType = "Student"
-    var tcherName = "Student"
-    var tcherSal = "Mr."
-    var cbyID = localStorage.getItem("accountID")
-    var tsID = localStorage.getItem("currentTimeslotID")
+getAPIinfo("http://localhost:1000/api/v1/timetable", timetableData);
+getAPIinfo("http://localhost:1000/api/v1/electives/student" + "/" + accountID, electivesData);
 
-    var request = new XMLHttpRequest();
-    request.open("PUT", "http://localhost:1000/api/v1/timetable/" + tsID, true);
-    request.setRequestHeader("Content-Type", "application/json");
 
-    var payload = JSON.stringify({
-      "Class Number": classNum,
-      "Class Teacher Name": tcherName,
-      "Course Type": modType,
-      "Created By Acocunt ID": cbyID,
-      "End Time": endTime,
-      "Module Code": modCode,
-      "Module Name": modName,
-      "Salutation": tcherSal,
-      "Slot Day": slotDay,
-      "Start Time": startTime
-    });
+function getAPIinfo(url, mapVar) {
+    var request = new XMLHttpRequest()
+    request.open("GET", url)
 
     request.onreadystatechange = function() {
-    if (request.readyState === XMLHttpRequest.DONE && request.status === 200) {
-        console.log("Success:", request.responseText);
+        if (this.readyState === 4 && this.status === 200) {
+            var data = JSON.parse(this.response)
+            for (let key in data) {
+                mapVar.set(key, data[key]);
+            }
+
+            if (mapVar === electivesData) {
+                electivesData.forEach(value => modules.push(value["Module Code"]));
+                electivesData.forEach(value => classNumbers.push(value["Class Number"]));
+            }
+
+
+            for (let i = 0; i < classNumbers.length; i++) {
+
+                timetableData.forEach(function(value) {
+                    if (classNumbers[i] === value["Class Number"]) {
+                        createdByAccountID.push(value["Created By Account ID"])
+                        day.push(value["Slot Day"])
+                        startTimes.push(value["Start Time"])
+                        endTimes.push(value["End Time"])
+                        courseName.push(value["Module Name"])
+                    }
+                })
+
+                timetableData.forEach(function(value, key) {
+                if (classNumbers[i] === value["Class Number"]) {
+                    TSID.push(key)
+                }
+                });
+                
+            }
+
+            // POPULATE TIMETABLE
+
+        } else if (this.readyState === 4 && this.status !== 200) {
+            console.error("An error occurred while fetching the data: " + this.status);
+        }
     }
-    };
-
-    request.send(payload);
-
+    request.send();
 }
+
+let eid = [];
+
+
+function submitEdits() {
+
+    var classNum = localStorage.getItem("currentClassNumber")
+
+    var modName = document.getElementById("taskName").value;
+    
+    var sd = document.getElementById("day")
+    var slotDay = sd.options[sd.selectedIndex].value;
+
+    var startTime = document.getElementById("startTime").value + "00";
+
+    var endTime = document.getElementById("endTime").value + "00";
+
+    var modCode = localStorage.getItem("accountKey");
+    var modType = "Student";
+    var tcherName = "Student";
+    var tcherSal = "Mr.";
+    var cbyID = localStorage.getItem("accountKey");
+    var tsID = localStorage.getItem("currentTimeslotID");
+
+
+    result = checkIfConflicting(day, startTime, endTime)
+
+    if (result == true) {
+      alert("Conflicting Timeslot")
+    } else if (result == false) {
+      var request = new XMLHttpRequest();
+      request.open("PUT", "http://localhost:1000/api/v1/timetable/" + tsID, true);
+      request.setRequestHeader("Content-Type", "application/json");
+
+      var payload = JSON.stringify({
+        "Class Number": classNum,
+        "Class Teacher Name": tcherName,
+        "Course Type": modType,
+        "Created By Account ID": modCode,
+        "End Time": endTime,
+        "Module Code": modCode,
+        "Module Name": modName,
+        "Salutation": tcherSal,
+        "Slot Day": slotDay,
+        "Start Time": startTime
+      });
+
+      request.onreadystatechange = function() {
+      if (request.readyState === XMLHttpRequest.DONE && request.status === 200) {
+          console.log("Success:", request.responseText);
+      }
+      };
+
+      request.send(payload);
+
+
+      updateElecs(classNum);
+
+
+    }
+}
+
+function updateElecs(classNum) {
+
+      //var elecID = obtainElectiveID(localStorage.getItem("currentClassNumber"));
+
+      electivesData.forEach(function(value, key) {
+        if (classNum === value["Class Number"]) {
+            eid.push(key)
+        }
+      });
+
+      var request = new XMLHttpRequest();
+      request.open("PUT", "http://localhost:1000/api/v1/electives/" + eid[0], true);
+      request.setRequestHeader("Content-Type", "application/json");
+
+      var payload = JSON.stringify({
+        "Class Number": classNum,
+        "First Name": createdByAccountID,
+        "Module Code": modCode,
+        "Module Name": modName,
+      });
+
+      request.onreadystatechange = function() {
+      if (request.readyState === XMLHttpRequest.DONE && request.status === 200) {
+          console.log("Success:", request.responseText);
+      }
+      };
+
+      request.send(payload);
+      
+  
+}
+
 
 
 function createNewTask() {
@@ -154,7 +264,7 @@ function createNewTask() {
     var tsID = localStorage.getItem("currentTimeslotID");
 
     // Create function to check whether it conflicts with current day and timing
-    result = checkIfConflicting()
+    result = checkIfConflicting(slotDay, startTime, endTime)
 
     if (result == true) {
       alert("Conflicting Timeslot")
@@ -188,25 +298,23 @@ function createNewTask() {
     }
 }
 
-function checkIfConflicting(day, startTime, endTime, TimetableData) {
+function checkIfConflicting(day, startTime, endTime) {
 
-  TimetableData.forEach(function(value) {
-    if (value["Slot Day"] != day) {
-      var index = TimetableData.indexOf(value);
-      TimetableData.splice(index, 1);
+  let filteredData = [];
+  for (let i = 0; i < timetableData.length; i++) {
+    if (timetableData[i]["Slot Day"] === day) {
+      filteredData.push(timetableData[i]);
     }
-  });
+  }
 
-  filteredData.forEach(function(value) {
-    if (startTime > value["Start Time"] && endTime < value["End Time"]) {
-      return true
-    } else {
-      return false
+  for (let i = 0; i < filteredData.length; i++) {
+    if (startTime > filteredData[i]["Start Time"] && endTime < filteredData[i]["End Time"]) {
+      return true;
     }
-  })
+  }
 
+  return false;
 }
-
 
 function DeleteTask() {
 
