@@ -303,6 +303,13 @@ Cohesion is a software engineering concept that refers to the degree or metric o
 Coupling, is understood by the team as the level or extent on how the different microservices are interdependent of each other. And 
 one of the questions that we often ask ourselves are: How much do our different microservices depend on each other? We wish to design our microservices as independent as possible, so that changes made to them would not heavily affect the others. By striving towards low coupling, our team can easily make changes to one microservice without worrying about the impact of the change that could happen to other microservices. Low coupling also makes it much easier to design, write, and test code since our modules are independent. We also get the benefit of easy to reuse and compose-able modules. Therefore, problems are also isolated to small, self-contained units of code. Moreover, tightly coupled microservice architecture would be a scenario that we want to completely avoid, to prevent any of our microservices from knowing too much / have too high of a dependency to another. To put this into concept into practice, the accounts microservice is independent of the core functionalities of the facility booking and food orering microservice.
 
+# Deploying to CloudSQL on GCP 
+
+## High Availability (Enabling Multiple Zones on GCP)
+- In Google Cloud SQL, enabling multiple zones means replicating your SQL instance data to multiple zones within our region. This provides high availability for our database in the event of a zone failure, allowing us to continuously read and write data from a secondary instance in another zone. Not only that, having multiple zones can also reduce latency for read-only instances, as we can choose to connect to the instance in the zone closest to our users in Sinagpore. By doing this, we can also minimize our overall application downtimes in any instance where zone failure occurs.
+  - Region: asia-southeast1 (Singapore)
+  - Primary zone: asia-southeast1-a
+  - Secondary zone: asia-southeast1-b
 
 
 # Containerization 
