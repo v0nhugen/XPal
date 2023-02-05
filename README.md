@@ -1,5 +1,5 @@
 
-# Project XPAL Ver. 1.0.1 
+# Project XPAL Ver. 1.0.2
 
 ![image](https://user-images.githubusercontent.com/74162897/216703075-fa0e38ec-8a2c-4c54-8d1e-91842769b629.png)
 
@@ -146,24 +146,36 @@ After that, with those considerations in mind, the team came together to set our
       - Edit Student Account Information 
       
    ### Endpoints:
+   
    - **/api/v1/account (GET)** 
-    - *allaccount* function is called, returns a map of all the accounts in the database
+   
+    - *allaccount* function is called, returns a map of all the accounts in the database.
+    
    - **/api/v1/account/{accountid} (GET, POST, PUT, DELETE, OPTIONS)**
+   
     - calls the *account function* users can get, add or update a specific account based on the accountid. 
     - path parameters: accountid
+    
    - **/api/v1/password/{accountid}/{password} (GET)**
-    - calls the *passwordupdate* function, user will enter new username and password to reset the password in the     database. 
+   
+    - calls the *passwordupdate* function, user will enter new username and password to reset the password in the database. 
     - path parameters: accountid, password
 
   ### Status Codes: 
   
-  - **http.StatusAccepted (202)** - This status code is used when a new account profile is created or an existing account profile is updated successfully.
-  - **http.StatusNotFound (404)** - This status code is used when the specified account profile is not found in the database, or if an error occurs in the validation process.
-  - **http.StatusConflict (409)** - This status code is used when a new account profile is being created with an already existing Account ID.
-
-
-
-  ### Functions: 
+  -**http.StatusAccepted (202)** 
+  
+    - This status code is used when a new account profile is created or an existing account profile is updated successfully.
+    
+  -**http.StatusNotFound (404)** 
+  
+    - This status code is used when the specified account profile is not found in the database, or if an error occurs in the validation process.
+    
+  -**http.StatusConflict (409)**
+  
+    - This status code is used when a new account profile is being created with an already existing Account ID.
+    
+  
 ##  Facility Booking Microservice 🏢
   ### Features: 
     - Student 
@@ -177,31 +189,58 @@ After that, with those considerations in mind, the team came together to set our
       - Delete Facility
       
   ### Endpoints:
-  - **/facility (GET)**
-    - calls the *viewfacility* function which retrieves all the facilities from the database
-  - **/facility/{facilityid} (GET, POST, PUT, DELETE, OPTIONS)**
-    - calls the *facility* function to create, update, edit and delete specific facilities (Admin-feature)
+  
+  -**/facility (GET)**
+  
+    - calls the *viewfacility* function which retrieves all the facilities from the database.
+    
+  -**/facility/{facilityid} (GET, POST, PUT, DELETE, OPTIONS)**
+  
+    - calls the *facility* function to create, update, edit and delete specific facilities (Admin-feature).
     - path parameters: facilityid 
-  - **/booking (GET)**
-    - calls the *viewbooking* which retrieves all the bookings from the database.
-  - **/booking/{bookingid}/{studentid}/{facilityid} (POST, OPTIONS)**
+    
+  -**/booking (GET)**
+  
+    - calls the *viewbooking* function which retrieves all the bookings from the database.
+    
+  -**/booking/{bookingid}/{studentid}/{facilityid} (POST, DELETE, OPTIONS)**
+  
     - calls the *booking* function to allow students to create booking.
     - path parameters: bookingid, studentid, facilityid
-  - **/booking/history/{studentid} (GET)**
+
+
+  -**/booking/history/{studentid} (GET)**
+  
     - calls the *viewbooking* function which retrieves the booking history for a specific student from the database.
     - path parameters: studentid 
-   - **/update-booking-validity (GET)**
-    - calls the "updateBookingValidity* function that to refresh and update the validity of bookings
+    
+  -**/update-booking-validity (GET)**
+  
+    - calls the "updateBookingValidity* function to refresh and update the validity of bookings
 
   ### Status Codes: 
-  - **http.StatusOk       (200)** 
-  - **http.StatusAccepted (201)**
-  - **http.StatusCreated  (202)**
-  - **http.StatusForbidden(403)**
-  - **http.StatusNotFound (404)**
-  - **http.StatusConflict (409)** 
-   
+  -**http.StatusOk (200)**
+  
+    - This status code is used indicates a successful request.
     
+  -**http.StatusAccepted (202)**
+  
+    - This status code is used when a facility is created, updated, and deleted successfully. Also when a booking is created successfully. 
+    
+  -**http.StatusForbidden(403)**
+  
+    - This status code is returned when an admin tries to delete a booking that still has existing bookings that are not completed. It is also returned when a student tries to make a booking to a facility that is already full in capacity. 
+  
+  -**http.StatusNotFound (404)**
+  
+    - This status code is returned when the admin tries to update or delete a facility that does not exist in the database. 
+  -**http.StatusConflict (409)** 
+  
+    - This status code is returned when a student tries to make a booking when he already has an existing one that is still in progress. It is also used when a facility ID used on creation is the same as one found in the database.
+
+ -**http.StatusInternalServerError (500)**
+ 
+    - This status code is used when server encounters an unexpected condition that prevented it from fulfilling a request. 
     
  ## Timetable Management Microservice 📅
   ### Features: 
@@ -214,21 +253,53 @@ After that, with those considerations in mind, the team came together to set our
       - Add / Edit / Delete Time Slots 
       
    ### Endpoints:
-   - /api/v1/timetable (GET)
-   - /api/v1/timetable/class/{classNum} (GET)
-   - /api/v1/timetable/module/{moduleCode} (GET)
-   - /api/v1/timetable/{timeslotID} (GET, POST, PUT, DELETE, OPTIONS)
-   - /api/v1/electives (GET)
-   - /api/v1/electives/student/{userID} (GET)
-   - /api/v1/electives/{ID} (GET, POST, PUT, DELETE, OPTIONS)
+   -**/api/v1/timetable (GET)**
+    
+     - calls the *timetableFilter* function to 
+     
+   -**/api/v1/timetable/class/{classNum} (GET)**
+   
+      - calls the *timetableClassNum* function to 
+      - path parameters: classNum
+      
+   -**/api/v1/timetable/module/{moduleCode} (GET)**
+   
+      - calls the *timetableModCode* function to 
+      - path parameters: moduleCode
+      
+   -**/api/v1/timetable/{timeslotID} (GET, POST, PUT, DELETE, OPTIONS)**
+   
+      - calls the *timetableEdit* function to 
+      - path parameters: timeslotID
+      
+   -**/api/v1/electives (GET)**
+   
+      - calls the *electivesFilter* function to
+      
+   -**/api/v1/electives/student/{userID} (GET)**
+   
+      - calls the *electivesuserID* function to 
+      - path parameters: userID
+      
+   -**/api/v1/electives/{ID} (GET, POST, PUT, DELETE, OPTIONS)**
+   
+      - calls the *electivesEdit* function to
+      - path parameters: ID
 
    ### Status Codes: 
-  - **http.StatusOk       (200)** 
-  - **http.StatusAccepted (201)**
-  - **http.StatusCreated  (202)**
-  - **http.StatusForbidden(403)**
-  - **http.StatusNotFound (404)**
-  - **http.StatusConflict (409)** 
+   
+  -**http.StatusAccepted (202)**
+  
+      - This status code is used when a timeslot is successfully created or updated in the timetable, and when an elective module is updated successfully. 
+      
+  -**http.StatusNotFound (404)**
+  
+      - This status code is returned when the student tries to update a timeslot or elective that does not exist in the database.
+      
+      
+  -**http.StatusConflict (409)** 
+  
+      - This status code is returned when the user tries to create a new elective or timeslot that already exists in the database. 
 
 
  ## Food Ordering Mircroservice 🍎
@@ -238,20 +309,63 @@ After that, with those considerations in mind, the team came together to set our
     - Merchant
     
    ### Endpoints:
-   - **/order/merchant  (GET, POST)**
-   - **/order/merchant/menu (GET, POST, PUT)**
-   - **/order/info (GET, POST, PUT)**
-   - **/order/status (GET, PUT)**
-   - **/order/history/{studentId} (GET)**
-
+   -**/order/merchant  (GET, POST)**
+   
+    - calls the *manageMerchant* function to
+    
+   -**/order/merchant/menu (GET, POST, PUT)**
+   
+    - calls the *manageMenuItems* function to
+    
+   -**/order/info (GET, POST, PUT)**
+   
+    - calls the *manageOrder* function to
+    
+   -**/order/status (GET, PUT)**
+   
+    - calls the *manageOrderStatus* function to
+    
+   -**/order/history/{studentId} (GET)**
+   
+    - calls the *getOrderHistory* function to
+    - path parametes: studentId
+    
 
   ### Status Codes: 
-  - **http.StatusOk       (200)** 
-  - **http.StatusAccepted (201)**
-  - **http.StatusCreated  (202)**
-  - **http.StatusForbidden(403)**
-  - **http.StatusNotFound (404)**
-  - **http.StatusConflict (409)** 
+  
+  -**http.StatusOk (200)** 
+    
+    - This status code is used when the merchantList is successfully retrieved from the database, when the items sold by merchant are successfully retrieved, when there are incoming order for the merchant, when an order is completed, and when order history is successfully retrieved for the student.
+  
+  -**http.StatusCreated (201)**
+  
+    - This status code is returned when a new merchant or new menu item is created by the admin, or when new food order is successfully created by the student.
+  
+  
+  -**http.StatusBadRequest (400)**
+  
+     - This status code is returned when invalid data fields are being input by the user.
+  
+  
+  -**http.StatusNotFound (404)**
+  
+    - This status code is returned when no merchant is found in the map, when a merchant / menu items does not exist, when an order is not found, and also when order history for student does not exist.
+  
+  
+  -**http.StatusMethodNotAllowed (405)**
+  
+    - This status code is returned to indicate when a client sends a request to the server using a method that is not supported by the requested source.
+  
+  
+  -**http.StatusConflict (409)** 
+  
+    - This status code is returned when a duplicate merchant record is found, or when the merchant tries to add a menu item that already exists.
+  
+  
+  -**http.StatusInternalServerError (500)**
+  
+    - This status code is used when server encounters an unexpected condition that prevented it from fulfilling a request. 
+  
    
  ## Results Microservice 📊
   ### Features:
@@ -260,22 +374,41 @@ After that, with those considerations in mind, the team came together to set our
       - View Cumulative GPA
       - View Current GPA
     - Admin 
-      - Edit Grades for Modules for a student
+      - View list of taken Modules from all students
+      - Edit Grades for the Modules taken by a Student
     
   ### Endpoints 
-  - **/api/v1/Modules (GET)**
-  - **/api/v1/Results/{accountID} (GET, PUT, OPTIONS)**
-  - **/api/v1/GPA/{accountID} (GET)**
+  -**/api/v1/Modules (GET)**
+ 
+    - calls the *moduleFunc* function to return all the modules in a list.
+    
+  -**/api/v1/Results/{accountID} (GET, PUT, OPTIONS)**
+  
+    
+    - calls the *resultsFunc* function to return the list of student modules taken specifically to the accountID that is entered. Whereas for the admin,  returns a list of taken modules from all students in the TakenModule Table, and enables the admin to update the specified grade field for field for the TakenModule object for a student.
+    - path parameters: accountID 
+    
+  -**/api/v1/GPA/{accountID} (GET)**
+  
+     - calls the *gpaFunc* function to return a list of GPAs based on the student login (Admin has not rights / functions here) Calculations are done in backend.
+     - path parameters: accountID
 
+
+    - Old Description 
+    - (When Logged as Student) GET: Returns list of modules taken specific to the accountID entered in TakenModule Table
+    -  (When Logged as Admin) GET: Returns whole list of Taken Modules from ALL STUDENTS in TakenModule Table
+    -  (When logged as Admin) PUT: Updates a specified TakenModule object from a student. Only Grade field is to be updated!
 
  ### Status Codes: 
-  - **http.StatusOk       (200)** 
-  - **http.StatusAccepted (201)**
-  - **http.StatusCreated  (202)**
-  - **http.StatusForbidden(403)**
-  - **http.StatusNotFound (404)**
-  - **http.StatusConflict (409)** 
-
+ 
+  -**http.StatusAccepted (202)**
+  
+    - This status code is used when the list of modules and results for student's taken modules are retrieved successfully for the student. It is also used when the admin is is able to get all taken module results from all student accounts, and when the admin is able to successfully update the grade for a module taken by a student. Not only that, the code is also returned when GPA data is successfully retrieved from the database.
+    
+  
+  -**http.StatusBadRequest (400)**
+  
+     - This status code is returned when invalid data fields are being input by the user.
 
 # CI / CD (Continuous Integration / Continuous Delivery)
 
@@ -288,17 +421,28 @@ Throughout the course of the assignment, the team used (CI) which is a software 
 Overall, the goal of CD is to automate the build, testing, and deployment processes, making it easier and faster to release new software updates to users. By committing changes to the codebase regularly and moving the software through a well-defined pipeline, our team was able to reduce the time and effort required to release new updates, while also reducing the risk of bugs and downtime. Additionally, by committing changes to the codebase frequently and regularly, it becomes easier and more efficient for the team to keep track of progress, ensure that the codebase remains up-to-date, and allow others to review changes and provide feedback. Not only that, moving the software from a Continuous Integration (CI) environment to a live server for testing is also a step taken to approach the CD process. After the code has been built and tested in the CI environment, it is then deployed to a live server for further testing and validation. This helps ensure that the software works as expected in a production-like environment, and that any issues can be discovered and addressed before the software is released to our end-users.
 
 
-# Striving Towards: HC, LC (High Coupling, Low Cohesion)
+# Striving Towards: HC, LC (High Cohesion, Low Coupling)
 
 ## High Cohesion 
 
-Cohesion is a software engineering concept that refers to the degree or metric of the elements in our microservice belong together. This means that the elements in each of our microservices should be tightly related and are unitied to achieve a single purpose, which is the abiliy to properly represent the behaviors of our end-users. A microservice that has low cohesion is one that contains unrelated elements of features, which is a point where our team would want to completely avoid. So, what are the advantages of having high cohesion? Firstly, it makes the overall design of our application much more readable, followed by the name of our microservices which accurately describe their main purpose. This allows better collaboration between our team members and build intuition and context on what each microservice does at its core by elimating the element of surprise that one might face when reading code that has unnecessary features / confusion. Having high cohesion also means taht our code is more maintainable, and changes and unit tests can be executed more fluently since mistakes can be more forgiving and easy to spot. Overall, having high cohesion allows parts of our project to become more reusabe and reflect a better quality of software design. To strive for highly cohesive application, ur team is consistently testing and reviewing the structure and elements that exist in our current microservices and are working on replacing / removing those that are irrelevant. For example, the team had discussions during unit testing sprints to ensure that there are no unnecessary features in-place for the Timetable and Result management Microservices. 
+Cohesion is a software engineering concept that refers to the degree or metric of the elements in our microservice belong together. This means that the elements in each of our microservices should be tightly related and are unitied to achieve a single purpose, which is the abiliy to properly represent the behaviors of our end-users. A microservice that has low cohesion is one that contains unrelated elements of features, which is a point where our team would want to completely avoid. So, what are the advantages of having high cohesion? Firstly, it makes the overall design of our application much more readable, followed by the name of our microservices which accurately describe their main purpose. This allows better collaboration between our team members and build intuition and context on what each microservice does at its core by eliminating the element of surprise that one might face when reading code that has unnecessary features / confusion. Having high cohesion also means that our code is more maintainable, and changes and unit tests can be executed more fluently since mistakes can be more forgiving and easy to spot. Overall, having high cohesion allows parts of our project to become more reusabe and reflect a better quality of software design. To strive for highly cohesive application, our team is consistently testing and reviewing the structure and elements that exist in our current microservices and are working on replacing / removing those that are irrelevant. For example, the team had discussions during unit testing sprints to ensure that there are no unnecessary features in-place for the Timetable and Result management Microservices. 
 
 ## Low Coupling (Loose Coupling)
 
-The question that our team often ask ourselves are: How much do our different microservices depend on each other? We wish to design our microservices as independent as possible, so that changes made to different microservices would not heavily affect the others. By striving towards low coupling, our team can easily make changes to one microservice without worrying about the impact of the change that could happen to other microservices. Low coupling also makes it much easier to design, write, and test code since our modules are independent. We also get the benefit of easy to reuse and compose-able modules. Therefore, problems are also isolated to small, self-contained units of code. Moreover, high coupling would be a scenario that we want to completely avoid, to prevent any of our microservices to know too much / have too high of a dependency to another. To put this into perspective, the accounts microservice is independent of the functionalities of the facility booking and food orering microservice.
+Coupling, is understood by the team as the level or extent on how the different microservices are interdependent of each other. And 
+one of the questions that we often ask ourselves are: How much do our different microservices depend on each other? We wish to design our microservices as independent as possible, so that changes made to them would not heavily affect the others. By striving towards low coupling, our team can easily make changes to one microservice without worrying about the impact of the change that could happen to other microservices. Low coupling also makes it much easier to design, write, and test code since our modules are independent. We also get the benefit of easy to reuse and compose-able modules. Therefore, problems are also isolated to small, self-contained units of code. Moreover, tightly coupled microservice architecture would be a scenario that we want to completely avoid, to prevent any of our microservices from knowing too much / have too high of a dependency to another. To put this into concept into practice, the accounts microservice is independent of the core functionalities of the facility booking and food orering microservice.
 
+# Cloud Deployment
+## Deploying to CloudSQL on GCP 
 
+### High Availability (Enabling Multiple Zones on GCP)
+- In Google Cloud SQL, enabling multiple zones means replicating your SQL instance data to multiple zones within our region. This provides high availability for our database in the event of a zone failure, allowing us to continuously read and write data from a secondary instance in another zone. Not only that, having multiple zones can also reduce latency for read-only instances, as we can choose to connect to the instance in the zone closest to our users in Singapore. By doing this, we can also minimize our overall application downtimes in any instance where zone failure occurs.
+  - Region: asia-southeast1 (Singapore)
+  - Primary zone: asia-southeast1-a
+  - Secondary zone: asia-southeast1-b
+
+### Front End Deployment with App Engine on GCP 
+- App Engine is a platform for developing and hosting web applications. Since it is a fully managed service, this means that Google manages the underlying infrastructure and tasks such as automatic scaling, resource allocation, and management. Our team plans takes advantage of these features by hosting the front-end microservice on App Engine, allowing us to focus more on developing our microservice rather than managing the underlying infrastructure. Therefore, this can lead to a more efficient development process and faster microservice deployment. Additionally, App Engine's automatic scaling can ensure that the microservice is able to handle varying levels of traffic without the need for manual intervention.
 
 # Containerization 
 
@@ -309,12 +453,13 @@ The question that our team often ask ourselves are: How much do our different mi
       
 # Version Release Notes: 
   - Version 1.0.0 : 31/01/2023 - Working Features for Authentication, Account and Facility Booking Feature / Management 
-  - Version 1.0.1 : 01/01/2023 - Working Features for Timetable Management 
+  - Version 1.0.1 : 01/02/2023 - Working Features for Timetable Management 
+  - Version 1.0.2 : 05/02/2023 - Working Features for Food Ordering, Results Features 
 
 
 # Sprint Meeting Summary
-- 19-01-2023 : Strategic / Tactical Design Phase, Discussion on the business and sub-domains, context, and business functionalities
-- 04-02-2023 : Creation of New Google Cloud Platform Project, Developed Cloud Architecture Diagram, Updated SQL Scripts for CloudSQL 
+- 19-01-2023 : Strategic / Tactical Design Phase, Discussion on the business and sub-domains, context, and business functionalities.
+- 04-02-2023 : Creation of New Google Cloud Platform Project, Developed Cloud Architecture Diagram, Updated SQL Scripts for CloudSQL and instance creation.
 - 05-02-2023 : Containerzing everything 
  
 
