@@ -5,7 +5,7 @@ USE timetable_db;
 # Creating Tables
 # CREATE TABLE Timetable (accountID varchar(10) NOT NULL PRIMARY KEY, studentName varchar(255));
 CREATE TABLE Timeslot (ID varchar(3), module_code varchar(10) NOT NULL, PRIMARY KEY(ID, module_code), slotDay varchar(15), classNumber varchar(6), module_name varchar(255), classTeacherName varchar(50), classTeacherSalutation enum("Mr.", "Mrs.", "Ms.", "Mdm.", "Dr."), classStartTime time, classEndTime time, createdbyAccountId varchar(255), moduleType enum("Core", "Elective", "PLP", "Student"));
-CREATE TABLE ModulesTaken (ID varchar(3), accountID varchar(10) NOT NULL, module_code varchar(6), PRIMARY KEY(accountID, module_code), module_name varchar(255), classNumber varchar(6));
+CREATE TABLE ModulesTaken (ID varchar(3), accountID varchar(10) NOT NULL, module_code varchar(10), PRIMARY KEY(accountID, module_code), module_name varchar(255), classNumber varchar(6));
 
 #===============================[Creating Rows for Timeslot]===============================#
 # Admin Initiated
@@ -20,16 +20,16 @@ INSERT INTO Timeslot (ID, module_code, slotDay, classNumber, module_name, classT
 
 # Student Initiated
 INSERT INTO Timeslot (ID, module_code, slotDay, classNumber, module_name, classTeacherName, classTeacherSalutation, classStartTime, classEndTime, createdbyAccountId, moduleType) values("10", "S10202630", "Mon", "SM0001", "Complete Tutorials", "Keane", "Mr.", "18:00:00", "22:00:00", "S10202630", "Student");
-INSERT INTO Timeslot (ID, module_code, slotDay, classNumber, module_name, classTeacherName, classTeacherSalutation, classStartTime, classEndTime, createdbyAccountId, moduleType) values("11", "S10202630", "Thu", "SM0002", "Computer Club EXCO Meeting", "Donut", "Mr.", "17:30:00", "19:30:00", "S98765432", "Student");
+INSERT INTO Timeslot (ID, module_code, slotDay, classNumber, module_name, classTeacherName, classTeacherSalutation, classStartTime, classEndTime, createdbyAccountId, moduleType) values("11", "S98765432", "Thu", "SM0002", "Computer Club EXCO Meeting", "Donut", "Mr.", "17:30:00", "19:30:00", "S98765432", "Student");
 
 
 #===============================[Creating Rows for ElectivesTaken]===============================#
 # S10202630
-INSERT INTO ModulesTaken (ID, accountID, module_code, module_name, classNumber) VALUES("1", "S10202630", "DUX", "Design User Experience", "D03");
-INSERT INTO ModulesTaken (ID, accountID, module_code, module_name, classNumber) VALUES("2", "S10202630", "PCG", "Pastoral Care", "IT01");
-INSERT INTO ModulesTaken (ID, accountID, module_code, module_name, classNumber) VALUES("3", "S10202630", "CCL", "Connecting with Communities - Local", "CCL01");
-INSERT INTO ModulesTaken (ID, accountID, module_code, module_name, classNumber) VALUES("4", "S10202630", "SM0001", "Complete Tutorials", "SM0001");
-INSERT INTO ModulesTaken (ID, accountID, module_code, module_name, classNumber) VALUES("6", "S10202630", "DST", "Design Science Techniques", "DST03");
+INSERT INTO ModulesTaken (ID, accountID, module_code, module_name, classNumber) VALUES("1", "S10202630", "DUX", "Design User Experience", "D03"); # Wed
+INSERT INTO ModulesTaken (ID, accountID, module_code, module_name, classNumber) VALUES("2", "S10202630", "PCG", "Pastoral Care", "IT01"); # Mon
+INSERT INTO ModulesTaken (ID, accountID, module_code, module_name, classNumber) VALUES("3", "S10202630", "CCL", "Connecting with Communities - Local", "CCL01"); # Fri
+INSERT INTO ModulesTaken (ID, accountID, module_code, module_name, classNumber) VALUES("4", "S10202630", "S10202630", "Complete Tutorials", "SM0001"); # Mon
+INSERT INTO ModulesTaken (ID, accountID, module_code, module_name, classNumber) VALUES("6", "S10202630", "DST", "Design Science Techniques", "DST03"); # Tue
 
 # S98765432
 INSERT INTO ModulesTaken (ID, accountID, module_code, module_name, classNumber) VALUES("7", "S98765432", "DUX", "Design User Experience", "D01");

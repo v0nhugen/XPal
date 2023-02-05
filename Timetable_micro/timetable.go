@@ -110,10 +110,10 @@ func main() {
 
 	router := mux.NewRouter()
 	// router.HandleFunc("/api/v1/timetable", timetableFilter)
+	router.HandleFunc("/api/v1/timetable/{timeslotID}", timetableEdit).Methods("PUT", "POST", "DELETE", "OPTIONS")
 	router.HandleFunc("/api/v1/timetable", timetableFilter)
 	router.HandleFunc("/api/v1/timetable/class/{classNum}", timetableClassNum).Methods("GET")
 	router.HandleFunc("/api/v1/timetable/module/{moduleCode}", timetableModCode).Methods("GET")
-	router.HandleFunc("/api/v1/timetable/{timeslotID}", timetableEdit).Methods("PUT", "POST", "DELETE", "OPTIONS")
 
 	router.HandleFunc("/api/v1/electives", electivesFilter)
 	router.HandleFunc("/api/v1/electives/student/{userID}", electivesuserID).Methods("GET")
@@ -130,10 +130,11 @@ func timetableFilter(w http.ResponseWriter, r *http.Request) {
 	db, err := sql.Open("mysql", "user:password@tcp(127.0.0.1:3306)/timetable_db")
 	// handle error
 	if err != nil {
-		panic(err.Error())
+		w.WriteHeader(http.StatusInternalServerError)
 	}
 	defer db.Close()
 
+	// Get updated data from the database each time this function is called
 	GetTimeSlotDB(db)
 	ts, err := json.Marshal(timeslotList)
 	if err != nil {
@@ -152,7 +153,7 @@ func electivesFilter(w http.ResponseWriter, r *http.Request) {
 	db, err := sql.Open("mysql", "user:password@tcp(127.0.0.1:3306)/timetable_db")
 	// handle error
 	if err != nil {
-		panic(err.Error())
+		w.WriteHeader(http.StatusInternalServerError)
 	}
 	defer db.Close()
 
@@ -177,7 +178,7 @@ func electivesuserID(w http.ResponseWriter, r *http.Request) {
 	db, err := sql.Open("mysql", "user:password@tcp(127.0.0.1:3306)/timetable_db")
 	// handle error
 	if err != nil {
-		panic(err.Error())
+		w.WriteHeader(http.StatusInternalServerError)
 	}
 	defer db.Close()
 
@@ -217,7 +218,7 @@ func timetableModCode(w http.ResponseWriter, r *http.Request) {
 	db, err := sql.Open("mysql", "user:password@tcp(127.0.0.1:3306)/timetable_db")
 	// handle error
 	if err != nil {
-		panic(err.Error())
+		w.WriteHeader(http.StatusInternalServerError)
 	}
 	defer db.Close()
 
@@ -257,7 +258,7 @@ func timetableClassNum(w http.ResponseWriter, r *http.Request) {
 	db, err := sql.Open("mysql", "user:password@tcp(127.0.0.1:3306)/timetable_db")
 	// handle error
 	if err != nil {
-		panic(err.Error())
+		w.WriteHeader(http.StatusInternalServerError)
 	}
 	defer db.Close()
 
@@ -297,7 +298,7 @@ func timetableEdit(w http.ResponseWriter, r *http.Request) {
 	db, err := sql.Open("mysql", "user:password@tcp(127.0.0.1:3306)/timetable_db")
 	// handle error
 	if err != nil {
-		panic(err.Error())
+		w.WriteHeader(http.StatusInternalServerError)
 	}
 	defer db.Close()
 
@@ -307,16 +308,16 @@ func timetableEdit(w http.ResponseWriter, r *http.Request) {
 		fmt.Println(err)
 		return
 	}
-	fmt.Println(string(ts))
 
 	if _, exists := timeslotList[tsID]; exists {
 		if r.Method == "DELETE" {
 
 			_, err := db.Exec("DELETE FROM Timeslot WHERE ID=?", tsID)
 			if err != nil {
-				panic(err.Error())
+				w.WriteHeader(http.StatusInternalServerError)
 			}
 			fmt.Fprintf(w, tsID, "Deleted")
+			delete(timeslotList, tsID)
 
 		} else if r.Method == "POST" {
 
@@ -330,10 +331,13 @@ func timetableEdit(w http.ResponseWriter, r *http.Request) {
 			_, err := db.Exec("UPDATE Timeslot SET module_code=?, slotDay=?, classNumber=?, module_name=?, classTeacherName=?, classTeacherSalutation=?, classStartTime=?, classEndTime=?, createdbyAccountId=?, moduleType=? WHERE ID=?", updatedTS.ModuleCode, updatedTS.SlotDay, updatedTS.ClassNumber, updatedTS.ModuleName,
 				updatedTS.ClassTeacherName, updatedTS.ClassTeacherSalutation, updatedTS.ClassStartTime, updatedTS.ClassEndTime, updatedTS.CreatedByAccountID, updatedTS.ModuleType, tsID)
 
+			delete(timeslotList, tsID)
+			timeslotList[tsID] = updatedTS
+
 			fmt.Fprintf(w, tsID, "Updated")
 
 			if err != nil {
-				panic(err.Error())
+				w.WriteHeader(http.StatusInternalServerError)
 			}
 			w.WriteHeader(http.StatusAccepted)
 
@@ -341,6 +345,13 @@ func timetableEdit(w http.ResponseWriter, r *http.Request) {
 			fmt.Fprintf(w, "Invalid Passenger ID")
 		}
 	} else {
+
+		if r.Method == "Delete" {
+
+			w.WriteHeader(http.StatusNotFound)
+			fmt.Fprintf(w, "Timeslot ID Does Not Exist!")
+
+		}
 
 		if r.Method == "POST" {
 
@@ -352,7 +363,7 @@ func timetableEdit(w http.ResponseWriter, r *http.Request) {
 			_, err := db.Exec("INSERT INTO Timeslot (ID, module_code, slotDay, classNumber, classTeacherName, classTeacherSalutation, classStartTime, classEndTime, createdbyAccountId, moduleType) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);", newTSID, newTS.ModuleCode, newTS.SlotDay, newTS.ClassNumber, newTS.ModuleName,
 				newTS.ClassTeacherName, newTS.ClassTeacherSalutation, newTS.ClassStartTime, newTS.ClassEndTime, newTS.CreatedByAccountID, newTS.ModuleType, newTSID)
 			if err != nil {
-				panic(err.Error())
+				w.WriteHeader(http.StatusInternalServerError)
 			}
 			timeslotList[tsID] = newTS
 			w.WriteHeader(http.StatusAccepted)
@@ -361,7 +372,7 @@ func timetableEdit(w http.ResponseWriter, r *http.Request) {
 		} else if r.Method == "PUT" {
 			// error message
 			w.WriteHeader(http.StatusNotFound)
-			fmt.Fprintf(w, "Passenger ID Does Not Exist!")
+			fmt.Fprintf(w, "Timeslot ID Does Not Exist!")
 
 		}
 
@@ -379,7 +390,7 @@ func electivesEdit(w http.ResponseWriter, r *http.Request) {
 	db, err := sql.Open("mysql", "user:password@tcp(127.0.0.1:3306)/timetable_db")
 	// handle error
 	if err != nil {
-		panic(err.Error())
+		w.WriteHeader(http.StatusInternalServerError)
 	}
 	defer db.Close()
 
@@ -394,9 +405,11 @@ func electivesEdit(w http.ResponseWriter, r *http.Request) {
 	if _, exists := modulesTakenList[ID]; exists {
 		if r.Method == "DELETE" {
 
+			fmt.Printf(ID)
+
 			_, err := db.Exec("DELETE FROM ModulesTaken WHERE ID=?", ID)
 			if err != nil {
-				panic(err.Error())
+				w.WriteHeader(http.StatusInternalServerError)
 			}
 			fmt.Fprintf(w, ID, "Deleted")
 
@@ -415,7 +428,7 @@ func electivesEdit(w http.ResponseWriter, r *http.Request) {
 			fmt.Fprintf(w, ID, "Updated")
 
 			if err != nil {
-				panic(err.Error())
+				w.WriteHeader(http.StatusInternalServerError)
 			}
 			w.WriteHeader(http.StatusAccepted)
 
@@ -433,7 +446,7 @@ func electivesEdit(w http.ResponseWriter, r *http.Request) {
 			json.Unmarshal(reqBody, &newMod)
 			_, err := db.Exec("INSERT INTO Timeslot (ID, accountID, module_code, module_name, classNumber) VALUES (?, ?, ?, ?, ?);", newEID, newMod.AccountID, newMod.ModuleCode, newMod.ModuleName, newMod.ClassNumber)
 			if err != nil {
-				panic(err.Error())
+				w.WriteHeader(http.StatusInternalServerError)
 			}
 			modulesTakenList[ID] = newMod
 			w.WriteHeader(http.StatusAccepted)
@@ -453,14 +466,14 @@ func electivesEdit(w http.ResponseWriter, r *http.Request) {
 func GetTimeSlotDB(db *sql.DB) {
 	results, err := db.Query("SELECT * FROM Timeslot")
 	if err != nil {
-		panic(err.Error())
+		log.Fatal(err.Error())
 	}
 	for results.Next() {
 		var rowID string
 		var ts Timeslot
 		err = results.Scan(&rowID, &ts.ModuleCode, &ts.SlotDay, &ts.ClassNumber, &ts.ModuleName, &ts.ClassTeacherName, &ts.ClassTeacherSalutation, &ts.ClassStartTime, &ts.ClassEndTime, &ts.CreatedByAccountID, &ts.ModuleType)
 		if err != nil {
-			panic(err.Error())
+			log.Fatal(err.Error())
 		}
 		fmt.Println(rowID, ts.ModuleCode, ts.SlotDay, ts.ClassNumber, &ts.ModuleName, ts.ClassTeacherName, ts.ClassTeacherSalutation, ts.ClassStartTime, ts.ClassEndTime, ts.CreatedByAccountID, ts.ModuleType)
 		timeslotList[rowID] = ts
@@ -470,14 +483,14 @@ func GetTimeSlotDB(db *sql.DB) {
 func GetModules(db *sql.DB) {
 	results, err := db.Query("SELECT * FROM ModulesTaken")
 	if err != nil {
-		panic(err.Error())
+		log.Fatal(err.Error())
 	}
 	for results.Next() {
 		var rowID string
 		var m Modules
 		err = results.Scan(&rowID, &m.AccountID, &m.ModuleCode, &m.ModuleName, &m.ClassNumber)
 		if err != nil {
-			panic(err.Error())
+			log.Fatal(err.Error())
 		}
 		fmt.Println(rowID, m.AccountID, m.ModuleCode, m.ModuleName, m.ClassNumber)
 		modulesTakenList[rowID] = m

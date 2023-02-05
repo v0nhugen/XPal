@@ -5,14 +5,15 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <script>document.getElementsByTagName("html")[0].className += " js";</script>
+    <script>document.getElementsByTagName("html")[0].className += " js";</script>
     <link rel="stylesheet" href="assets/css/style.css">
-        <script src="assets/js/timetableAPI.js"></script>
+    <script src="assets/js/timetableAPI.js"></script>
     <title>XPAL Timetable</title>
   <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
   <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"></script>
   <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"></script>
+  <script src="https://code.jquery.com/jquery-1.10.2.js"></script>
   <style>
   #overlay {
     position: fixed;
@@ -27,11 +28,61 @@
     z-index: 2;
     cursor: pointer;
   }
+
+
+input[type=submit] {
+  background-color: #04AA6D;
+  color: white;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  float: right;
+}
+
+input[type=delete] {
+  background-color: #FF0000;
+  color: white;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+input[type=submit]:hover {
+  background-color: #45a049;
+}
+
+.header {
+  padding: 30px;
+  text-align: center;
+  background: rgb(37, 37, 242);
+  color: white;
+  font-size: 15px;
+}
+
+
   </style>
 </head>
 <body>
 
   <div id="nav-placeholder"></div>
+
+    <div class="header">
+        <img src="../src/images/timetable.png" class="rounded-square mb-3 mx-auto" width="120" alt="Academics">
+        <h1>Timetable</h1>
+        <p>Don't be late for class!</p>
+    </div>
+
+  <br>
+  <br>
+  <div onclick="window.location.href = './createTimeslot.html'">
+    <div class="row justify-content-center">
+      <input type="button" class="btn btn-success"  value="Create Task">
+    </div>
+  </div>
+
+  <br>
 
   <div class="cd-schedule cd-schedule--loading margin-top-lg margin-bottom-lg js-cd-schedule">
     <div class="cd-schedule__timeline">
@@ -132,6 +183,140 @@
 </body>
   <script src="assets/js/util.js"></script> <!-- util functions included in the CodyHouse framework -->
   <script src="assets/js/main.js"></script>
+  <script>
+
+
+  function Edit(ID, CN) {
+
+    localStorage.setItem("currentTimeslotID", ID)
+    localStorage.setItem("currentClassNumber", CN)
+    window.location.href = './editTimeslot.html'
+    
+}
+
+var monday = document.getElementById("MondaySlots")
+for (let i = 0; i < modules.length; i++) {
+    if (day[i] == "Mon") {
+        if (createdByAccountID[i] == "Admin") {
+        monday.innerHTML += `
+            <li class="cd-schedule__event" onclick="alert('You are unable to edit this task. Contact administrator for help')">
+                <a data-start="${startTimes[i]}" data-end="${endTimes[i]}" data-content="${modules[i]} ${classNumbers[i]}" data-event="event-2" href="#0">
+                    <em class="cd-schedule__name">${modules[i]} - ${courseName[i]} <br> ${classNumbers[i]}</em>
+                </a>
+            </li>
+        `;
+        }
+        else {
+        monday.innerHTML += `
+            <li class="cd-schedule__event" onclick="Edit('${TSID[i]}', '${classNumbers[i]}')">
+                <a data-start="${startTimes[i]}" data-end="${endTimes[i]}" data-content="${modules[i]} ${classNumbers[i]}" data-event="event-1" href="#0">
+                    <em class="cd-schedule__name">${courseName[i]}</em>
+                </a>
+            </li>
+        `;
+        }
+    }
+}
+
+let tuesday = document.getElementById("TuesdaySlots")
+for (let i = 0; i < modules.length; i++) {
+    if (day[i] == "Tue") {
+        if (createdByAccountID[i] == "Admin") {
+            tuesday.innerHTML += `
+                <li class="cd-schedule__event" onclick="alert('You are unable to edit this task. Contact administrator for help')">
+                    <a data-start="${startTimes[i]}" data-end="${endTimes[i]}" data-content="${modules[i]} ${classNumbers[i]}" data-event="event-2" href="#0">
+                    <em class="cd-schedule__name">${modules[i]} - ${courseName[i]} <br> ${classNumbers[i]}</em>
+                    </a>
+                </li>
+            `
+        }
+        else {
+            tuesday.innerHTML += `
+            <li class="cd-schedule__event" onclick="Edit('${TSID[i]}', '${classNumbers[i]}')">
+                <a data-start="${startTimes[i]}" data-end="${endTimes[i]}" data-content="${modules[i]} ${classNumbers[i]}" data-event="event-1" href="#0">
+                    <em class="cd-schedule__name">${courseName[i]}</em>
+                </a>
+            </li>
+        `
+        }
+    }
+}
+
+let wednesday = document.getElementById("WednesdaySlots")
+for (let i = 0; i < modules.length; i++) {
+    if (day[i] == "Wed") {
+        if (createdByAccountID[i] == "Admin") {
+            wednesday.innerHTML += `
+                <li class="cd-schedule__event" onclick="alert('You are unable to edit this task. Contact administrator for help')">
+                    <a data-start="${startTimes[i]}" data-end="${endTimes[i]}" data-content="${modules[i]} ${classNumbers[i]}" data-event="event-2" href="#0">
+                    <em class="cd-schedule__name">${modules[i]} - ${courseName[i]} <br> ${classNumbers[i]}</em>
+                    </a>
+                </li>
+            `
+        }
+        else {
+            wednesday.innerHTML += `
+            <li class="cd-schedule__event" onclick="Edit('${TSID[i]}', '${classNumbers[i]}')">
+                <a data-start="${startTimes[i]}" data-end="${endTimes[i]}" data-content="${modules[i]} ${classNumbers[i]}" data-event="event-1" href="#0">
+                    <em class="cd-schedule__name">${courseName[i]}</em>
+                </a>
+            </li>
+        `
+        }
+    }
+}
+
+let thursday = document.getElementById("ThursdaySlots")
+for (let i = 0; i < modules.length; i++) {
+    if (day[i] == "Thu") {
+        if (createdByAccountID[i] == "Admin") {
+            thursday.innerHTML += `
+                <li class="cd-schedule__event" onclick="alert('You are unable to edit this task. Contact administrator for help')">
+                    <a data-start="${startTimes[i]}" data-end="${endTimes[i]}" data-content="${modules[i]} ${classNumbers[i]}" data-event="event-2" href="#0">
+                    <em class="cd-schedule__name">${modules[i]} - ${courseName[i]} <br> ${classNumbers[i]}</em>
+                    <input type="hidden" id="TSID" name="TSID">
+                    </a>
+                </li>
+            `
+        }
+        else {
+            thursday.innerHTML += `
+            <li class="cd-schedule__event" onclick="Edit('${TSID[i]}', '${classNumbers[i]}')">
+                <a data-start="${startTimes[i]}" data-end="${endTimes[i]}" data-content="${modules[i]} ${classNumbers[i]}" data-event="event-1" href="#0">
+                    <em class="cd-schedule__name">${courseName[i]}</em>
+                </a>
+            </li>
+        `
+        }
+    }
+}
+
+let friday = document.getElementById("FridaySlots")
+for (let i = 0; i < modules.length; i++) {
+    if (day[i] == "Fri") {
+        if (createdByAccountID[i] == "Admin") {
+            friday.innerHTML += `
+                <li class="cd-schedule__event" onclick="alert('You are unable to edit this task. Contact administrator for help')">
+                    <a data-start="${startTimes[i]}" data-end="${endTimes[i]}" data-content="${modules[i]} ${classNumbers[i]}" data-event="event-2" href="#0">
+                    <em class="cd-schedule__name">${modules[i]} - ${courseName[i]} <br> ${classNumbers[i]}</em>
+                    </a>
+                </li>
+            `
+        }
+        else {
+            friday.innerHTML += `
+            <li class="cd-schedule__event" onclick="Edit('${TSID[i]}', '${classNumbers[i]}')">
+                <a data-start="${startTimes[i]}" data-end="${endTimes[i]}" data-content="${modules[i]} ${classNumbers[i]}" data-event="event-1" href="#0">
+                    <em class="cd-schedule__name">${courseName[i]}</em>
+                </a>
+            </li>
+        `
+        }
+    }
+}
+
+
+  </script>
   <script>
 
   $(function(){

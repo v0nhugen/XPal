@@ -44,7 +44,7 @@ func allaccount(w http.ResponseWriter, r *http.Request) {
 	db, err := sql.Open("mysql", "user:password@tcp(127.0.0.1:3306)/ETIASG2_Account")
 	if err != nil {
 		db.Close()
-		panic(err.Error())
+		w.WriteHeader(http.StatusInternalServerError)
 	}
 	defer db.Close()
 
@@ -69,7 +69,7 @@ func account(w http.ResponseWriter, r *http.Request) {
 	db, err := sql.Open("mysql", "user:password@tcp(127.0.0.1:3306)/ETIASG2_Account")
 	if err != nil {
 		db.Close()
-		panic(err.Error())
+		w.WriteHeader(http.StatusInternalServerError)
 	}
 	defer db.Close()
 
@@ -93,7 +93,7 @@ func account(w http.ResponseWriter, r *http.Request) {
 			// Insert Into DB (accountValue Will Be Randomly Generated in the Console Application)
 			_, err := db.Exec("INSERT INTO Account (AccountID, FirstName, LastName, Email, Password) values(?, ?, ?, ?, ?)", accountValue, inputAccount.FirstName, inputAccount.LastName, inputAccount.Email, inputAccount.Password)
 			if err != nil {
-				panic(err.Error())
+				w.WriteHeader(http.StatusInternalServerError)
 			}
 
 			// Insert Into Map
@@ -133,7 +133,7 @@ func account(w http.ResponseWriter, r *http.Request) {
 			// Update the DB
 			_, err := db.Exec("UPDATE Account SET FirstName=?, LastName=?, Email=?, Password=? WHERE AccountID=?", inputAccount.FirstName, inputAccount.LastName, inputAccount.Email, inputAccount.Password, accountValue)
 			if err != nil {
-				panic(err.Error())
+				w.WriteHeader(http.StatusInternalServerError)
 			}
 			// Update Map
 			account_list[accountValue] = inputAccount
@@ -144,7 +144,7 @@ func account(w http.ResponseWriter, r *http.Request) {
 		} else if r.Method == "DELETE" {
 			_, err := db.Exec("DELETE FROM Account WHERE AccountID = ?", accountValue)
 			if err != nil {
-				panic(err.Error())
+				w.WriteHeader(http.StatusInternalServerError)
 			}
 
 			// Update Map
@@ -167,7 +167,7 @@ func passwordUpdate(w http.ResponseWriter, r *http.Request) {
 	db, err := sql.Open("mysql", "user:password@tcp(127.0.0.1:3306)/ETIASG2_Account")
 	if err != nil {
 		db.Close()
-		panic(err.Error())
+		w.WriteHeader(http.StatusInternalServerError)
 	}
 	defer db.Close()
 
@@ -187,7 +187,7 @@ func passwordUpdate(w http.ResponseWriter, r *http.Request) {
 		// Update the DB
 		_, err := db.Exec("UPDATE Account SET FirstName=?, LastName=?, Email=?, Password=? WHERE accountID=?", inputAccount.FirstName, inputAccount.LastName, inputAccount.Email, newPass, accountValue)
 		if err != nil {
-			panic(err.Error())
+			w.WriteHeader(http.StatusInternalServerError)
 		}
 		// Update Map
 		account_list[accountValue] = inputAccount
@@ -203,7 +203,6 @@ func RetreiveAccounts(db *sql.DB) {
 	results, err := db.Query("SELECT * FROM Account")
 	if err != nil {
 		db.Close()
-		panic(err.Error())
 	}
 	for results.Next() { // Scan through each Account Record from the DB Query to add to a Account Struct
 		var a Account
@@ -211,7 +210,6 @@ func RetreiveAccounts(db *sql.DB) {
 		err = results.Scan(&accountID, &a.FirstName, &a.LastName, &a.Email, &a.Password)
 		if err != nil {
 			db.Close()
-			panic(err.Error())
 		}
 
 		// Update Account List Map with Accounts
