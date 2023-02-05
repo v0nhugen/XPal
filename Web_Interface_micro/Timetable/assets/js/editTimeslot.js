@@ -107,29 +107,22 @@ let eid = [];
 
 function submitEdits() {
 
-    var classNum = localStorage.getItem("currentClassNumber")
-
+    var classNum = localStorage.getItem("currentClassNumber");
     var modName = document.getElementById("taskName").value;
-    
     var sd = document.getElementById("day")
     var slotDay = sd.options[sd.selectedIndex].value;
-
-    var startTime = document.getElementById("startTime").value + "00";
-
-    var endTime = document.getElementById("endTime").value + "00";
-
+    var startTime = (document.getElementById("startTime").value).slice(0, 2) + ":" + "00" + ":" + "00";
+    var endTime = (document.getElementById("endTime").value).slice(0, 2) + ":" + "00" + ":" + "00";
     var modCode = localStorage.getItem("accountKey");
     var modType = "Student";
     var tcherName = "Student";
     var tcherSal = "Mr.";
     var cbyID = localStorage.getItem("accountKey");
     var tsID = localStorage.getItem("currentTimeslotID");
-
-
-    result = checkIfConflicting(day, startTime, endTime)
+    result = checkIfConflicting(day, startTime, endTime);
 
     if (result == true) {
-      alert("Conflicting Timeslot")
+      alert("This task is conflicting with other timeslots")
     } else if (result == false) {
       var request = new XMLHttpRequest();
       request.open("PUT", "http://localhost:1000/api/v1/timetable/" + tsID, true);
@@ -156,9 +149,11 @@ function submitEdits() {
 
       request.send(payload);
 
-
       updateElecs(classNum, modName);
 
+      alert("Task " + tsID + " has been successfully edited!")
+
+      window.location.href = './viewTimetable.html';
 
     }
 }
@@ -241,23 +236,17 @@ function createNewTask() {
 
     var newTSID = randomizeTSID();
     var classNum = randomizeSMclassNum();
-
     var modName = document.getElementById("taskName").value;
-    
     var sd = document.getElementById("day");
     var slotDay = sd.options[sd.selectedIndex].value;
-
     var startTime = (document.getElementById("startTime").value).slice(0, 2) + ":" + "00" + ":" + "00";
     var endTime = (document.getElementById("endTime").value).slice(0, 2) + ":" + "00" + ":" + "00";
-
     var modCode = localStorage.getItem("accountKey");
     var modType = "Student";
     var tcherName = "Student";
     var tcherSal = "Mr."; 
     var cbyID = localStorage.getItem("accountKey");
-
-    // Create function to check whether it conflicts with current day and timing
-    result = checkIfConflicting(slotDay, startTime, endTime)
+    result = checkIfConflicting(slotDay, startTime, endTime);
 
     if (result == true) {
       alert("Conflicting Timeslot")
@@ -288,6 +277,10 @@ function createNewTask() {
 
       request.send(payload);
       addNewElec(classNum, modCode, modName);
+
+      alert("Task " + tsID + " has been successfully created!")
+
+      window.location.href = './viewTimetable.html';
 
     }
 }
@@ -341,16 +334,20 @@ function checkIfConflicting(day, startTime, endTime) {
 function DeleteTask() {
 
   var request = new XMLHttpRequest();
+  console.log(localStorage.getItem("currentTimeslotID"))
   request.open("DELETE", "http://localhost:1000/api/v1/timetable/" + String(localStorage.getItem("currentTimeslotID")), true);
   request.setRequestHeader("Content-Type", "application/json");
   
   request.onreadystatechange = function() {
-  if (request.readyState === XMLHttpRequest.DONE && request.status === 200) {
-  console.log("Success:", request.responseText);
-  }
+    if (request.readyState === XMLHttpRequest.DONE && request.status === 200) {
+      console.log("Success:", request.responseText);
+    }
   };
   
   request.send();
+
+  alert("Task " + String(localStorage.getItem("currentTimeslotID")) + " has been successfully deleted!");
+  window.location.href = './viewTimetable.html';
 
 }
 

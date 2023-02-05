@@ -134,6 +134,7 @@ func timetableFilter(w http.ResponseWriter, r *http.Request) {
 	}
 	defer db.Close()
 
+	// Get updated data from the database each time this function is called
 	GetTimeSlotDB(db)
 	ts, err := json.Marshal(timeslotList)
 	if err != nil {
@@ -316,6 +317,7 @@ func timetableEdit(w http.ResponseWriter, r *http.Request) {
 				w.WriteHeader(http.StatusInternalServerError)
 			}
 			fmt.Fprintf(w, tsID, "Deleted")
+			delete(timeslotList, tsID)
 
 		} else if r.Method == "POST" {
 
@@ -329,6 +331,9 @@ func timetableEdit(w http.ResponseWriter, r *http.Request) {
 			_, err := db.Exec("UPDATE Timeslot SET module_code=?, slotDay=?, classNumber=?, module_name=?, classTeacherName=?, classTeacherSalutation=?, classStartTime=?, classEndTime=?, createdbyAccountId=?, moduleType=? WHERE ID=?", updatedTS.ModuleCode, updatedTS.SlotDay, updatedTS.ClassNumber, updatedTS.ModuleName,
 				updatedTS.ClassTeacherName, updatedTS.ClassTeacherSalutation, updatedTS.ClassStartTime, updatedTS.ClassEndTime, updatedTS.CreatedByAccountID, updatedTS.ModuleType, tsID)
 
+			delete(timeslotList, tsID)
+			timeslotList[tsID] = updatedTS
+
 			fmt.Fprintf(w, tsID, "Updated")
 
 			if err != nil {
@@ -340,6 +345,13 @@ func timetableEdit(w http.ResponseWriter, r *http.Request) {
 			fmt.Fprintf(w, "Invalid Passenger ID")
 		}
 	} else {
+
+		if r.Method == "Delete" {
+
+			w.WriteHeader(http.StatusNotFound)
+			fmt.Fprintf(w, "Timeslot ID Does Not Exist!")
+
+		}
 
 		if r.Method == "POST" {
 
@@ -360,7 +372,7 @@ func timetableEdit(w http.ResponseWriter, r *http.Request) {
 		} else if r.Method == "PUT" {
 			// error message
 			w.WriteHeader(http.StatusNotFound)
-			fmt.Fprintf(w, "Passenger ID Does Not Exist!")
+			fmt.Fprintf(w, "Timeslot ID Does Not Exist!")
 
 		}
 

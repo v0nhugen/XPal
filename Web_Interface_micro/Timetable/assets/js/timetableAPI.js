@@ -64,13 +64,13 @@ function getAPIinfo(url, mapVar) {
     request.send();
 }
 
-// function Edit(ID, CN) {
+function Edit(ID, CN) {
 
-//     localStorage.setItem("currentTimeslotID", ID)
-//     localStorage.setItem("currentClassNumber", String(CN))
-//     window.location.href = './editTimeslot.html'
+    localStorage.setItem("currentTimeslotID", ID)
+    localStorage.setItem("currentClassNumber", CN)
+    window.location.href = './editTimeslot.html'
     
-// }
+}
 
 // var monday = document.getElementById("MondaySlots")
 // if (monday) {

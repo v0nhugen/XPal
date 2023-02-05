@@ -20,7 +20,7 @@ INSERT INTO Timeslot (ID, module_code, slotDay, classNumber, module_name, classT
 
 # Student Initiated
 INSERT INTO Timeslot (ID, module_code, slotDay, classNumber, module_name, classTeacherName, classTeacherSalutation, classStartTime, classEndTime, createdbyAccountId, moduleType) values("10", "S10202630", "Mon", "SM0001", "Complete Tutorials", "Keane", "Mr.", "18:00:00", "22:00:00", "S10202630", "Student");
-INSERT INTO Timeslot (ID, module_code, slotDay, classNumber, module_name, classTeacherName, classTeacherSalutation, classStartTime, classEndTime, createdbyAccountId, moduleType) values("11", "S10202630", "Thu", "SM0002", "Computer Club EXCO Meeting", "Donut", "Mr.", "17:30:00", "19:30:00", "S98765432", "Student");
+INSERT INTO Timeslot (ID, module_code, slotDay, classNumber, module_name, classTeacherName, classTeacherSalutation, classStartTime, classEndTime, createdbyAccountId, moduleType) values("11", "S98765432", "Thu", "SM0002", "Computer Club EXCO Meeting", "Donut", "Mr.", "17:30:00", "19:30:00", "S98765432", "Student");
 
 
 #===============================[Creating Rows for ElectivesTaken]===============================#

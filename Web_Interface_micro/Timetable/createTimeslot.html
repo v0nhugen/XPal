@@ -83,61 +83,80 @@ input[type=submit]:hover {
 <body>
 
   <div id="nav-placeholder"></div>
-
+  <br>
+  <br>
+  <div class="d-flex justify-content-center">
     <button type="button" onclick="clearTSID()" class="btn btn-info">Back</button>
+  </div>
+  <br>
+  <br>
+    <div class="container">
+      <div id="header">
+        <h5 class="row justify-content-center">A personalized task for you to timeblock your week for better productivity!</h5>
+      <div id="modCode"></div>
 
-<div id="header">
-  <h2>Create Timeslot</h2>
-</div>
-<p>Resize the browser window to see the effect. When the screen is less than 600px wide, make the two columns stack on top of each other instead of next to each other.</p>
-.
-<div class="container">
-  
-    <div class="row">
-      <div class="col-25">
-        <label for="taskName">Name of Task</label>
-      </div>
-      <div class="col-75">
-        <input type="text" id="taskName" name="" placeholder="">
-      </div>
+        <div class="row justify-content-center">
+            <div class="col-md-10">
+                <div class="card mt-5">
+                    <div class="card-body">
+                        <h2 class="text-center">📅 Create Timeslot</h2>
+                        <hr class="mb-4">
+                        <form onsubmit="return createForm()">
+                            <div class="row justify-content-center">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="txtLoginID">Name of Task:</label>
+                                        <input type="text" id="taskName" name="" placeholder="Doing Homework..." class="form-control rounded-pill" type="text" placeholder="UserID" name="txtLoginID" id="txtLoginID" required />
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row justify-content-center">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="txtFirstName">Select Day: </label>
+                                        <select id="day" name="day">
+                                          <option value="Mon">Monday</option>
+                                          <option value="Tue">Tuesday</option>
+                                          <option value="Wed">Wednesday</option>
+                                          <option value="Thu">Thursday</option>
+                                          <option value="Fri">Friday</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row justify-content-center">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="startTime">Start Time:</label>
+                                        <input type="text" id="startTime" name="" placeholder="Format: (0000)">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row justify-content-center">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="end Time">End Time:</label>
+                                        <input type="text" id="endTime" name="" placeholder="Format: (0000)">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row d-flex justify-content-center">
+                              <div onclick="createNewTask()">
+                                <input type="button" class="btn btn-success" value="Create">
+                              </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                <div class="row justify-content-center">
+                    <span class="mt-4 text-success" id="message"></span>
+                </div>
+            </div>
+        </div>
     </div>
-    <div class="row">
-      <div class="col-25">
-        <label for="day">Day</label>
-      </div>
-      <div class="col-75">
-        <select id="day" name="day">
-          <option value="Mon">Monday</option>
-          <option value="Tue">Tuesday</option>
-          <option value="Wed">Wednesday</option>
-          <option value="Thu">Thursday</option>
-          <option value="Fri">Friday</option>
-        </select>
-      </div>
-    </div>
-    <div class="row">
-      <div class="col-25">
-        <label for="startTime">Start Time (Format: 0000)</label>
-      </div>
-      <div class="col-75">
-        <input type="text" id="startTime" name="" placeholder="">
-      </div>
-    </div>
-    <div class="row">
-      <div class="col-25">
-        <label for="endTime">End Time (Format: 0000)</label>
-      </div>
-      <div class="col-75">
-        <input type="text" id="endTime" name="" placeholder="">
-      </div>
-    </div>
-    <div class="row">
-      <div onclick="createNewTask()">
-        <input type="submit" value="Create">
-      </div>
-    </div>
-    <div id="modCode"></div>
-</div>
 
 </body>
 </html>

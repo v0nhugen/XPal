@@ -53,6 +53,14 @@ input[type=submit]:hover {
   background-color: #45a049;
 }
 
+.header {
+  padding: 30px;
+  text-align: center;
+  background: rgb(37, 37, 242);
+  color: white;
+  font-size: 15px;
+}
+
 
   </style>
 </head>
@@ -60,8 +68,18 @@ input[type=submit]:hover {
 
   <div id="nav-placeholder"></div>
 
+    <div class="header">
+        <img src="../src/images/timetable.png" class="rounded-square mb-3 mx-auto" width="120" alt="Academics">
+        <h1>Timetable</h1>
+        <p>Don't be late for class!</p>
+    </div>
+
+  <br>
+  <br>
   <div onclick="window.location.href = './createTimeslot.html'">
-    <input type="submit" value="Create Task">
+    <div class="row justify-content-center">
+      <input type="button" class="btn btn-success"  value="Create Task">
+    </div>
   </div>
 
   <br>
@@ -181,9 +199,9 @@ for (let i = 0; i < modules.length; i++) {
     if (day[i] == "Mon") {
         if (createdByAccountID[i] == "Admin") {
         monday.innerHTML += `
-            <li class="cd-schedule__event">
+            <li class="cd-schedule__event" onclick="alert('You are unable to edit this task. Contact administrator for help')">
                 <a data-start="${startTimes[i]}" data-end="${endTimes[i]}" data-content="${modules[i]} ${classNumbers[i]}" data-event="event-2" href="#0">
-                    <em class="cd-schedule__name">${modules[i]} - ${courseName[i]} ${classNumbers[i]} ${day[i]}</em>
+                    <em class="cd-schedule__name">${modules[i]} - ${courseName[i]} <br> ${classNumbers[i]}</em>
                 </a>
             </li>
         `;
@@ -192,7 +210,7 @@ for (let i = 0; i < modules.length; i++) {
         monday.innerHTML += `
             <li class="cd-schedule__event" onclick="Edit('${TSID[i]}', '${classNumbers[i]}')">
                 <a data-start="${startTimes[i]}" data-end="${endTimes[i]}" data-content="${modules[i]} ${classNumbers[i]}" data-event="event-1" href="#0">
-                    <em class="cd-schedule__name">${modules[i]} - ${courseName[i]} ${classNumbers[i]} ${day[i]}</em>
+                    <em class="cd-schedule__name">${courseName[i]}</em>
                 </a>
             </li>
         `;
@@ -205,18 +223,18 @@ for (let i = 0; i < modules.length; i++) {
     if (day[i] == "Tue") {
         if (createdByAccountID[i] == "Admin") {
             tuesday.innerHTML += `
-                <li class="cd-schedule__event">
+                <li class="cd-schedule__event" onclick="alert('You are unable to edit this task. Contact administrator for help')">
                     <a data-start="${startTimes[i]}" data-end="${endTimes[i]}" data-content="${modules[i]} ${classNumbers[i]}" data-event="event-2" href="#0">
-                    <em class="cd-schedule__name">${modules[i]} - ${courseName[i]} ${classNumbers[i]} ${day[i]}</em>
+                    <em class="cd-schedule__name">${modules[i]} - ${courseName[i]} <br> ${classNumbers[i]}</em>
                     </a>
                 </li>
             `
         }
         else {
             tuesday.innerHTML += `
-            <li class="cd-schedule__event" onclick="Edit(${TSID[i]}, ${classNumbers[i]})">
+            <li class="cd-schedule__event" onclick="Edit('${TSID[i]}', '${classNumbers[i]}')">
                 <a data-start="${startTimes[i]}" data-end="${endTimes[i]}" data-content="${modules[i]} ${classNumbers[i]}" data-event="event-1" href="#0">
-                    <em class="cd-schedule__name">${modules[i]} - ${courseName[i]} ${classNumbers[i]} ${day[i]}</em>
+                    <em class="cd-schedule__name">${courseName[i]}</em>
                 </a>
             </li>
         `
@@ -229,18 +247,18 @@ for (let i = 0; i < modules.length; i++) {
     if (day[i] == "Wed") {
         if (createdByAccountID[i] == "Admin") {
             wednesday.innerHTML += `
-                <li class="cd-schedule__event">
+                <li class="cd-schedule__event" onclick="alert('You are unable to edit this task. Contact administrator for help')">
                     <a data-start="${startTimes[i]}" data-end="${endTimes[i]}" data-content="${modules[i]} ${classNumbers[i]}" data-event="event-2" href="#0">
-                    <em class="cd-schedule__name">${modules[i]} - ${courseName[i]} ${classNumbers[i]} ${day[i]}</em>
+                    <em class="cd-schedule__name">${modules[i]} - ${courseName[i]} <br> ${classNumbers[i]}</em>
                     </a>
                 </li>
             `
         }
         else {
             wednesday.innerHTML += `
-            <li class="cd-schedule__event" onclick="Edit(${TSID[i]}, ${classNumbers[i]})">
+            <li class="cd-schedule__event" onclick="Edit('${TSID[i]}', '${classNumbers[i]}')">
                 <a data-start="${startTimes[i]}" data-end="${endTimes[i]}" data-content="${modules[i]} ${classNumbers[i]}" data-event="event-1" href="#0">
-                    <em class="cd-schedule__name">${modules[i]} - ${courseName[i]} ${classNumbers[i]} ${day[i]}</em>
+                    <em class="cd-schedule__name">${courseName[i]}</em>
                 </a>
             </li>
         `
@@ -253,9 +271,9 @@ for (let i = 0; i < modules.length; i++) {
     if (day[i] == "Thu") {
         if (createdByAccountID[i] == "Admin") {
             thursday.innerHTML += `
-                <li class="cd-schedule__event">
+                <li class="cd-schedule__event" onclick="alert('You are unable to edit this task. Contact administrator for help')">
                     <a data-start="${startTimes[i]}" data-end="${endTimes[i]}" data-content="${modules[i]} ${classNumbers[i]}" data-event="event-2" href="#0">
-                    <em class="cd-schedule__name">${modules[i]} - ${courseName[i]} ${classNumbers[i]} ${day[i]}</em>
+                    <em class="cd-schedule__name">${modules[i]} - ${courseName[i]} <br> ${classNumbers[i]}</em>
                     <input type="hidden" id="TSID" name="TSID">
                     </a>
                 </li>
@@ -263,9 +281,9 @@ for (let i = 0; i < modules.length; i++) {
         }
         else {
             thursday.innerHTML += `
-            <li class="cd-schedule__event" onclick="Edit(${TSID[i]}, ${classNumbers[i]})">
+            <li class="cd-schedule__event" onclick="Edit('${TSID[i]}', '${classNumbers[i]}')">
                 <a data-start="${startTimes[i]}" data-end="${endTimes[i]}" data-content="${modules[i]} ${classNumbers[i]}" data-event="event-1" href="#0">
-                    <em class="cd-schedule__name">${modules[i]} - ${courseName[i]} ${classNumbers[i]} ${day[i]}</em>
+                    <em class="cd-schedule__name">${courseName[i]}</em>
                 </a>
             </li>
         `
@@ -278,18 +296,18 @@ for (let i = 0; i < modules.length; i++) {
     if (day[i] == "Fri") {
         if (createdByAccountID[i] == "Admin") {
             friday.innerHTML += `
-                <li class="cd-schedule__event">
+                <li class="cd-schedule__event" onclick="alert('You are unable to edit this task. Contact administrator for help')">
                     <a data-start="${startTimes[i]}" data-end="${endTimes[i]}" data-content="${modules[i]} ${classNumbers[i]}" data-event="event-2" href="#0">
-                    <em class="cd-schedule__name">${modules[i]} - ${courseName[i]} ${classNumbers[i]} ${day[i]}</em>
+                    <em class="cd-schedule__name">${modules[i]} - ${courseName[i]} <br> ${classNumbers[i]}</em>
                     </a>
                 </li>
             `
         }
         else {
             friday.innerHTML += `
-            <li class="cd-schedule__event" onclick="Edit(${TSID[i]}, ${classNumbers[i]})">
+            <li class="cd-schedule__event" onclick="Edit('${TSID[i]}', '${classNumbers[i]}')">
                 <a data-start="${startTimes[i]}" data-end="${endTimes[i]}" data-content="${modules[i]} ${classNumbers[i]}" data-event="event-1" href="#0">
-                    <em class="cd-schedule__name">${modules[i]} - ${courseName[i]} ${classNumbers[i]} ${day[i]}</em>
+                    <em class="cd-schedule__name">${courseName[i]}</em>
                 </a>
             </li>
         `
