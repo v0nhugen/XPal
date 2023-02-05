@@ -29,6 +29,15 @@
       <div id="nav-placeholder"></div>
       <div class="container" id="order">
         <div class="row justify-content-center">
+          <div class="col-md-3 mt-5">
+            <button
+              class="btn btn-dark"
+              id="toggleBtn"
+              onclick="javascript:switchToAdminMode(this)"
+            >
+              Switch to Admin Mode
+            </button>
+          </div>
           <div class="col-md-6 mt-5" id="searchForm">
             <div class="input-group mb-3">
               <div class="input-group-prepend">
@@ -42,36 +51,189 @@
                 class="custom-select"
                 onchange="javascript:generateOrderList(this)"
                 id="merchantSelectList"
-              >
-                
-              </select>
+              ></select>
             </div>
             <div>
-                <input
-                  id="searchBox" class="form-control mb-3" placeholder="What Are You Craving?"/>
-                <button class="btn btn-primary" id="searchBtn" type="submit" onclick="javascript:loadAllMerchants()">
-                  Search
-                </button>
+              <input
+                id="searchBox"
+                class="form-control mb-3"
+                placeholder="What Are You Craving?"
+              />
+              <button
+                class="btn btn-primary"
+                id="searchBtn"
+                type="submit"
+                onclick="javascript:loadAllMerchants()"
+              >
+                Search
+              </button>
+            </div>
+          </div>
+          <div class="col-md-3 mt-5" style="display: none" id="newMerchantBtn">
+            <button
+              class="btn btn-warning"
+              data-toggle="modal"
+              data-target="#newMerchantModal"
+            >
+              Add New Merchant
+            </button>
+
+            <!-- Modal for New Merchant Listing -->
+            <div
+              class="modal fade"
+              id="newMerchantModal"
+              tabindex="-1"
+              role="dialog"
+              aria-labelledby="exampleModalLabel"
+              aria-hidden="true"
+            >
+              <div class="modal-dialog" role="document">
+                <div class="modal-content">
+                  <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel">
+                      New Merchant Form
+                    </h5>
+                    <button
+                      type="button"
+                      class="close"
+                      data-dismiss="modal"
+                      aria-label="Close"
+                    >
+                      <span aria-hidden="true">&times;</span>
+                    </button>
+                  </div>
+                  <div class="modal-body">
+                    <form>
+                      <div class="form-group">
+                        <label for="merchantNameInput">Merchant Name</label>
+                        <input
+                          type="text"
+                          class="form-control"
+                          id="merchantNameInput"
+                          placeholder="e.g. Western Stall"
+                        />
+                      </div>
+                      <div class="form-group">
+                        <label>Halal Status</label>
+                        <div class="custom-control custom-radio">
+                          <input
+                            type="radio"
+                            id="customRadio1"
+                            name="customRadio"
+                            class="custom-control-input"
+                          />
+                          <label
+                            class="custom-control-label"
+                            id="halalInput"
+                            for="customRadio1"
+                            >Halal</label
+                          >
+                        </div>
+                        <div class="custom-control custom-radio">
+                          <input
+                            type="radio"
+                            id="customRadio2"
+                            name="customRadio"
+                            class="custom-control-input"
+                          />
+                          <label
+                            class="custom-control-label"
+                            id="nonHalalInput"
+                            for="customRadio2"
+                            >Non-Halal</label
+                          >
+                        </div>
+                      </div>
+                      <div class="form-group">
+                        <label for="merchantLocationInput"
+                          >Merchant Location</label
+                        >
+                        <select
+                          class="custom-select"
+                          id="merchantLocationInput"
+                        >
+                          <option selected></option>
+                          <option value="Food Club">Food Club</option>
+                          <option value="Makan Place">Makan Place</option>
+                          <option value="Munch">Munch</option>
+                        </select>
+                      </div>
+                      <div class="form-group">
+                        <label for="merchantCuisineInput"
+                          >Merchant Cuisine</label
+                        >
+                        <select
+                          class="custom-select"
+                          onchange="javascript:(this.value=='Others')?document.getElementById('merchantCuisineInputOthers').disabled=false:document.getElementById('merchantCuisineInputOthers').disabled=true"
+                          id="merchantCuisineInput"
+                        >
+                          <option selected value="NA">NA</option>
+                          <option value="Asian">Asian</option>
+                          <option value="Chinese">Chinese</option>
+                          <option value="Desserts">Desserts</option>
+                          <option value="Western">Western</option>
+                          <option value="Others">Others</option>
+                        </select>
+                        <input
+                          type="text"
+                          class="form-control mt-4"
+                          id="merchantCuisineInputOthers"
+                          placeholder="If others, please specify"
+                          disabled
+                        />
+                      </div>
+                    </form>
+                  </div>
+                  <div class="modal-footer">
+                    <button
+                      type="button"
+                      class="btn btn-danger"
+                      data-dismiss="modal"
+                    >
+                      Cancel Entry
+                    </button>
+
+                    <button
+                      type="button"
+                      class="btn btn-success"
+                      onclick="addNewMerchant()"
+                    >
+                      Add Merchant
+                    </button>
+                  </div>
+                </div>
               </div>
+            </div>
+            <!--  -->
           </div>
         </div>
         <div class="row justify-content-center p-3" id="merchantBanner">
           <div class="col-md-12">
-            <div class="alert alert-danger d-none" id ="no-order-banner">
-
-            </div>
-            <div id = "orderListAccordion">
-                
-                
-            </div>
-            <div id = "merchantListCards">
+            <div class="alert alert-danger d-none" id="no-order-banner"></div>
+            <div id="orderListAccordion"></div>
+            <div id="merchantListCards">
               <ul id="merchantList"></ul>
             </div>
-            
+          </div>
+        </div>
+        <div class="row justify-content-around">
+          <div style="display: none" class="col-md-3" id="addNewItemLink">
+            <button
+              class="btn btn-info font-weight-bold"
+              onclick="javascript:addNewItem()">
+              Add New Item +
+            </button>
+          </div>
+          <div style="display: none" class="col-md-3" id="uploadItemLink">
+            <button
+              class="btn btn-success font-weight-bold"
+              onclick="javascript:uploadItemEntry()" disabled>
+              Upload Item Entry
+            </button>
           </div>
         </div>
       </div>
-      
+
       <script src="order.js"></script>
     </body>
   </html>

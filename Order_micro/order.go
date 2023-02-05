@@ -55,7 +55,7 @@ func main() {
 	router.HandleFunc("/order/merchant", manageMerchant).Methods("GET", "POST", http.MethodOptions)
 	router.HandleFunc("/order/merchant/menu", manageMenuItems).Methods("GET", "POST", "PUT", http.MethodOptions)
 	router.HandleFunc("/order/info", manageOrder).Methods("GET", "POST", "PUT", http.MethodOptions)
-	router.HandleFunc("/order/status", manageOrderStatus).Methods("GET", "PUT",http.MethodOptions)
+	router.HandleFunc("/order/status", manageOrderStatus).Methods("GET", "PUT", http.MethodOptions)
 	router.HandleFunc("/order/history/{studentId}", getOrderHistory).Methods("GET", http.MethodOptions)
 	fmt.Println("Ordering Microservice listening on port 5884..")
 	log.Fatal(http.ListenAndServe(":5884", router))
@@ -226,7 +226,7 @@ func manageOrder(w http.ResponseWriter, r *http.Request) {
 				output, _ := json.Marshal(resBody)
 				w.WriteHeader(http.StatusCreated)
 				fmt.Fprintf(w, "%v", bytes.NewBuffer(output))
-			}else{
+			} else {
 				w.WriteHeader(http.StatusInternalServerError)
 			}
 			defer order_db.Close()
@@ -248,7 +248,7 @@ func manageOrder(w http.ResponseWriter, r *http.Request) {
 			}
 			defer order_db.Close()
 		}
-	} else if r.Method == http.MethodPut||r.Method == http.MethodOptions {
+	} else if r.Method == http.MethodPut || r.Method == http.MethodOptions {
 		orderID, _ := strconv.Atoi(queryString.Get("orderId"))
 
 		orderStatusId, _ := strconv.Atoi(queryString.Get("orderStatus"))
@@ -289,7 +289,7 @@ func manageOrderStatus(w http.ResponseWriter, r *http.Request) {
 
 			if updateSuccessful := updateOrderStatus(*order_db, orderID, merchantID, orderStatus_List[orderStatusId]); updateSuccessful && orderStatusId < 3 { //check orderStatusId index within range of recognised status in array
 				w.WriteHeader(http.StatusNoContent)
-				
+
 				output, _ := json.Marshal(map[string]string{"Order Status": orderStatus_List[orderStatusId]})
 				fmt.Fprintf(w, "%v", bytes.NewBuffer(output))
 
@@ -322,7 +322,7 @@ func getOrderHistory(w http.ResponseWriter, r *http.Request) {
 
 		if order_db, err := sql.Open("mysql", "user:password@tcp(127.0.0.1:3306)/order_db"); err == nil {
 
-			if orderList := getOrderInfo(*order_db,"" , studentId, "HISTORY_FOR_STUDENT"); len(orderList) > 0 {
+			if orderList := getOrderInfo(*order_db, "", studentId, "HISTORY_FOR_STUDENT"); len(orderList) > 0 {
 				resBody, _ := json.Marshal(map[string][]Order{"Order History": orderList})
 				w.WriteHeader(http.StatusOK)
 				fmt.Fprintf(w, "%v", bytes.NewBuffer(resBody))
@@ -524,8 +524,8 @@ func getOrderInfo(order_db sql.DB, merchantName string, studentID string, search
 		query        string
 	)
 	if strings.Contains(searchType, "LATEST_FOR_MERCHANT") {
-		query = fmt.Sprintf("SELECT o.OrderID,o.OrderStatus,o.OrderTime, o.TotalAmount,o.StudentId, o.MerchantID,m.ItemDescription,oi.Quantity,oi.ItemAmount,oi.UpsizeOption FROM Orders o INNER JOIN OrderItem oi ON o.OrderID=oi.OrderID INNER JOIN MenuItem m ON oi.ItemID=m.ItemID WHERE UPPER(o.OrderStatus) IN ('CONFIRMED','PREPARING') AND o.MerchantID = (SELECT MerchantID FROM Merchant WHERE UPPER(MerchantName) LIKE '%v') ORDER BY o.OrderTime ASC", "%" +strings.ToUpper(merchantName)+"%")
-		
+		query = fmt.Sprintf("SELECT o.OrderID,o.OrderStatus,o.OrderTime, o.TotalAmount,o.StudentId, o.MerchantID,m.ItemDescription,oi.Quantity,oi.ItemAmount,oi.UpsizeOption FROM Orders o INNER JOIN OrderItem oi ON o.OrderID=oi.OrderID INNER JOIN MenuItem m ON oi.ItemID=m.ItemID WHERE UPPER(o.OrderStatus) IN ('CONFIRMED','PREPARING') AND o.MerchantID = (SELECT MerchantID FROM Merchant WHERE UPPER(MerchantName) LIKE '%v') ORDER BY o.OrderTime ASC", "%"+strings.ToUpper(merchantName)+"%")
+
 	} else if strings.Contains(searchType, "HISTORY_FOR_STUDENT") {
 		query = fmt.Sprintf("SELECT o.OrderID,o.OrderStatus,o.OrderTime, o.TotalAmount,o.StudentId, mr.MerchantName, m.ItemDescription,oi.Quantity,oi.ItemAmount,oi.UpsizeOption FROM Orders o INNER JOIN OrderItem oi ON o.OrderID=oi.OrderID INNER JOIN MenuItem m ON oi.ItemID=m.ItemID INNER JOIN Merchant mr ON mr.MerchantID = o.MerchantID WHERE UPPER(StudentId) LIKE '%v' ORDER BY o.OrderTime DESC", "%"+strings.ToUpper(studentID)+"%")
 	}
