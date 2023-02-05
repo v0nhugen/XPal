@@ -45,15 +45,21 @@ type GPA struct {
 func main() {
 	router := mux.NewRouter()
 	fmt.Println("Listening at port 5460")
+<<<<<<< HEAD
 	router.HandleFunc("/test", test).Methods("GET", http.MethodOptions)
+=======
+>>>>>>> e720a93b36d21dd3163e68a2226c4e3771d7a620
 	router.HandleFunc("/api/v1/Modules", moduleFunc).Methods("GET")
 	router.HandleFunc("/api/v1/Results/{accountID}", resultsFunc).Methods("GET", "PUT", "OPTIONS")
 	router.HandleFunc("/api/v1/GPA/{accountID}", gpaFunc).Methods("GET")
 	log.Fatal(http.ListenAndServe(":5460", router)) // MUST EDIT
+<<<<<<< HEAD
 }
 
 func test(w http.ResponseWriter, r *http.Request){
 	fmt.Fprintf(w,"%v",bytes.NewBufferString("Hello testing!"))
+=======
+>>>>>>> e720a93b36d21dd3163e68a2226c4e3771d7a620
 }
 
 func moduleFunc(w http.ResponseWriter, r *http.Request) {
