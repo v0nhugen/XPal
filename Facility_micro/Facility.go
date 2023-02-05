@@ -1,6 +1,7 @@
 package main
 
 import (
+	"bytes"
 	"database/sql"
 	"encoding/json"
 	"fmt"
@@ -53,6 +54,8 @@ func main() {
 	// Create new router for handling HTTP requests
 	router := mux.NewRouter()
 
+	router.HandleFunc("/test", test).Methods("GET", http.MethodOptions)
+	
 	// Handle request to view all facilities and to perform CRUD operations on a specific facility
 	router.HandleFunc("/facility", viewfacility).Methods("GET")
 	router.HandleFunc("/facility/{facilityid}", facility).Methods("POST", "PUT", "DELETE", "OPTIONS")
@@ -71,7 +74,9 @@ func main() {
 	fmt.Println("Listening at port 5000")
 	log.Fatal(http.ListenAndServe(":5000", router))
 }
-
+func test(w http.ResponseWriter, r *http.Request){
+	fmt.Fprintf(w,"%v",bytes.NewBufferString("Hello testing!"))
+}
 // refresh button, updates all bookings to completed and updates the respective capacity of facility
 func updateBookingValidity(w http.ResponseWriter, r *http.Request) {
 	db, err := sql.Open("mysql", "user:password@tcp(127.0.0.1:3306)/facility_db")

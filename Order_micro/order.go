@@ -52,15 +52,18 @@ var orderStatus_List = [...]string{"CONFIRMED", "PREPARING", "READY FOR COLLECTI
 
 func main() {
 	router := mux.NewRouter()
+	router.HandleFunc("/test", test).Methods("GET", http.MethodOptions)
 	router.HandleFunc("/order/merchant", manageMerchant).Methods("GET", "POST", http.MethodOptions)
 	router.HandleFunc("/order/merchant/menu", manageMenuItems).Methods("GET", "POST", "PUT", http.MethodOptions)
 	router.HandleFunc("/order/info", manageOrder).Methods("GET", "POST", "PUT", http.MethodOptions)
 	router.HandleFunc("/order/status", manageOrderStatus).Methods("GET", "PUT", http.MethodOptions)
 	router.HandleFunc("/order/history/{studentId}", getOrderHistory).Methods("GET", http.MethodOptions)
-	fmt.Println("Ordering Microservice listening on port 5884..")
+	fmt.Println("Ordering Microservice listening on port 5884...")
 	log.Fatal(http.ListenAndServe(":5884", router))
 }
-
+func test(w http.ResponseWriter, r *http.Request){
+	fmt.Fprintf(w,"%v",bytes.NewBufferString("Hello testing!"))
+}
 // API callback functions
 // Administrative features
 

@@ -1,23 +1,26 @@
 FROM golang:1.19-alpine
-
 WORKDIR /app
 
-
 COPY go.mod ./
+
 COPY go.sum ./
 
-RUN go get github.com/go-sql-driver/mysql
+COPY ./ /app/
+RUN go get github.com/go-sql-driver/mysql 
 RUN go get github.com/gorilla/mux
+
 RUN go mod download
 RUN go mod tidy
-
 
 COPY *.go ./
 
 
-RUN go build -o /xpal-order-micro
+RUN go build -o /xpal-account-micro
 
-EXPOSE 5884
 
-CMD [ "/xpal-order-micro" ]
+EXPOSE 3042
+
+CMD [ "/xpal-account-micro" ]
+
+
 

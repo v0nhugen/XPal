@@ -1,6 +1,7 @@
 package main
 
 import (
+	"bytes"
 	"database/sql"
 	"encoding/json"
 	"fmt"
@@ -26,6 +27,9 @@ var (
 
 func main() {
 	router := mux.NewRouter()
+
+	router.HandleFunc("/test", test).Methods("GET", http.MethodOptions)
+
 	// View Map of Accounts, function returns map of all Accounts.
 	router.HandleFunc("/api/v1/account", allaccount)
 
@@ -36,6 +40,9 @@ func main() {
 
 	fmt.Println("Listening at port 3042")
 	log.Fatal(http.ListenAndServe(":3042", router)) //Port 3042 will be used for the Account API
+}
+func test(w http.ResponseWriter, r *http.Request){
+	fmt.Fprintf(w,"%v",bytes.NewBufferString("Hello testing!"))
 }
 
 // Used in "/api/v1/account"
