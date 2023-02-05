@@ -384,20 +384,14 @@ After that, with those considerations in mind, the team came together to set our
     
   -**/api/v1/Results/{accountID} (GET, PUT, OPTIONS)**
   
-    
     - calls the *resultsFunc* function to return the list of student modules taken specifically to the accountID that is entered. Whereas for the admin,  returns a list of taken modules from all students in the TakenModule Table, and enables the admin to update the specified grade field for field for the TakenModule object for a student.
     - path parameters: accountID 
     
   -**/api/v1/GPA/{accountID} (GET)**
   
-     - calls the *gpaFunc* function to return a list of GPAs based on the student login (Admin has not rights / functions here) Calculations are done in backend.
+     - calls the *gpaFunc* function to return a list of GPAs based on the student login (Admin has not rights / functions here)
+     - Calculations are done in backend using *updatingGPARecords* function
      - path parameters: accountID
-
-
-    - Old Description 
-    - (When Logged as Student) GET: Returns list of modules taken specific to the accountID entered in TakenModule Table
-    -  (When Logged as Admin) GET: Returns whole list of Taken Modules from ALL STUDENTS in TakenModule Table
-    -  (When logged as Admin) PUT: Updates a specified TakenModule object from a student. Only Grade field is to be updated!
 
  ### Status Codes: 
  
