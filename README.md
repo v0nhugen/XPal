@@ -255,35 +255,35 @@ After that, with those considerations in mind, the team came together to set our
    ### Endpoints:
    -**/api/v1/timetable (GET)**
     
-     - calls the *timetableFilter* function to 
+     - Calls the *timetableFilter* function to retrieve all timeslots from the timetable database
      
    -**/api/v1/timetable/class/{classNum} (GET)**
    
-      - calls the *timetableClassNum* function to 
+      - calls the *timetableClassNum* function to retrieve the timeslots by a specific class number from the timetable database
       - path parameters: classNum
       
    -**/api/v1/timetable/module/{moduleCode} (GET)**
    
-      - calls the *timetableModCode* function to 
+      - calls the *timetableModCode* function to retrieve the timeslots by a specific module code from the timetable database
       - path parameters: moduleCode
       
    -**/api/v1/timetable/{timeslotID} (GET, POST, PUT, DELETE, OPTIONS)**
    
-      - calls the *timetableEdit* function to 
+      - calls the *timetableEdit* function that either edits, creates or deletes a specific timeslot. For editing and deleting, the timselotID is needed and must exist within the rows. For creating, the timeslotID is needed and must not exist within the current rows. 
       - path parameters: timeslotID
       
    -**/api/v1/electives (GET)**
    
-      - calls the *electivesFilter* function to
+      - calls the *electivesFilter* function to retrieve all modules from the timetable database
       
    -**/api/v1/electives/student/{userID} (GET)**
    
-      - calls the *electivesuserID* function to 
+      - calls the *electivesuserID* function to retrieve the modules by a specific user ID from the timetable database
       - path parameters: userID
       
    -**/api/v1/electives/{ID} (GET, POST, PUT, DELETE, OPTIONS)**
    
-      - calls the *electivesEdit* function to
+      - calls the *electivesEdit* function that either edits, creates or deletes a specific module. For editing and deleting, the ID is needed and must exist within the rows. For creating, the ID is needed and must not exist within the current rows. 
       - path parameters: ID
 
    ### Status Codes: 
