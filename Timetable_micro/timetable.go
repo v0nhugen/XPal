@@ -268,7 +268,7 @@ func timetableEdit(w http.ResponseWriter, r *http.Request) {
 		if _, exists := timeslotList[tsID]; exists {
 			if r.Method == "DELETE" {
 
-				_, err := db.Exec("DELETE FROM Timeslot WHERE ID=?", tsID)
+				_, err := db.Exec("USE timetable_db; DELETE FROM Timeslot WHERE ID=?", tsID)
 				if err != nil {
 					w.WriteHeader(http.StatusInternalServerError)
 				}
@@ -284,7 +284,7 @@ func timetableEdit(w http.ResponseWriter, r *http.Request) {
 				reqBody, _ := ioutil.ReadAll(r.Body)
 				json.Unmarshal(reqBody, &updatedTS)
 
-				_, err := db.Exec("UPDATE Timeslot SET module_code=?, slotDay=?, classNumber=?, module_name=?, classTeacherName=?, classTeacherSalutation=?, classStartTime=?, classEndTime=?, createdbyAccountId=?, moduleType=? WHERE ID=?", updatedTS.ModuleCode, updatedTS.SlotDay, updatedTS.ClassNumber, updatedTS.ModuleName,
+				_, err := db.Exec("USE timetable_db; UPDATE Timeslot SET module_code=?, slotDay=?, classNumber=?, module_name=?, classTeacherName=?, classTeacherSalutation=?, classStartTime=?, classEndTime=?, createdbyAccountId=?, moduleType=? WHERE ID=?", updatedTS.ModuleCode, updatedTS.SlotDay, updatedTS.ClassNumber, updatedTS.ModuleName,
 					updatedTS.ClassTeacherName, updatedTS.ClassTeacherSalutation, updatedTS.ClassStartTime, updatedTS.ClassEndTime, updatedTS.CreatedByAccountID, updatedTS.ModuleType, tsID)
 
 				delete(timeslotList, tsID)
@@ -316,7 +316,7 @@ func timetableEdit(w http.ResponseWriter, r *http.Request) {
 				newTS := Timeslot{}
 				reqBody, _ := ioutil.ReadAll(r.Body)
 				json.Unmarshal(reqBody, &newTS)
-				_, err := db.Exec("INSERT INTO Timeslot (ID, module_code, slotDay, classNumber, classTeacherName, classTeacherSalutation, classStartTime, classEndTime, createdbyAccountId, moduleType) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);", newTSID, newTS.ModuleCode, newTS.SlotDay, newTS.ClassNumber, newTS.ModuleName,
+				_, err := db.Exec("USE timetable_db; INSERT INTO Timeslot (ID, module_code, slotDay, classNumber, classTeacherName, classTeacherSalutation, classStartTime, classEndTime, createdbyAccountId, moduleType) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);", newTSID, newTS.ModuleCode, newTS.SlotDay, newTS.ClassNumber, newTS.ModuleName,
 					newTS.ClassTeacherName, newTS.ClassTeacherSalutation, newTS.ClassStartTime, newTS.ClassEndTime, newTS.CreatedByAccountID, newTS.ModuleType, newTSID)
 				if err != nil {
 					w.WriteHeader(http.StatusInternalServerError)
@@ -364,7 +364,7 @@ func electivesEdit(w http.ResponseWriter, r *http.Request) {
 
 				fmt.Printf(ID)
 
-				_, err := db.Exec("DELETE FROM ModulesTaken WHERE ID=?", ID)
+				_, err := db.Exec("USE timetable_db; DELETE FROM ModulesTaken WHERE ID=?", ID)
 				if err != nil {
 					w.WriteHeader(http.StatusInternalServerError)
 				}
@@ -379,7 +379,7 @@ func electivesEdit(w http.ResponseWriter, r *http.Request) {
 				reqBody, _ := ioutil.ReadAll(r.Body)
 				json.Unmarshal(reqBody, &updatedMod)
 
-				_, err := db.Exec("UPDATE ModulesTaken SET accountID=?, module_code=?, module_name=?, classNumber=? WHERE ID=?", updatedMod.AccountID,
+				_, err := db.Exec("USE timetable_db; UPDATE ModulesTaken SET accountID=?, module_code=?, module_name=?, classNumber=? WHERE ID=?", updatedMod.AccountID,
 					updatedMod.ModuleCode, updatedMod.ModuleName, updatedMod.ClassNumber, ID)
 
 				fmt.Fprintf(w, ID, "Updated")
@@ -401,7 +401,7 @@ func electivesEdit(w http.ResponseWriter, r *http.Request) {
 				newMod := Modules{}
 				reqBody, _ := ioutil.ReadAll(r.Body)
 				json.Unmarshal(reqBody, &newMod)
-				_, err := db.Exec("INSERT INTO Timeslot (ID, accountID, module_code, module_name, classNumber) VALUES (?, ?, ?, ?, ?);", newEID, newMod.AccountID, newMod.ModuleCode, newMod.ModuleName, newMod.ClassNumber)
+				_, err := db.Exec("USE timetable_db; INSERT INTO Timeslot (ID, accountID, module_code, module_name, classNumber) VALUES (?, ?, ?, ?, ?);", newEID, newMod.AccountID, newMod.ModuleCode, newMod.ModuleName, newMod.ClassNumber)
 				if err != nil {
 					w.WriteHeader(http.StatusInternalServerError)
 				}
@@ -422,7 +422,7 @@ func electivesEdit(w http.ResponseWriter, r *http.Request) {
 }
 
 func GetTimeSlotDB(db *sql.DB) {
-	results, err := db.Query("SELECT * FROM Timeslot")
+	results, err := db.Query("USE timetable_db; SELECT * FROM Timeslot")
 	if err != nil {
 		log.Fatal(err.Error())
 	}
@@ -439,7 +439,7 @@ func GetTimeSlotDB(db *sql.DB) {
 }
 
 func GetModules(db *sql.DB) {
-	results, err := db.Query("SELECT * FROM ModulesTaken")
+	results, err := db.Query("USE timetable_db; SELECT * FROM ModulesTaken")
 	if err != nil {
 		log.Fatal(err.Error())
 	}
