@@ -111,7 +111,7 @@ func main() {
 
 	router := mux.NewRouter()
 	// router.HandleFunc("/api/v1/timetable", timetableFilter)
-	router.HandleFunc("/test", test).Methods( "GET","OPTIONS")
+	router.HandleFunc("/test", test).Methods("GET", "OPTIONS")
 	router.HandleFunc("/api/v1/timetable/{timeslotID}", timetableEdit).Methods("PUT", "POST", "DELETE", "OPTIONS")
 	router.HandleFunc("/api/v1/timetable", timetableFilter)
 	router.HandleFunc("/api/v1/timetable/class/{classNum}", timetableClassNum).Methods("GET")
@@ -125,8 +125,8 @@ func main() {
 	log.Fatal(http.ListenAndServe(":1000", router))
 }
 
-func test(w http.ResponseWriter, r *http.Request){
-	fmt.Fprintf(w,"%v",bytes.NewBufferString("Hello testing!"))
+func test(w http.ResponseWriter, r *http.Request) {
+	fmt.Fprintf(w, "%v", bytes.NewBufferString("Hello testing!"))
 }
 func timetableFilter(w http.ResponseWriter, r *http.Request) {
 
