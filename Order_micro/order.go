@@ -8,6 +8,7 @@ import (
 	"io"
 	"log"
 	"net/http"
+	"os"
 	"strconv"
 	"strings"
 	"time"
@@ -15,6 +16,8 @@ import (
 	_ "github.com/go-sql-driver/mysql"
 
 	"github.com/gorilla/mux"
+	"github.com/joho/godotenv"
+	
 )
 
 // microservice for ordering Food & Drinks from Food courts
@@ -51,6 +54,11 @@ type OrderItem struct {
 var orderStatus_List = [...]string{"CONFIRMED", "PREPARING", "READY FOR COLLECTION", "COLLECTED"} //constant status array
 
 func main() {
+	envErr := godotenv.Load("order.env")
+	if (envErr != nil){
+		log.Fatalln("Could not load .env file")
+	}
+	
 	router := mux.NewRouter()
 	router.HandleFunc("/test", test).Methods("GET", http.MethodOptions)
 	router.HandleFunc("/order/merchant", manageMerchant).Methods("GET", "POST", http.MethodOptions)
@@ -64,6 +72,9 @@ func main() {
 func test(w http.ResponseWriter, r *http.Request){
 	fmt.Fprintf(w,"%v",bytes.NewBufferString("Hello testing!"))
 }
+//db connection string
+var dbConnString = fmt.Sprintf(`%s:%s@tcp(%v:%v)/%s`,os.Getenv("MYSQL_USER"),os.Getenv("MYSQL_PASSWORD"),os.Getenv("MYSQL_HOST"),os.Getenv("MYSQL_PORT"),os.Getenv("MYSQL_DATABASE"))
+
 // API callback functions
 // Administrative features
 
@@ -78,7 +89,8 @@ func manageMerchant(w http.ResponseWriter, r *http.Request) {
 		postBody, _ := io.ReadAll(r.Body)
 		json.Unmarshal(postBody, &newMerchantData)
 		fmt.Println(newMerchantData)
-		if order_db, err := sql.Open("mysql", "user:password@tcp(127.0.0.1:3306)/order_db"); err == nil {
+		
+		if order_db, err := sql.Open("mysql", dbConnString); err == nil {
 
 			if invalidData, errorMessage1 := validateMerchantData(newMerchantData); !invalidData { // if valid merchant data fields are provided
 				if merchantFound, _ := merchantExists(*order_db, 0, newMerchantData.MerchantName); !merchantFound {
@@ -110,7 +122,7 @@ func manageMerchant(w http.ResponseWriter, r *http.Request) {
 
 	} else if r.Method == http.MethodGet {
 		var resBody map[string][]Merchant = map[string][]Merchant{}
-		if order_db, err := sql.Open("mysql", "user:password@tcp(127.0.0.1:3306)/order_db"); err == nil {
+		if order_db, err := sql.Open("mysql", dbConnString); err == nil {
 
 			merchantList := getMerchants(order_db)
 			if len(merchantList) > 0 {
@@ -148,7 +160,7 @@ func manageMenuItems(w http.ResponseWriter, r *http.Request) {
 
 			postBody, _ := io.ReadAll(r.Body)
 			json.Unmarshal(postBody, &itemList)
-			if order_db, err := sql.Open("mysql", "user:password@tcp(127.0.0.1:3306)/order_db"); err == nil {
+			if order_db, err := sql.Open("mysql", dbConnString); err == nil {
 				if found, merchant := merchantExists(*order_db, 0, merchantName); found {
 					for _, item := range itemList {
 						if itemExists := itemExists(*order_db, item.ItemDescription); itemExists {
@@ -174,7 +186,7 @@ func manageMenuItems(w http.ResponseWriter, r *http.Request) {
 			}
 
 		} else if r.Method == "GET" { //get all items sold by merchant
-			if order_db, err := sql.Open("mysql", "user:password@tcp(127.0.0.1:3306)/order_db"); err == nil {
+			if order_db, err := sql.Open("mysql", dbConnString); err == nil {
 				if found, merchant := merchantExists(*order_db, 0, merchantName); found {
 					itemList := getMenuItems(*order_db, merchant.MerchantID)
 					if len(itemList) > 0 {
@@ -223,7 +235,7 @@ func manageOrder(w http.ResponseWriter, r *http.Request) {
 
 		itemList := newOrderList["New Order"]["Items"]
 		newOrder := Order{MerchantName: merchantName, StudentID: studentID, OrderStatus: orderStatus_List[0], OrderTime: orderTime, TotalAmount: computeOrderTotal(itemList)} // orderStatus_List[0] refers to CONFIRMED status
-		if order_db, err := sql.Open("mysql", "user:password@tcp(127.0.0.1:3306)/order_db"); err == nil {
+		if order_db, err := sql.Open("mysql", dbConnString); err == nil {
 			if success, orderID := generateNewOrder(*order_db, newOrder, itemList); success {
 				resBody := map[string]int{"New Order ID": orderID}
 				output, _ := json.Marshal(resBody)
@@ -235,7 +247,7 @@ func manageOrder(w http.ResponseWriter, r *http.Request) {
 			defer order_db.Close()
 		}
 	} else if r.Method == http.MethodGet { // 1. merchant can receive latest orders
-		if order_db, err := sql.Open("mysql", "user:password@tcp(127.0.0.1:3306)/order_db"); err == nil {
+		if order_db, err := sql.Open("mysql", dbConnString); err == nil {
 
 			//Merchant
 			orderList := getOrderInfo(*order_db, merchantName, "", "LATEST_FOR_MERCHANT")
@@ -255,7 +267,7 @@ func manageOrder(w http.ResponseWriter, r *http.Request) {
 		orderID, _ := strconv.Atoi(queryString.Get("orderId"))
 
 		orderStatusId, _ := strconv.Atoi(queryString.Get("orderStatus"))
-		if order_db, err := sql.Open("mysql", "user:password@tcp(127.0.0.1:3306)/order_db"); err == nil && orderExists(order_db, orderID) {
+		if order_db, err := sql.Open("mysql", dbConnString); err == nil && orderExists(order_db, orderID) {
 			orderCompleted := completeOrder(*order_db, orderID, studentID)
 
 			if orderCompleted {
@@ -288,7 +300,7 @@ func manageOrderStatus(w http.ResponseWriter, r *http.Request) {
 		orderStatusId, _ := strconv.Atoi(queryString.Get("orderStatus"))
 		orderID, _ := strconv.Atoi(queryString.Get("OrderId"))
 		merchantID, _ := strconv.Atoi(queryString.Get("MerchantId"))
-		if order_db, err := sql.Open("mysql", "user:password@tcp(127.0.0.1:3306)/order_db"); err == nil && orderExists(order_db, orderID) {
+		if order_db, err := sql.Open("mysql", dbConnString); err == nil && orderExists(order_db, orderID) {
 
 			if updateSuccessful := updateOrderStatus(*order_db, orderID, merchantID, orderStatus_List[orderStatusId]); updateSuccessful && orderStatusId < 3 { //check orderStatusId index within range of recognised status in array
 				w.WriteHeader(http.StatusNoContent)
@@ -323,7 +335,7 @@ func getOrderHistory(w http.ResponseWriter, r *http.Request) {
 	if r.Method == http.MethodGet {
 		studentId := mux.Vars(r)["studentId"]
 
-		if order_db, err := sql.Open("mysql", "user:password@tcp(127.0.0.1:3306)/order_db"); err == nil {
+		if order_db, err := sql.Open("mysql", dbConnString); err == nil {
 
 			if orderList := getOrderInfo(*order_db, "", studentId, "HISTORY_FOR_STUDENT"); len(orderList) > 0 {
 				resBody, _ := json.Marshal(map[string][]Order{"Order History": orderList})
