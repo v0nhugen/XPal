@@ -13,6 +13,7 @@ import (
 
 	_ "github.com/go-sql-driver/mysql"
 	"github.com/gorilla/mux"
+	"github.com/joho/godotenv"
 )
 
 // ====================================[Structs]====================================
@@ -51,10 +52,15 @@ var modulesTakenList map[string]Modules = map[string]Modules{}
 var newTSID = 0
 var newEID = 0
 
-// db connection string
-var dbConnString = fmt.Sprintf(`%s:%s@tcp(%v:%v)/%s`, os.Getenv("MYSQL_USER"), os.Getenv("MYSQL_PASSWORD"), os.Getenv("MYSQL_HOST"), os.Getenv("MYSQL_PORT"), os.Getenv("MYSQL_DATABASE"))
+var dbConnString string
 
 func main() {
+
+	envErr := godotenv.Load("timetable.env")
+	if (envErr != nil) {
+		log.Fatalln("Could not load .env file")
+	}
+	dbConnString = fmt.Sprintf(`%s:%s@tcp(%v:%v)/%s?parseTime=true`,os.Getenv("MYSQL_USER"),os.Getenv("MYSQL_PASSWORD"),os.Getenv("MYSQL_HOST"),os.Getenv("MYSQL_PORT"),os.Getenv("MYSQL_DATABASE"))
 
 	router := mux.NewRouter()
 	router.HandleFunc("/test", test).Methods("GET", "OPTIONS")

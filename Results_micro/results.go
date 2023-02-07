@@ -43,8 +43,8 @@ type GPA struct {
 	CurrentGpa    float64 `json:"CurrentGpa"`
 	CumulativeGpa float64 `json:"CumulativeGpa"`
 }
-// db connection string
-var dbConnString string 
+
+var dbConnString string
 
 func main() {
 	envErr := godotenv.Load("results.env")
@@ -52,6 +52,8 @@ func main() {
 		log.Fatalln("Could not load .env file")
 	}
 	dbConnString = fmt.Sprintf(`%s:%s@tcp(%v:%v)/%s?parseTime=true`, os.Getenv("MYSQL_USER"), os.Getenv("MYSQL_PASSWORD"), os.Getenv("MYSQL_HOST"), os.Getenv("MYSQL_PORT"), os.Getenv("MYSQL_DATABASE"))
+	fmt.Println(dbConnString)
+
 	router := mux.NewRouter()
 	fmt.Println("Listening at port 5460")
 	router.HandleFunc("/test", test).Methods("GET", http.MethodOptions)
@@ -65,7 +67,8 @@ func test(w http.ResponseWriter, r *http.Request) {
 	fmt.Fprintf(w, "%v", bytes.NewBufferString("Hello testing!"))
 }
 
-
+// db connection string
+var dbConnString = fmt.Sprintf(`%s:%s@tcp(%v:%v)/%s`, os.Getenv("MYSQL_USER"), os.Getenv("MYSQL_PASSWORD"), os.Getenv("MYSQL_HOST"), os.Getenv("MYSQL_PORT"), os.Getenv("MYSQL_DATABASE"))
 
 func moduleFunc(w http.ResponseWriter, r *http.Request) {
 	//====================================
@@ -77,7 +80,7 @@ func moduleFunc(w http.ResponseWriter, r *http.Request) {
 			w.WriteHeader(http.StatusInternalServerError)
 		}
 
-		results, err := db.Query("USE results_db; SELECT * FROM Module")
+		results, err := db.Query("SELECT * FROM Module")
 		defer db.Close()
 		if err != nil {
 			w.WriteHeader(http.StatusInternalServerError)
@@ -123,7 +126,7 @@ func resultsFunc(w http.ResponseWriter, r *http.Request) {
 				w.WriteHeader(http.StatusInternalServerError)
 			}
 
-			results, err := db.Query("USE results_db; SELECT * FROM TakenModule WHERE accountID = ?", loggedAccountID)
+			results, err := db.Query("SELECT * FROM TakenModule WHERE accountID = ?", loggedAccountID)
 			defer db.Close()
 			if err != nil {
 				w.WriteHeader(http.StatusInternalServerError)
@@ -156,7 +159,7 @@ func resultsFunc(w http.ResponseWriter, r *http.Request) {
 				w.WriteHeader(http.StatusInternalServerError)
 			}
 
-			results, err := db.Query("USE results_db; SELECT * FROM TakenModule")
+			results, err := db.Query("SELECT * FROM TakenModule")
 			defer db.Close()
 			if err != nil {
 				w.WriteHeader(http.StatusInternalServerError)
@@ -186,7 +189,7 @@ func resultsFunc(w http.ResponseWriter, r *http.Request) {
 			if err != nil {
 				w.WriteHeader(http.StatusInternalServerError)
 			}
-			results, err := db.Query("USE results_db; SELECT * FROM Module")
+			results, err := db.Query("SELECT * FROM Module")
 			defer db.Close()
 			if err != nil {
 				w.WriteHeader(http.StatusInternalServerError)
@@ -251,7 +254,7 @@ func resultsFunc(w http.ResponseWriter, r *http.Request) {
 					if err != nil {
 						w.WriteHeader(http.StatusInternalServerError)
 					}
-					db.Exec("USE results_db; UPDATE TakenModule SET grade = ?, gradepoints = ? WHERE takenModID = ?", &etm.Grade, &etm.Gradepoints, &etm.TakenModID)
+					db.Exec("UPDATE TakenModule SET grade = ?, gradepoints = ? WHERE takenModID = ?", &etm.Grade, &etm.Gradepoints, &etm.TakenModID)
 					defer db.Close()
 
 					// Return http accepted code
@@ -290,7 +293,7 @@ func gpaFunc(w http.ResponseWriter, r *http.Request) {
 				w.WriteHeader(http.StatusInternalServerError)
 			}
 
-			results, err := db.Query("USE results_db; SELECT * FROM GPA WHERE accountID = ?", loggedAccountID)
+			results, err := db.Query("SELECT * FROM GPA WHERE accountID = ?", loggedAccountID)
 			defer db.Close()
 			if err != nil {
 				w.WriteHeader(http.StatusInternalServerError)
@@ -326,7 +329,7 @@ func updatingGPARecords(loggedAccountID string) {
 	if err != nil {
 		log.Fatal(err.Error())
 	}
-	results, err := db.Query("USE results_db; SELECT * FROM TakenModule WHERE accountID = ?", loggedAccountID)
+	results, err := db.Query("SELECT * FROM TakenModule WHERE accountID = ?", loggedAccountID)
 	defer db.Close()
 	if err != nil {
 		log.Fatal(err.Error())
@@ -352,7 +355,7 @@ func updatingGPARecords(loggedAccountID string) {
 		panic(err2.Error())
 	}
 
-	results2, err3 := db2.Query("USE results_db; SELECT * FROM Module")
+	results2, err3 := db2.Query("SELECT * FROM Module")
 	defer db2.Close()
 	if err3 != nil {
 		panic(err3.Error())
@@ -474,7 +477,7 @@ func updatingGPARecords(loggedAccountID string) {
 	if err3 != nil {
 		panic(err3.Error())
 	}
-	db3.Exec("USE results_db; UPDATE GPA SET currentGpa = ?, cumulativeGpa = ? WHERE accountID = ? AND acadYear = ? AND acadSemester = ?", y1s1CurrentGPA, y1s1CumulativeGPA, loggedAccountID, 1, 1)
+	db3.Exec("UPDATE GPA SET currentGpa = ?, cumulativeGpa = ? WHERE accountID = ? AND acadYear = ? AND acadSemester = ?", y1s1CurrentGPA, y1s1CumulativeGPA, loggedAccountID, 1, 1)
 	defer db3.Close()
 
 	// Y1S2 Total GPA (Cumulative & Current)
@@ -486,7 +489,7 @@ func updatingGPARecords(loggedAccountID string) {
 	if err4 != nil {
 		panic(err4.Error())
 	}
-	db4.Exec("USE results_db; UPDATE GPA SET currentGpa = ?, cumulativeGpa = ? WHERE accountID = ? AND acadYear = ? AND acadSemester = ?", y1s2CurrentGPA, y1s2CumulativeGPA, loggedAccountID, 1, 2)
+	db4.Exec("UPDATE GPA SET currentGpa = ?, cumulativeGpa = ? WHERE accountID = ? AND acadYear = ? AND acadSemester = ?", y1s2CurrentGPA, y1s2CumulativeGPA, loggedAccountID, 1, 2)
 	defer db4.Close()
 
 	// Y2S3 Total GPA (Cumulative & Current)
@@ -498,7 +501,7 @@ func updatingGPARecords(loggedAccountID string) {
 	if err5 != nil {
 		panic(err5.Error())
 	}
-	db5.Exec("USE results_db; UPDATE GPA SET currentGpa = ?, cumulativeGpa = ? WHERE accountID = ? AND acadYear = ? AND acadSemester = ?", y2s3CurrentGPA, y2s3CumulativeGPA, loggedAccountID, 2, 3)
+	db5.Exec("UPDATE GPA SET currentGpa = ?, cumulativeGpa = ? WHERE accountID = ? AND acadYear = ? AND acadSemester = ?", y2s3CurrentGPA, y2s3CumulativeGPA, loggedAccountID, 2, 3)
 	defer db5.Close()
 
 	// Y2S4 Total GPA (Cumulative & Current)
@@ -510,7 +513,7 @@ func updatingGPARecords(loggedAccountID string) {
 	if err6 != nil {
 		panic(err6.Error())
 	}
-	db6.Exec("USE results_db; UPDATE GPA SET currentGpa = ?, cumulativeGpa = ? WHERE accountID = ? AND acadYear = ? AND acadSemester = ?", y2s4CurrentGPA, y2s4CumulativeGPA, loggedAccountID, 2, 4)
+	db6.Exec("UPDATE GPA SET currentGpa = ?, cumulativeGpa = ? WHERE accountID = ? AND acadYear = ? AND acadSemester = ?", y2s4CurrentGPA, y2s4CumulativeGPA, loggedAccountID, 2, 4)
 	defer db6.Close()
 
 	// Y3S5 Total GPA (Cumulative & Current)
@@ -522,7 +525,7 @@ func updatingGPARecords(loggedAccountID string) {
 	if err7 != nil {
 		panic(err7.Error())
 	}
-	db7.Exec("USE results_db; UPDATE GPA SET currentGpa = ?, cumulativeGpa = ? WHERE accountID = ? AND acadYear = ? AND acadSemester = ?", y3s5CurrentGPA, y3s5CumulativeGPA, loggedAccountID, 3, 5)
+	db7.Exec("UPDATE GPA SET currentGpa = ?, cumulativeGpa = ? WHERE accountID = ? AND acadYear = ? AND acadSemester = ?", y3s5CurrentGPA, y3s5CumulativeGPA, loggedAccountID, 3, 5)
 	defer db7.Close()
 
 	// Y3S6 Total GPA (Cumulative & Current)
@@ -534,6 +537,6 @@ func updatingGPARecords(loggedAccountID string) {
 	if err8 != nil {
 		panic(err8.Error())
 	}
-	db8.Exec("USE results_db; UPDATE GPA SET currentGpa = ?, cumulativeGpa = ? WHERE accountID = ? AND acadYear = ? AND acadSemester = ?", y3s6CurrentGPA, y3s6CumulativeGPA, loggedAccountID, 3, 6)
+	db8.Exec("UPDATE GPA SET currentGpa = ?, cumulativeGpa = ? WHERE accountID = ? AND acadYear = ? AND acadSemester = ?", y3s6CurrentGPA, y3s6CumulativeGPA, loggedAccountID, 3, 6)
 	defer db8.Close()
 }
