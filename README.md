@@ -504,12 +504,10 @@ one of the questions that we often ask ourselves are: How much do our different 
 # Try out X-PAL today! 
 
 ## Live Deployment (Latest Version)
+https://storage.cloud.google.com/xpal-bucket/index.html
 
 ## Local Deployment
 Local Deployment is Easy thanks to GitHub!
-1. Clone this GitHub Repository to your Desktop.
-2. Run the 5 SQL Scripts Found in the '# SQL Scripts' Folder.
-3. Open the Repository in Visual Studios Code or a Similar Code Editor and Navigate to the Microservices: account.go, facility.go, order.go, results.go, and timetable.go.
-4. Run and Debug those Microservices to Get Them Up and Running.
-5. Navigate to /Web_Interface_micro/index.html and Run it in Live Server or any Alternative.
-6. Use the Application with All The Features Locally!
+1. Clone the Repository into a Folder.
+2. Run the Web_Interface_Micro Folder in Live Server or any Equivalent Tool.
+3. Use the Various Features Normally!
