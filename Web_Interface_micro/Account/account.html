@@ -200,7 +200,7 @@
 
             accountKey = localStorage.accountKey
 
-            request.open("GET", "http://localhost:3042/api/v1/account/"+ accountKey)
+            request.open("GET", "http://35.186.158.238:3042/api/v1/account/"+ accountKey)
             request.onload = function () {
 
                 var account = JSON.parse(this.response);
@@ -231,7 +231,7 @@
             const inputPass = document.getElementById("txtPassword").value
             const password = localStorage.pass
 
-            request.open("PUT", "http://localhost:3042/api/v1/account/"+ userid)
+            request.open("PUT", "http://35.186.158.238:3042/api/v1/account/"+ userid)
 
             const json = {
             "FirstName": firstName,
@@ -259,7 +259,7 @@
             var request = new XMLHttpRequest()
             var select = document.getElementById("selection");
 
-            request.open("GET", "http://localhost:3042/api/v1/account")
+            request.open("GET", "http://35.186.158.238:3042/api/v1/account")
             request.onload = function () {
             var data = JSON.parse(this.response)
             var keys = Object.keys(data.Accounts)
@@ -286,7 +286,7 @@
 
             const userid = document.getElementById("selection").value
 
-            request.open("DELETE", "http://localhost:3042/api/v1/account/"+ userid)
+            request.open("DELETE", "http://35.186.158.238:3042/api/v1/account/"+ userid)
 
             request.onload = function () {     
                 if (request.status === 202) {
@@ -296,7 +296,6 @@
                     alert("Account Cannot Be Found!");
                 }
             }
-
             request.send()
             return false
         }
