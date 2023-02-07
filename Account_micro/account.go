@@ -8,9 +8,12 @@ import (
 	"io/ioutil"
 	"log"
 	"net/http"
+	"os"
 
 	_ "github.com/go-sql-driver/mysql"
+
 	"github.com/gorilla/mux"
+	"github.com/joho/godotenv"
 )
 
 type Account struct { //Uppecase to make Struct Public
@@ -23,9 +26,17 @@ type Account struct { //Uppecase to make Struct Public
 var (
 	accountValue string
 	account_list = map[string]Account{}
+	dbConnString string
 )
 
 func main() {
+
+	envErr := godotenv.Load("account.env")
+	if envErr != nil {
+		log.Fatalln("Could not load .env file")
+	}
+
+	dbConnString = fmt.Sprintf("%s:%s@tcp(%v:%v)/%s?parseTime=true", os.Getenv("MYSQL_USER"), os.Getenv("MYSQL_PASSWORD"), os.Getenv("MYSQL_HOST"), os.Getenv("MYSQL_PORT"), os.Getenv("MYSQL_DATABASE"))
 	router := mux.NewRouter()
 
 	router.HandleFunc("/test", test).Methods("GET", http.MethodOptions)
@@ -41,14 +52,14 @@ func main() {
 	fmt.Println("Listening at port 3042")
 	log.Fatal(http.ListenAndServe(":3042", router)) //Port 3042 will be used for the Account API
 }
-func test(w http.ResponseWriter, r *http.Request){
-	fmt.Fprintf(w,"%v",bytes.NewBufferString("Hello testing!"))
+func test(w http.ResponseWriter, r *http.Request) {
+	fmt.Fprintf(w, "%v", bytes.NewBufferString("Hello testing!"))
 }
 
 // Used in "/api/v1/account"
 func allaccount(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-type", "application/json")
-	db, err := sql.Open("mysql", "user:password@tcp(127.0.0.1:3306)/ETIASG2_Account")
+	db, err := sql.Open("mysql", dbConnString)
 	if err != nil {
 		db.Close()
 		w.WriteHeader(http.StatusInternalServerError)
@@ -72,8 +83,7 @@ func allaccount(w http.ResponseWriter, r *http.Request) {
 func account(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-type", "application/json")
 
-	// Connect to the ETIASG1 Database
-	db, err := sql.Open("mysql", "user:password@tcp(127.0.0.1:3306)/ETIASG2_Account")
+	db, err := sql.Open("mysql", dbConnString)
 	if err != nil {
 		db.Close()
 		w.WriteHeader(http.StatusInternalServerError)
@@ -170,8 +180,7 @@ func account(w http.ResponseWriter, r *http.Request) {
 func passwordUpdate(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-type", "application/json")
 
-	// Connect to the ETIASG1 Database
-	db, err := sql.Open("mysql", "user:password@tcp(127.0.0.1:3306)/ETIASG2_Account")
+	db, err := sql.Open("mysql", dbConnString)
 	if err != nil {
 		db.Close()
 		w.WriteHeader(http.StatusInternalServerError)
