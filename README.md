@@ -454,8 +454,22 @@ one of the questions that we often ask ourselves are: How much do our different 
   - Primary zone: asia-southeast1-a
   - Secondary zone: asia-southeast1-b
 
+### Data Redundancy and High performance
+
+- Read Replica Database created behind every master database instance. All Read Queries (API GET requests) will be routed to replica instance. All write queries (API POST,PUT,DELETE requests) will be routed to master instance. 
+- Master instance will work with high performance, databases requests are offloaded, increased throughput levels and reduce concurrent connection pools.
+**Data Backups**: 
+- Daily Automated Backups (window: 10.00PM - 2.00AM), outside business hours to minimise service disruption to application end-user.
+- Previous 2 backup snapshots of microservices' database will be retained. Snapshots of data can be rolled back in case of data corruption, denial-of-service, ransomware attacks, disaster recovery circumstances.
+
+### Resilient
+- If Master Database instance faces downtimes or data corruptions, the replica database acts as a failover instance to restore application performance.
+
+
+
 ### Front End Deployment with App Engine on GCP 
 - App Engine is a platform for developing and hosting web applications. Since it is a fully managed service, this means that Google manages the underlying infrastructure and tasks such as automatic scaling, resource allocation, and management. Our team plans takes advantage of these features by hosting the front-end microservice on App Engine, allowing us to focus more on developing our microservice rather than managing the underlying infrastructure. Therefore, this can lead to a more efficient development process and faster microservice deployment. Additionally, App Engine's automatic scaling can ensure that the microservice is able to handle varying levels of traffic without the need for manual intervention.
+
 
 # Setting Up DNS 
 # Containerization 
