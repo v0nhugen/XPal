@@ -40,7 +40,7 @@ class OrderItem {
 let userModes = ["ADMIN","MERCHANT"]
 let currentMode = ""; 
 let merchantNameSession = "";
-var order_microservice_url = "http://localhost:5884/order"
+var order_microservice_url = "http://35.186.158.238:5884/order"
 var menuItemGetUrl = order_microservice_url + "/merchant/menu"
 function checkAccount(){
     accountKey = localStorage.accountKey

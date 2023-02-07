@@ -51,7 +51,7 @@ sendOrderBtn.disabled = true;
 document.getElementById("merchant-name-header").innerHTML = `<h3 class = 'text-align-center'> Menu for ${merchantName} </h3>`;
 var orderItemList = []
 let menuHtml = localStorage.getItem("menuItems")
-let url = "http://localhost:5884/order" 
+let url = "http://35.186.158.238:5884/order" 
       function checkAccount(){
           accountKey = localStorage.accountKey
           var content = document.getElementById("cT")

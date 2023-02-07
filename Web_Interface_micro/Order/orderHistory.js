@@ -5,7 +5,7 @@ if (localStorage.accountKey == "admin"){
 $(function(){
     $("#nav-placeholder").load("../nav.html");
   });
-var orderUrl = `http://localhost:5884/order/history/${studentId}`
+var orderUrl = `http://35.186.158.238:5884/order/history/${studentId}`
 let request = new XMLHttpRequest()
 var orderList = []
 function getAllOrders(){
@@ -76,7 +76,7 @@ function getAllOrders(){
 }
 function completeOrder(OrderID,StudentID){
     
-    url = `http://localhost:5884/order/info?orderId=${OrderID}&orderStatus=3&studentId=${StudentID}`;
+    url = `http://35.186.158.238:5884/order/info?orderId=${OrderID}&orderStatus=3&studentId=${StudentID}`;
     request.open("PUT",url);
     request.send()
     request.onload = function(){
