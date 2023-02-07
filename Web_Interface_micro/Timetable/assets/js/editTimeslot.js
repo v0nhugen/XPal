@@ -50,8 +50,8 @@ let TSID = []
 
 accountID = localStorage.getItem("accountKey");
 
-getAPIinfo("http://localhost:1000/api/v1/timetable", timetableData);
-getAPIinfo("http://localhost:1000/api/v1/electives/student" + "/" + accountID, electivesData);
+getAPIinfo("http://35.186.158.238:1000/api/v1/timetable", timetableData);
+getAPIinfo("http://35.186.158.238:1000/api/v1/electives/student" + "/" + accountID, electivesData);
 
 
 function getAPIinfo(url, mapVar) {
@@ -123,7 +123,7 @@ function submitEdits() {
       alert("This task is conflicting with other timeslots")
     } else if (result == false) {
       var request = new XMLHttpRequest();
-      request.open("PUT", "http://localhost:1000/api/v1/timetable/" + tsID, true);
+      request.open("PUT", "http://35.186.158.238:1000/api/v1/timetable/" + tsID, true);
       request.setRequestHeader("Content-Type", "application/json");
 
       var payload = JSON.stringify({
@@ -165,7 +165,7 @@ function updateElecs(classNum, modName, modCode) {
       });
 
       var request = new XMLHttpRequest();
-      request.open("PUT", "http://localhost:1000/api/v1/electives/" + eid[0], true);
+      request.open("PUT", "http://35.186.158.238:1000/api/v1/electives/" + eid[0], true);
       request.setRequestHeader("Content-Type", "application/json");
 
       var payload = JSON.stringify({
@@ -197,7 +197,7 @@ function createNewTask() {
   let startTimes = [];
   let endTimes = [];
 
-  url = "http://localhost:1000/api/v1/timetable";
+  url = "http://35.186.158.238:1000/api/v1/timetable";
 
     var request = new XMLHttpRequest()
     request.open("GET", url)
@@ -251,7 +251,7 @@ function createNewTask() {
     } else if (result == false) {
       
       var request = new XMLHttpRequest();
-      request.open("POST", "http://localhost:1000/api/v1/timetable/" + newTSID, true);
+      request.open("POST", "http://35.186.158.238:1000/api/v1/timetable/" + newTSID, true);
       request.setRequestHeader("Content-Type", "application/json");
   
       var payload = JSON.stringify({
@@ -291,7 +291,7 @@ function addNewElec(classNum, modCode, modName) {
   var eID = String(num1) + String(num2) + String(num3)
 
   var request = new XMLHttpRequest();
-  request.open("POST", "http://localhost:1000/api/v1/electives/" + eID, true);
+  request.open("POST", "http://35.186.158.238:1000/api/v1/electives/" + eID, true);
   request.setRequestHeader("Content-Type", "application/json");
 
   var payload = JSON.stringify({
@@ -333,7 +333,7 @@ function DeleteTask() {
 
   var request = new XMLHttpRequest();
   console.log(localStorage.getItem("currentTimeslotID"))
-  request.open("DELETE", "http://localhost:1000/api/v1/timetable/" + String(localStorage.getItem("currentTimeslotID")), true);
+  request.open("DELETE", "http://35.186.158.238:1000/api/v1/timetable/" + String(localStorage.getItem("currentTimeslotID")), true);
   request.setRequestHeader("Content-Type", "application/json");
   
   request.onreadystatechange = function() {
