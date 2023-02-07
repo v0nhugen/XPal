@@ -73,8 +73,8 @@ INSERT INTO MenuItem(ItemDescription, Price, UpsizeOption, UpsizePrice, Merchant
 INSERT INTO MenuItem(ItemDescription, Price, UpsizeOption, UpsizePrice, MerchantID) VALUES ('chicken hotpot set', 7.50, 1, 9.60, 2);
 INSERT INTO MenuItem(ItemDescription, Price, UpsizeOption, UpsizePrice, MerchantID) VALUES ('beef hotpot set', 6.50,1, 8.90, 2);
 
-INSERT INTO Orders (OrderStatus, MerchantID, OrderTime, TotalAmount, StudentId) VALUES('COLLECTED', 3, '2023-01-27 17:26:49', 9.00, 'S10206567D');
-INSERT INTO Orders (OrderStatus, MerchantID, OrderTime, TotalAmount, StudentId) VALUES('CONFIRMED', 1, '2023-01-29 12:09:34', 15.60, 'S10206567D');
+INSERT INTO Orders (OrderStatus, MerchantID, OrderTime, TotalAmount, StudentId) VALUES('COLLECTED', 3, '2023-01-27 17:26:49', 9.00, 'S10206567');
+INSERT INTO Orders (OrderStatus, MerchantID, OrderTime, TotalAmount, StudentId) VALUES('CONFIRMED', 1, '2023-01-29 12:09:34', 15.60, 'S10206567');
 INSERT INTO OrderItem (ItemID, OrderID, Quantity, ItemAmount, UpsizeOption) VALUES (1, 1, 2, 2.60, 0);
 INSERT INTO OrderItem (ItemID, OrderID, Quantity, ItemAmount, UpsizeOption) VALUES (2, 1, 4, 6.40, 0);
 INSERT INTO OrderItem (ItemID, OrderID, Quantity, ItemAmount, UpsizeOption) VALUES (5, 2, 2, 5.60, 0);

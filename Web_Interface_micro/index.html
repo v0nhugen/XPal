@@ -82,7 +82,7 @@
             const userid = document.getElementById("txtLoginID").value
             const password = document.getElementById("txtPassword").value
 
-            request.open("GET", "http://localhost:3042/api/v1/account/"+ userid)
+            request.open("GET", "http://35.186.158.238:3042/api/v1/account/"+ userid)
             request.onload = function () {
 
                 var account = JSON.parse(this.response);
