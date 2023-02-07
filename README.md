@@ -305,8 +305,17 @@ After that, with those considerations in mind, the team came together to set our
  ## Food Ordering Mircroservice 🍎
   ### Features:
     - Student 
+      - Make New Order
+      - Add Items to Order
+      - View Order History
+      - View All Merchants
     - Admin
+      - Register New Merchants
+      - Add Items to Merchant Menu
     - Merchant
+      - View Incoming Orders from Students
+      - Update Order Status [PREPARING,READY FOR COLLECTION]
+      
     
    ### Endpoints:
    -**/order/merchant  (GET, POST)**
