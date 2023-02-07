@@ -29,6 +29,9 @@ Phase 1 of the project started off with the team coming together to implement th
 - Business Domain: Student Self-Service System 
 - Sub-Domain: Authentication & Account Management, Facility Booking, Food Ordering, Timetable Management, Academic Score Management
 
+![image](https://user-images.githubusercontent.com/74162897/217336711-4cc63889-cd2a-4592-9989-f58aa8bfb592.png)
+
+
 #### Differentiating between the different sub-domains
 
 - Generic Subdomains (common, reusable and generic subdomains that can be applied across multiple systems
@@ -98,6 +101,9 @@ Furthermore, there will be various ways to describe how context works in each of
 Then, each member had is tasked to first develop our microservices separately and test them using our own console interfaces before committing new changes to this repository to ensure that the initially developed REST API endpoints are working properly. 
 
 After that, with those considerations in mind, the team came together to set our data structures, tables and relationships in each of our databases.
+
+# Model Driven Design 
+![image](https://user-images.githubusercontent.com/74162897/217336553-a1afb951-c018-4afc-bae0-3313628945c5.png)
 
 # Data Modelling
 
