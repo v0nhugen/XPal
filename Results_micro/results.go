@@ -67,9 +67,6 @@ func test(w http.ResponseWriter, r *http.Request) {
 	fmt.Fprintf(w, "%v", bytes.NewBufferString("Hello testing!"))
 }
 
-// db connection string
-var dbConnString = fmt.Sprintf(`%s:%s@tcp(%v:%v)/%s`, os.Getenv("MYSQL_USER"), os.Getenv("MYSQL_PASSWORD"), os.Getenv("MYSQL_HOST"), os.Getenv("MYSQL_PORT"), os.Getenv("MYSQL_DATABASE"))
-
 func moduleFunc(w http.ResponseWriter, r *http.Request) {
 	//====================================
 	// Get all Modules
