@@ -320,23 +320,23 @@ After that, with those considerations in mind, the team came together to set our
    ### Endpoints:
    -**/order/merchant  (GET, POST)**
    
-    - calls the *manageMerchant* function to
+    - calls the *manageMerchant* function to create new merchant lsiting for the school, retrieve list of merchants before students make an order.
     
-   -**/order/merchant/menu (GET, POST, PUT)**
+   -**/order/merchant/menu (GET, POST)**
    
-    - calls the *manageMenuItems* function to
+    - calls the *manageMenuItems* function to add new items to merchant's menu, retrieve list of menu items for the specific merchant for students to make an order, allows admins to view the menu items.
     
    -**/order/info (GET, POST, PUT)**
    
-    - calls the *manageOrder* function to
+    - calls the *manageOrder* function to allow students to create a new food order to the merchant with the chosen menu items. Merchants can retrieve incoming list of orders, Students can collect the order and also set the status to "Completed".
     
    -**/order/status (GET, PUT)**
    
-    - calls the *manageOrderStatus* function to
+    - calls the *manageOrderStatus* function to allow merchants to update status of orders to "preparing" and "ready for collection". 
     
    -**/order/history/{studentId} (GET)**
    
-    - calls the *getOrderHistory* function to
+    - calls the *getOrderHistory* function to allow students to retrieve their order history in reverse chronological order. 
     - path parametes: studentId
     
 
@@ -344,21 +344,24 @@ After that, with those considerations in mind, the team came together to set our
   
   -**http.StatusOk (200)** 
     
-    - This status code is used when the merchantList is successfully retrieved from the database, when the items sold by merchant are successfully retrieved, when there are incoming order for the merchant, when an order is completed, and when order history is successfully retrieved for the student.
+    - This status code is used when the merchantList is successfully retrieved from the database, when the items sold by merchant are successfully retrieved, when there are incoming orders to the merchant, when an order is completed successfully, and when order history is successfully retrieved for the student. This code is also returned when Menu Items are available for the Merchant. 
   
   -**http.StatusCreated (201)**
   
-    - This status code is returned when a new merchant or new menu item is created by the admin, or when new food order is successfully created by the student.
+    - This status code is returned when a new merchant or new menu item is created successfully by the admin, or when new food order is successfully created by the student.
   
+  -**http.StatusNoContent (204)**
+  
+    - This status code is returned when an order status is updated successfully by the merchant. 
   
   -**http.StatusBadRequest (400)**
   
-     - This status code is returned when invalid data fields are being input by the user.
+     - This status code is returned when invalid data fields are being input by the Merchant.
   
   
   -**http.StatusNotFound (404)**
   
-    - This status code is returned when no merchant is found in the map, when a merchant / menu items does not exist, when an order is not found, and also when order history for student does not exist.
+    - This status code is returned when no merchant is not found in the app, when a merchant's menu items does not exist, when an orderID is not found, and also when order history for student does not exist. 
   
   
   -**http.StatusMethodNotAllowed (405)**
@@ -373,8 +376,9 @@ After that, with those considerations in mind, the team came together to set our
   
   -**http.StatusInternalServerError (500)**
   
-    - This status code is used when server encounters an unexpected condition that prevented it from fulfilling a request. 
-  
+    - This status code is used when server encounters an unexpected condition that prevented it from fulfilling a request and also when there is a database processing error.
+    
+
    
  ## Results Microservice 📊
   ### Features:
