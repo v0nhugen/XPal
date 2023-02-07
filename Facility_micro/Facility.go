@@ -8,13 +8,13 @@ import (
 	"io/ioutil"
 	"log"
 	"net/http"
-	"time"
 	"os"
+	"time"
+
 	_ "github.com/go-sql-driver/mysql"
 
 	"github.com/gorilla/mux"
 	"github.com/joho/godotenv"
-
 )
 
 // Facility struct holds the properties of a single facility
@@ -53,18 +53,20 @@ var bookinglist = map[string]Booking{}
 var bookinghistorylist = map[string]Booking{}
 
 var dbConnString string
+
 func main() {
 	envErr := godotenv.Load("facility.env")
-	if (envErr != nil){
+	if envErr != nil {
 		log.Fatalln("Could not load .env file")
 	}
 
 	dbConnString = fmt.Sprintf("%s:%s@tcp(%v:%v)/%s?parseTime=true", os.Getenv("MYSQL_USER"), os.Getenv("MYSQL_PASSWORD"), os.Getenv("MYSQL_HOST"), os.Getenv("MYSQL_PORT"), os.Getenv("MYSQL_DATABASE"))
+
 	// Create new router for handling HTTP requests
 	router := mux.NewRouter()
 
 	router.HandleFunc("/test", test).Methods("GET", http.MethodOptions)
-	
+
 	// Handle request to view all facilities and to perform CRUD operations on a specific facility
 	router.HandleFunc("/facility", viewfacility).Methods("GET")
 	router.HandleFunc("/facility/{facilityid}", facility).Methods("POST", "PUT", "DELETE", "OPTIONS")
@@ -83,11 +85,9 @@ func main() {
 	fmt.Println("Listening at port 5000")
 	log.Fatal(http.ListenAndServe(":5000", router))
 }
-func test(w http.ResponseWriter, r *http.Request){
-	fmt.Fprintf(w,"%v",bytes.NewBufferString("Hello testing!"))
+func test(w http.ResponseWriter, r *http.Request) {
+	fmt.Fprintf(w, "%v", bytes.NewBufferString("Hello testing!"))
 }
-
-
 
 // refresh button, updates all bookings to completed and updates the respective capacity of facility
 func updateBookingValidity(w http.ResponseWriter, r *http.Request) {
@@ -101,7 +101,7 @@ func updateBookingValidity(w http.ResponseWriter, r *http.Request) {
 
 	now := time.Now()
 
-	rows, err := db.Query("SELECT ID FROM Facility")
+	rows, err := db.Query("SELECT ID FROM facility")
 	if err != nil {
 		fmt.Println("Error getting facility IDs:", err)
 		w.WriteHeader(http.StatusInternalServerError)
@@ -129,7 +129,7 @@ func updateBookingValidity(w http.ResponseWriter, r *http.Request) {
 		if affectedRows == 0 {
 			fmt.Println("No bookings found to be completed for Facility ID: ", facilityID)
 		} else {
-			_, err = db.Exec("UPDATE Facility SET capacity = capacity + ?  WHERE ID = ?", affectedRows, facilityID)
+			_, err = db.Exec("UPDATE facility SET capacity = capacity + ?  WHERE ID = ?", affectedRows, facilityID)
 			if err != nil {
 				fmt.Println("Error updating capacity:", err)
 				w.WriteHeader(http.StatusInternalServerError)
@@ -150,7 +150,7 @@ func viewfacility(w http.ResponseWriter, r *http.Request) {
 	defer db.Close()
 
 	//Select all Facility from the Facility table
-	results, err := db.Query("SELECT * from Facility")
+	results, err := db.Query("SELECT * from facility")
 	if err != nil {
 		fmt.Println(err)
 	}
@@ -268,7 +268,7 @@ func createFacility(facilityid string, f Facility) {
 	}
 	defer db.Close()
 
-	_, err = db.Exec("INSERT into Facility values(?,?,?,?)", facilityid, f.Facility, f.Description, f.Capacity)
+	_, err = db.Exec("INSERT into facility values(?,?,?,?)", facilityid, f.Facility, f.Description, f.Capacity)
 	if err != nil {
 		fmt.Println("Error")
 		fmt.Println(err)
@@ -289,7 +289,7 @@ func facilityExist(facilityid string) (Facility, bool) {
 	var f Facility
 	var id string
 
-	results := db.QueryRow("Select * from Facility where id =?", facilityid)
+	results := db.QueryRow("Select * from facility where id =?", facilityid)
 	err = results.Scan(&id, &f.Facility, &f.Description, &f.Capacity)
 	fmt.Println(err)
 
@@ -309,7 +309,7 @@ func updateFacility(facilityid string, f Facility) {
 	}
 	defer db.Close()
 
-	_, err = db.Exec("UPDATE Facility SET Facility=?, Description=?, Capacity=? WHERE ID = ?", f.Facility, f.Description, f.Capacity, facilityid)
+	_, err = db.Exec("UPDATE facility SET Facility=?, Description=?, Capacity=? WHERE ID = ?", f.Facility, f.Description, f.Capacity, facilityid)
 	//db exec will return rows and primary key
 
 	if err != nil {
@@ -329,7 +329,7 @@ func updateFacilityCapacity(facilityid string) {
 	}
 	defer db.Close()
 
-	_, err = db.Exec("UPDATE Facility SET Capacity=Capacity-1 WHERE ID = ?", facilityid)
+	_, err = db.Exec("UPDATE facility SET Capacity=Capacity-1 WHERE ID = ?", facilityid)
 	//db exec will return rows and primary key
 
 	if err != nil {
@@ -352,7 +352,7 @@ func facilityDown(facilityid string) (Facility, bool) {
 	var f Facility
 	var id string
 
-	results := db.QueryRow("Select * from Facility where (Capacity = 0 OR Description = 'Closed') AND ID = ?", facilityid)
+	results := db.QueryRow("Select * from facility where (Capacity = 0 OR Description = 'Closed') AND ID = ?", facilityid)
 	err = results.Scan(&id, &f.Facility, &f.Description, &f.Capacity)
 	fmt.Println(err)
 
@@ -377,7 +377,7 @@ func viewbooking(w http.ResponseWriter, r *http.Request) {
 	defer db.Close()
 
 	//Select all Facility from the Facility table
-	results, err := db.Query("SELECT * from Booking where StudentId = ? ORDER BY EndTime Desc", params["studentid"])
+	results, err := db.Query("SELECT * from booking where StudentId = ? ORDER BY EndTime Desc", params["studentid"])
 	if err != nil {
 		fmt.Println(err)
 	}
@@ -449,7 +449,7 @@ func createBooking(bookingid string, studentid string, facilityid string, b Book
 	}
 	defer db.Close()
 
-	_, err = db.Exec("INSERT into Booking values(?,?,?,?,?,?)", bookingid, studentid, facilityid, b.StartTime, b.EndTime, b.BookingValidity)
+	_, err = db.Exec("INSERT into booking values(?,?,?,?,?,?)", bookingid, studentid, facilityid, b.StartTime, b.EndTime, b.BookingValidity)
 	if err != nil {
 		fmt.Println("Error")
 		fmt.Println(err)
@@ -470,7 +470,7 @@ func studentbookingExist(studentid string) (Booking, bool) {
 	var b Booking
 	var id string
 
-	results := db.QueryRow("Select * from Booking where BookingValidity = 'Pending' AND StudentId = ?", studentid)
+	results := db.QueryRow("Select * from booking where BookingValidity = 'Pending' AND StudentId = ?", studentid)
 	err = results.Scan(&id, &b.StudentId, &b.FacilityId, &b.StartTime, &b.EndTime, b.BookingValidity)
 	fmt.Println(err)
 
@@ -491,7 +491,7 @@ func bookinghistory(w http.ResponseWriter, r *http.Request) {
 	defer db.Close()
 
 	//get all the trips for a specific Booking id, then order it by tripdate in reverse chronological order
-	results, err := db.Query("select * from Booking where StudentID = ? ORDER BY StartTime Desc", params["studentid"])
+	results, err := db.Query("select * from booking where StudentID = ? ORDER BY StartTime Desc", params["studentid"])
 	if err != nil {
 		fmt.Println("failed to connect ")
 		fmt.Println(err)
@@ -527,7 +527,7 @@ func deleteFacility(facilityid string) {
 	}
 	defer db.Close()
 
-	_, err = db.Exec("Delete from Facility where ID = ?", facilityid)
+	_, err = db.Exec("Delete from facility where ID = ?", facilityid)
 
 	if err != nil {
 		fmt.Println(err)
@@ -550,7 +550,7 @@ func pendingBookingsExist(facilityid string) (Booking, bool) {
 	var b Booking
 	var id string
 
-	results := db.QueryRow("Select * from Booking where BookingValidity = 'Pending' AND FacilityId = ?", facilityid)
+	results := db.QueryRow("Select * from booking where BookingValidity = 'Pending' AND FacilityId = ?", facilityid)
 	err = results.Scan(&id, &b.StudentId, &b.FacilityId, &b.StartTime, &b.EndTime, b.BookingValidity)
 	fmt.Println(err)
 
@@ -569,7 +569,7 @@ func deleteBooking(facilityid string) {
 	}
 	defer db.Close()
 
-	_, err = db.Exec("Delete from Booking where FacilityID = ?", facilityid)
+	_, err = db.Exec("Delete from booking where FacilityID = ?", facilityid)
 
 	if err != nil {
 		fmt.Println(err)

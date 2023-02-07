@@ -122,7 +122,7 @@
 
     $.ajax({
         method: 'GET',
-        url: 'http://localhost:5000/api/v1/Results/' + localStorage.accountKey,
+        url: 'http://localhost:5460/api/v1/Results/' + localStorage.accountKey,
         success: function (response) {
 
             var returnedData = JSON.parse(response);
@@ -141,7 +141,7 @@
 
     $.ajax({
         method: 'GET',
-        url: 'http://localhost:5000/api/v1/GPA/' + localStorage.accountKey,
+        url: 'http://localhost:5460/api/v1/GPA/' + localStorage.accountKey,
         success: function (response) {
 
             var returnedData = JSON.parse(response);
