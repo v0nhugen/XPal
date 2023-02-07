@@ -8,9 +8,11 @@ import (
 	"io/ioutil"
 	"log"
 	"net/http"
+	"os"
 
 	_ "github.com/go-sql-driver/mysql"
 	"github.com/gorilla/mux"
+	"github.com/joho/godotenv"
 	//"strconv"
 	//"strings"
 	//"github.com/gorilla/mux"
@@ -43,6 +45,11 @@ type GPA struct {
 }
 
 func main() {
+	envErr := godotenv.Load("results.env")
+	if envErr != nil {
+		log.Fatalln("Could not load .env file")
+	}
+
 	router := mux.NewRouter()
 	fmt.Println("Listening at port 5460")
 	router.HandleFunc("/test", test).Methods("GET", http.MethodOptions)
@@ -52,20 +59,24 @@ func main() {
 	log.Fatal(http.ListenAndServe(":5460", router)) // MUST EDIT
 }
 
-func test(w http.ResponseWriter,r *http.Request){
-	fmt.Fprintf(w,"%v",bytes.NewBufferString("Hello testing!"));
+func test(w http.ResponseWriter, r *http.Request) {
+	fmt.Fprintf(w, "%v", bytes.NewBufferString("Hello testing!"))
 }
+
+// db connection string
+var dbConnString = fmt.Sprintf(`%s:%s@tcp(%v:%v)/%s`, os.Getenv("MYSQL_USER"), os.Getenv("MYSQL_PASSWORD"), os.Getenv("MYSQL_HOST"), os.Getenv("MYSQL_PORT"), os.Getenv("MYSQL_DATABASE"))
+
 func moduleFunc(w http.ResponseWriter, r *http.Request) {
 	//====================================
 	// Get all Modules
 	//====================================
 	if r.Method == "GET" {
-		db, err := sql.Open("mysql", "user:password@tcp(127.0.0.1:3306)/results_db")
+		db, err := sql.Open("mysql", dbConnString)
 		if err != nil {
 			w.WriteHeader(http.StatusInternalServerError)
 		}
 
-		results, err := db.Query("SELECT * FROM Module")
+		results, err := db.Query("USE results_db; SELECT * FROM Module")
 		defer db.Close()
 		if err != nil {
 			w.WriteHeader(http.StatusInternalServerError)
@@ -106,12 +117,12 @@ func resultsFunc(w http.ResponseWriter, r *http.Request) {
 	if firstChar == "S" {
 		if r.Method == "GET" {
 			// Get all taken module results from logged student account
-			db, err := sql.Open("mysql", "user:password@tcp(127.0.0.1:3306)/results_db")
+			db, err := sql.Open("mysql", dbConnString)
 			if err != nil {
 				w.WriteHeader(http.StatusInternalServerError)
 			}
 
-			results, err := db.Query("SELECT * FROM TakenModule WHERE accountID = ?", loggedAccountID)
+			results, err := db.Query("USE results_db; SELECT * FROM TakenModule WHERE accountID = ?", loggedAccountID)
 			defer db.Close()
 			if err != nil {
 				w.WriteHeader(http.StatusInternalServerError)
@@ -139,12 +150,12 @@ func resultsFunc(w http.ResponseWriter, r *http.Request) {
 	} else if firstChar == "a" { // ADMIN FUNCTIONS
 		if r.Method == "GET" {
 			// Get all taken module results from all student accounts
-			db, err := sql.Open("mysql", "user:password@tcp(127.0.0.1:3306)/results_db")
+			db, err := sql.Open("mysql", dbConnString)
 			if err != nil {
 				w.WriteHeader(http.StatusInternalServerError)
 			}
 
-			results, err := db.Query("SELECT * FROM TakenModule")
+			results, err := db.Query("USE results_db; SELECT * FROM TakenModule")
 			defer db.Close()
 			if err != nil {
 				w.WriteHeader(http.StatusInternalServerError)
@@ -170,11 +181,11 @@ func resultsFunc(w http.ResponseWriter, r *http.Request) {
 			//====================================
 			// Get all Modules
 			//====================================
-			db, err := sql.Open("mysql", "user:password@tcp(127.0.0.1:3306)/results_db")
+			db, err := sql.Open("mysql", dbConnString)
 			if err != nil {
 				w.WriteHeader(http.StatusInternalServerError)
 			}
-			results, err := db.Query("SELECT * FROM Module")
+			results, err := db.Query("USE results_db; SELECT * FROM Module")
 			defer db.Close()
 			if err != nil {
 				w.WriteHeader(http.StatusInternalServerError)
@@ -235,11 +246,11 @@ func resultsFunc(w http.ResponseWriter, r *http.Request) {
 					//====================================
 					// Opens database to write new data in
 					//====================================
-					db, err := sql.Open("mysql", "user:password@tcp(127.0.0.1:3306)/results_db")
+					db, err := sql.Open("mysql", dbConnString)
 					if err != nil {
 						w.WriteHeader(http.StatusInternalServerError)
 					}
-					db.Exec("UPDATE TakenModule SET grade = ?, gradepoints = ? WHERE takenModID = ?", &etm.Grade, &etm.Gradepoints, &etm.TakenModID)
+					db.Exec("USE results_db; UPDATE TakenModule SET grade = ?, gradepoints = ? WHERE takenModID = ?", &etm.Grade, &etm.Gradepoints, &etm.TakenModID)
 					defer db.Close()
 
 					// Return http accepted code
@@ -273,12 +284,12 @@ func gpaFunc(w http.ResponseWriter, r *http.Request) {
 			//====================================
 			// Open database to retrieve ga data
 			//====================================
-			db, err := sql.Open("mysql", "user:password@tcp(127.0.0.1:3306)/results_db")
+			db, err := sql.Open("mysql", dbConnString)
 			if err != nil {
 				w.WriteHeader(http.StatusInternalServerError)
 			}
 
-			results, err := db.Query("SELECT * FROM GPA WHERE accountID = ?", loggedAccountID)
+			results, err := db.Query("USE results_db; SELECT * FROM GPA WHERE accountID = ?", loggedAccountID)
 			defer db.Close()
 			if err != nil {
 				w.WriteHeader(http.StatusInternalServerError)
@@ -310,11 +321,11 @@ func updatingGPARecords(loggedAccountID string) {
 	//====================================
 	// Take all taken modules from logged student account
 	//====================================
-	db, err := sql.Open("mysql", "user:password@tcp(127.0.0.1:3306)/results_db")
+	db, err := sql.Open("mysql", dbConnString)
 	if err != nil {
 		log.Fatal(err.Error())
 	}
-	results, err := db.Query("SELECT * FROM TakenModule WHERE accountID = ?", loggedAccountID)
+	results, err := db.Query("USE results_db; SELECT * FROM TakenModule WHERE accountID = ?", loggedAccountID)
 	defer db.Close()
 	if err != nil {
 		log.Fatal(err.Error())
@@ -335,12 +346,12 @@ func updatingGPARecords(loggedAccountID string) {
 	//====================================
 	// Get all modules (For their units)
 	//====================================
-	db2, err2 := sql.Open("mysql", "user:password@tcp(127.0.0.1:3306)/results_db")
+	db2, err2 := sql.Open("mysql", dbConnString)
 	if err2 != nil {
 		panic(err2.Error())
 	}
 
-	results2, err3 := db2.Query("SELECT * FROM Module")
+	results2, err3 := db2.Query("USE results_db; SELECT * FROM Module")
 	defer db2.Close()
 	if err3 != nil {
 		panic(err3.Error())
@@ -458,11 +469,11 @@ func updatingGPARecords(loggedAccountID string) {
 	y1s1CumulativeGPA := y1s1TotalGradePoints / y1s1TotalUnits
 
 	// Open Database connection
-	db3, err3 := sql.Open("mysql", "user:password@tcp(127.0.0.1:3306)/results_db")
+	db3, err3 := sql.Open("mysql", dbConnString)
 	if err3 != nil {
 		panic(err3.Error())
 	}
-	db3.Exec("UPDATE GPA SET currentGpa = ?, cumulativeGpa = ? WHERE accountID = ? AND acadYear = ? AND acadSemester = ?", y1s1CurrentGPA, y1s1CumulativeGPA, loggedAccountID, 1, 1)
+	db3.Exec("USE results_db; UPDATE GPA SET currentGpa = ?, cumulativeGpa = ? WHERE accountID = ? AND acadYear = ? AND acadSemester = ?", y1s1CurrentGPA, y1s1CumulativeGPA, loggedAccountID, 1, 1)
 	defer db3.Close()
 
 	// Y1S2 Total GPA (Cumulative & Current)
@@ -470,11 +481,11 @@ func updatingGPARecords(loggedAccountID string) {
 	y1s2CumulativeGPA := (y1s1TotalGradePoints + y1s2TotalGradePoints) / (y1s1TotalUnits + y1s2TotalUnits)
 
 	// Open Database connection
-	db4, err4 := sql.Open("mysql", "user:password@tcp(127.0.0.1:3306)/results_db")
+	db4, err4 := sql.Open("mysql", dbConnString)
 	if err4 != nil {
 		panic(err4.Error())
 	}
-	db4.Exec("UPDATE GPA SET currentGpa = ?, cumulativeGpa = ? WHERE accountID = ? AND acadYear = ? AND acadSemester = ?", y1s2CurrentGPA, y1s2CumulativeGPA, loggedAccountID, 1, 2)
+	db4.Exec("USE results_db; UPDATE GPA SET currentGpa = ?, cumulativeGpa = ? WHERE accountID = ? AND acadYear = ? AND acadSemester = ?", y1s2CurrentGPA, y1s2CumulativeGPA, loggedAccountID, 1, 2)
 	defer db4.Close()
 
 	// Y2S3 Total GPA (Cumulative & Current)
@@ -482,11 +493,11 @@ func updatingGPARecords(loggedAccountID string) {
 	y2s3CumulativeGPA := (y1s1TotalGradePoints + y1s2TotalGradePoints + y2s3TotalGradePoints) / (y1s1TotalUnits + y1s2TotalUnits + y2s3TotalUnits)
 
 	// Open Database connection
-	db5, err5 := sql.Open("mysql", "user:password@tcp(127.0.0.1:3306)/results_db")
+	db5, err5 := sql.Open("mysql", dbConnString)
 	if err5 != nil {
 		panic(err5.Error())
 	}
-	db5.Exec("UPDATE GPA SET currentGpa = ?, cumulativeGpa = ? WHERE accountID = ? AND acadYear = ? AND acadSemester = ?", y2s3CurrentGPA, y2s3CumulativeGPA, loggedAccountID, 2, 3)
+	db5.Exec("USE results_db; UPDATE GPA SET currentGpa = ?, cumulativeGpa = ? WHERE accountID = ? AND acadYear = ? AND acadSemester = ?", y2s3CurrentGPA, y2s3CumulativeGPA, loggedAccountID, 2, 3)
 	defer db5.Close()
 
 	// Y2S4 Total GPA (Cumulative & Current)
@@ -494,11 +505,11 @@ func updatingGPARecords(loggedAccountID string) {
 	y2s4CumulativeGPA := (y1s1TotalGradePoints + y1s2TotalGradePoints + y2s3TotalGradePoints + y2s4TotalGradePoints) / (y1s1TotalUnits + y1s2TotalUnits + y2s3TotalUnits + y2s4TotalUnits)
 
 	// Open Database connection
-	db6, err6 := sql.Open("mysql", "user:password@tcp(127.0.0.1:3306)/results_db")
+	db6, err6 := sql.Open("mysql", dbConnString)
 	if err6 != nil {
 		panic(err6.Error())
 	}
-	db6.Exec("UPDATE GPA SET currentGpa = ?, cumulativeGpa = ? WHERE accountID = ? AND acadYear = ? AND acadSemester = ?", y2s4CurrentGPA, y2s4CumulativeGPA, loggedAccountID, 2, 4)
+	db6.Exec("USE results_db; UPDATE GPA SET currentGpa = ?, cumulativeGpa = ? WHERE accountID = ? AND acadYear = ? AND acadSemester = ?", y2s4CurrentGPA, y2s4CumulativeGPA, loggedAccountID, 2, 4)
 	defer db6.Close()
 
 	// Y3S5 Total GPA (Cumulative & Current)
@@ -506,11 +517,11 @@ func updatingGPARecords(loggedAccountID string) {
 	y3s5CumulativeGPA := (y1s1TotalGradePoints + y1s2TotalGradePoints + y2s3TotalGradePoints + y2s4TotalGradePoints + y3s5TotalGradePoints) / (y1s1TotalUnits + y1s2TotalUnits + y2s3TotalUnits + y2s4TotalUnits + y3s5TotalUnits)
 
 	// Open Database connection
-	db7, err7 := sql.Open("mysql", "user:password@tcp(127.0.0.1:3306)/results_db")
+	db7, err7 := sql.Open("mysql", dbConnString)
 	if err7 != nil {
 		panic(err7.Error())
 	}
-	db7.Exec("UPDATE GPA SET currentGpa = ?, cumulativeGpa = ? WHERE accountID = ? AND acadYear = ? AND acadSemester = ?", y3s5CurrentGPA, y3s5CumulativeGPA, loggedAccountID, 3, 5)
+	db7.Exec("USE results_db; UPDATE GPA SET currentGpa = ?, cumulativeGpa = ? WHERE accountID = ? AND acadYear = ? AND acadSemester = ?", y3s5CurrentGPA, y3s5CumulativeGPA, loggedAccountID, 3, 5)
 	defer db7.Close()
 
 	// Y3S6 Total GPA (Cumulative & Current)
@@ -518,10 +529,10 @@ func updatingGPARecords(loggedAccountID string) {
 	y3s6CumulativeGPA := (y1s1TotalGradePoints + y1s2TotalGradePoints + y2s3TotalGradePoints + y2s4TotalGradePoints + y3s5TotalGradePoints + y3s6TotalGradePoints) / (y1s1TotalUnits + y1s2TotalUnits + y2s3TotalUnits + y2s4TotalUnits + y3s5TotalUnits + y3s6TotalUnits)
 
 	// Open Database connection
-	db8, err8 := sql.Open("mysql", "user:password@tcp(127.0.0.1:3306)/results_db")
+	db8, err8 := sql.Open("mysql", dbConnString)
 	if err8 != nil {
 		panic(err8.Error())
 	}
-	db8.Exec("UPDATE GPA SET currentGpa = ?, cumulativeGpa = ? WHERE accountID = ? AND acadYear = ? AND acadSemester = ?", y3s6CurrentGPA, y3s6CumulativeGPA, loggedAccountID, 3, 6)
+	db8.Exec("USE results_db; UPDATE GPA SET currentGpa = ?, cumulativeGpa = ? WHERE accountID = ? AND acadYear = ? AND acadSemester = ?", y3s6CurrentGPA, y3s6CumulativeGPA, loggedAccountID, 3, 6)
 	defer db8.Close()
 }
