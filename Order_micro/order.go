@@ -9,6 +9,8 @@ import (
 	"log"
 	"net/http"
 	"os"
+
+	// "os"
 	"strconv"
 	"strings"
 	"time"
@@ -17,7 +19,6 @@ import (
 
 	"github.com/gorilla/mux"
 	"github.com/joho/godotenv"
-	
 )
 
 // microservice for ordering Food & Drinks from Food courts
@@ -52,13 +53,18 @@ type OrderItem struct {
 }
 
 var orderStatus_List = [...]string{"CONFIRMED", "PREPARING", "READY FOR COLLECTION", "COLLECTED"} //constant status array
+//db connection string
+
+var dbConnString string
+
 
 func main() {
 	envErr := godotenv.Load("order.env")
 	if (envErr != nil){
 		log.Fatalln("Could not load .env file")
 	}
-	
+	dbConnString = fmt.Sprintf(`%s:%s@tcp(%v:%v)/%s?parseTime=true`,os.Getenv("MYSQL_USER"),os.Getenv("MYSQL_PASSWORD"),os.Getenv("MYSQL_HOST"),os.Getenv("MYSQL_PORT"),os.Getenv("MYSQL_DATABASE"))
+	fmt.Println("HERE",dbConnString)
 	router := mux.NewRouter()
 	router.HandleFunc("/test", test).Methods("GET", http.MethodOptions)
 	router.HandleFunc("/order/merchant", manageMerchant).Methods("GET", "POST", http.MethodOptions)
@@ -72,8 +78,7 @@ func main() {
 func test(w http.ResponseWriter, r *http.Request){
 	fmt.Fprintf(w,"%v",bytes.NewBufferString("Hello testing!"))
 }
-//db connection string
-var dbConnString = fmt.Sprintf(`%s:%s@tcp(%v:%v)/%s`,os.Getenv("MYSQL_USER"),os.Getenv("MYSQL_PASSWORD"),os.Getenv("MYSQL_HOST"),os.Getenv("MYSQL_PORT"),os.Getenv("MYSQL_DATABASE"))
+//var dbConnString = fmt.Sprintf(`%s:%s@tcp(%v:%v)/%s?parseTime=true`,"user", "xpal_db", "35.247.143.176", "3306", "order_db")
 
 // API callback functions
 // Administrative features
@@ -89,7 +94,6 @@ func manageMerchant(w http.ResponseWriter, r *http.Request) {
 		postBody, _ := io.ReadAll(r.Body)
 		json.Unmarshal(postBody, &newMerchantData)
 		fmt.Println(newMerchantData)
-		
 		if order_db, err := sql.Open("mysql", dbConnString); err == nil {
 
 			if invalidData, errorMessage1 := validateMerchantData(newMerchantData); !invalidData { // if valid merchant data fields are provided
@@ -121,6 +125,8 @@ func manageMerchant(w http.ResponseWriter, r *http.Request) {
 		}
 
 	} else if r.Method == http.MethodGet {
+		fmt.Printf("%T %T",os.Getenv("MYSQL_USER"),
+		os.Getenv("MYSQL_PASSWORD"))
 		var resBody map[string][]Merchant = map[string][]Merchant{}
 		if order_db, err := sql.Open("mysql", dbConnString); err == nil {
 
@@ -186,6 +192,8 @@ func manageMenuItems(w http.ResponseWriter, r *http.Request) {
 			}
 
 		} else if r.Method == "GET" { //get all items sold by merchant
+			fmt.Println(dbConnString)
+
 			if order_db, err := sql.Open("mysql", dbConnString); err == nil {
 				if found, merchant := merchantExists(*order_db, 0, merchantName); found {
 					itemList := getMenuItems(*order_db, merchant.MerchantID)
@@ -392,7 +400,7 @@ func insertNewMerchant(order_db sql.DB, merchant Merchant) (bool, int) {
 	var (
 		inserted bool
 	)
-
+	order_db.Exec("USE order_db;")
 	results, err := order_db.Exec("INSERT INTO Merchant (MerchantName,HalalStatus,Cuisine,MerchantLocation) VALUES (?,?,?,?)", merchant.MerchantName, merchant.HalalStatus, merchant.Cuisine, merchant.MerchantLocation)
 	if err != nil {
 		log.Fatalf("Database Error: %v", err.Error())
@@ -406,6 +414,7 @@ func insertNewMerchant(order_db sql.DB, merchant Merchant) (bool, int) {
 }
 func getMerchants(order_db *sql.DB) []Merchant {
 	var merchantList []Merchant
+	order_db.Exec("USE order_db;")
 	results, err := order_db.Query("SELECT MerchantName, HalalStatus, Cuisine, MerchantLocation FROM Merchant")
 	if err != nil {
 		log.Fatalf("Database Error: %v", err.Error())
@@ -426,6 +435,7 @@ func merchantExists(order_db sql.DB, merchantId int, merchantName string) (bool,
 		merchant      Merchant
 		results       *sql.Row
 	)
+	order_db.Exec("USE order_db;")
 	if merchantId > 0 {
 		results = order_db.QueryRow("SELECT * FROM Merchant WHERE MerchantID = ? ", merchantId)
 
@@ -450,7 +460,7 @@ func itemExists(order_db sql.DB, itemName string) bool {
 		item      MenuItem
 		results   *sql.Row
 	)
-
+	order_db.Exec("USE order_db;")
 	results = order_db.QueryRow("SELECT ItemDescription FROM MenuItem WHERE ItemDescription LIKE ?", "%"+itemName+"%")
 	results.Scan(&item.ItemDescription)
 	if item.ItemDescription != "" {
@@ -463,6 +473,7 @@ func orderExists(order_db *sql.DB, orderID int) bool {
 		orderFound bool
 		id         int
 	)
+	order_db.Exec("USE order_db;")
 	results := order_db.QueryRow("SELECT OrderID FROM Orders WHERE OrderID = ?", orderID)
 	results.Scan(&id)
 	if id == orderID { //confirm order was found
@@ -475,7 +486,7 @@ func getMenuItems(order_db sql.DB, MerchantID int) []MenuItem {
 		itemList []MenuItem = []MenuItem{}
 		item     MenuItem
 	)
-
+	order_db.Exec("USE order_db;")
 	results, err := order_db.Query("SELECT ItemDescription, Price, UpsizeOption, UpsizePrice FROM MenuItem WHERE MerchantID = ?", MerchantID)
 	if err != nil {
 		log.Fatalf("Database Error: %v", err.Error())
@@ -494,6 +505,7 @@ func insertItems(order_db sql.DB, itemList []MenuItem, merchantId int) (bool, in
 		success      bool
 		itemsUpdated int
 	)
+	order_db.Exec("USE order_db;")
 	for _, item := range itemList {
 		results, err := order_db.Exec("INSERT INTO MenuItem(ItemDescription,Price,UpsizeOption,UpsizePrice,MerchantID) VALUES(?,?,?,?,?)", item.ItemDescription, item.Price, item.UpsizeOption, item.UpsizePrice, merchantId)
 		if err != nil {
@@ -511,6 +523,7 @@ func generateNewOrder(order_db sql.DB, newOrder Order, itemList []OrderItem) (bo
 	var (
 		success bool
 	)
+	order_db.Exec("USE order_db;")
 	result, err := order_db.Exec("INSERT INTO Orders(OrderStatus, MerchantID, OrderTime, TotalAmount, StudentId) VALUES(?,(SELECT MerchantID FROM Merchant WHERE MerchantName LIKE ?),?,?,?)", newOrder.OrderStatus, "%"+newOrder.MerchantName+"%", newOrder.OrderTime, newOrder.TotalAmount, newOrder.StudentID)
 	if err != nil {
 		log.Fatalf("Database Error: %v", err.Error())
@@ -538,6 +551,7 @@ func getOrderInfo(order_db sql.DB, merchantName string, studentID string, search
 		rawTime_     []uint8 //variable will convert raw byte reprsentation of datetime into Time.time
 		query        string
 	)
+	order_db.Exec("USE order_db;")
 	if strings.Contains(searchType, "LATEST_FOR_MERCHANT") {
 		query = fmt.Sprintf("SELECT o.OrderID,o.OrderStatus,o.OrderTime, o.TotalAmount,o.StudentId, o.MerchantID,m.ItemDescription,oi.Quantity,oi.ItemAmount,oi.UpsizeOption FROM Orders o INNER JOIN OrderItem oi ON o.OrderID=oi.OrderID INNER JOIN MenuItem m ON oi.ItemID=m.ItemID WHERE UPPER(o.OrderStatus) IN ('CONFIRMED','PREPARING') AND o.MerchantID = (SELECT MerchantID FROM Merchant WHERE UPPER(MerchantName) LIKE '%v') ORDER BY o.OrderTime ASC", "%"+strings.ToUpper(merchantName)+"%")
 
@@ -584,6 +598,7 @@ func getOrderInfo(order_db sql.DB, merchantName string, studentID string, search
 }
 func updateOrderStatus(order_db sql.DB, orderID int, merchantID int, orderStatus string) bool {
 	var updateSuccessful bool
+	order_db.Exec("USE order_db;")
 	results, err := order_db.Exec("UPDATE Orders SET OrderStatus=? WHERE OrderID = ? AND MerchantID = ?", orderStatus, orderID, merchantID)
 	if err != nil {
 		log.Fatalf("Database Error: %v", err.Error())
@@ -595,6 +610,8 @@ func updateOrderStatus(order_db sql.DB, orderID int, merchantID int, orderStatus
 }
 
 func completeOrder(order_db sql.DB, orderID int, studentID string) bool {
+	
+	order_db.Exec("USE order_db;")
 	var orderCompleted bool
 	results, err := order_db.Exec("UPDATE Orders SET OrderStatus= 'COLLECTED' WHERE OrderID=? AND UPPER(StudentId) LIKE ?", orderID, "%"+strings.ToUpper(studentID)+"%") //studentID comparison to verify student is the only one to perform this action
 	if err != nil {
