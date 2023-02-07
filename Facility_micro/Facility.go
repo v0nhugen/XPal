@@ -9,10 +9,12 @@ import (
 	"log"
 	"net/http"
 	"time"
-
+	"os"
 	_ "github.com/go-sql-driver/mysql"
 
 	"github.com/gorilla/mux"
+	"github.com/joho/godotenv"
+
 )
 
 // Facility struct holds the properties of a single facility
@@ -50,7 +52,14 @@ var bookinglist = map[string]Booking{}
 // bookinghistorylist holds all completed bookings
 var bookinghistorylist = map[string]Booking{}
 
+var dbConnString string
 func main() {
+	envErr := godotenv.Load("facility.env")
+	if (envErr != nil){
+		log.Fatalln("Could not load .env file")
+	}
+
+	dbConnString = fmt.Sprintf("%s:%s@tcp(%v:%v)/%s?parseTime=true", os.Getenv("MYSQL_USER"), os.Getenv("MYSQL_PASSWORD"), os.Getenv("MYSQL_HOST"), os.Getenv("MYSQL_PORT"), os.Getenv("MYSQL_DATABASE"))
 	// Create new router for handling HTTP requests
 	router := mux.NewRouter()
 
@@ -78,7 +87,6 @@ func test(w http.ResponseWriter, r *http.Request){
 	fmt.Fprintf(w,"%v",bytes.NewBufferString("Hello testing!"))
 }
 
-var dbConnString = fmt.Sprintf("%s:%s@tcp(%s:%s)/%s?parseTime=true", "user", "xpal_db", "35.247.143.176", "3306", "facility_db")
 
 
 // refresh button, updates all bookings to completed and updates the respective capacity of facility

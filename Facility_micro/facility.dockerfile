@@ -10,6 +10,7 @@ COPY go.sum ./
 COPY . /app/
 RUN go get github.com/go-sql-driver/mysql 
 RUN go get github.com/gorilla/mux
+RUN go get github.com/joho/godotenv
 RUN go mod download
 RUN go mod tidy
 

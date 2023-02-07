@@ -43,13 +43,15 @@ type GPA struct {
 	CurrentGpa    float64 `json:"CurrentGpa"`
 	CumulativeGpa float64 `json:"CumulativeGpa"`
 }
+// db connection string
+var dbConnString string 
 
 func main() {
 	envErr := godotenv.Load("results.env")
 	if envErr != nil {
 		log.Fatalln("Could not load .env file")
 	}
-
+	dbConnString = fmt.Sprintf(`%s:%s@tcp(%v:%v)/%s?parseTime=true`, os.Getenv("MYSQL_USER"), os.Getenv("MYSQL_PASSWORD"), os.Getenv("MYSQL_HOST"), os.Getenv("MYSQL_PORT"), os.Getenv("MYSQL_DATABASE"))
 	router := mux.NewRouter()
 	fmt.Println("Listening at port 5460")
 	router.HandleFunc("/test", test).Methods("GET", http.MethodOptions)
@@ -63,8 +65,7 @@ func test(w http.ResponseWriter, r *http.Request) {
 	fmt.Fprintf(w, "%v", bytes.NewBufferString("Hello testing!"))
 }
 
-// db connection string
-var dbConnString = fmt.Sprintf(`%s:%s@tcp(%v:%v)/%s`, os.Getenv("MYSQL_USER"), os.Getenv("MYSQL_PASSWORD"), os.Getenv("MYSQL_HOST"), os.Getenv("MYSQL_PORT"), os.Getenv("MYSQL_DATABASE"))
+
 
 func moduleFunc(w http.ResponseWriter, r *http.Request) {
 	//====================================
