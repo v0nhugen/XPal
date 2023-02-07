@@ -77,9 +77,13 @@ func main() {
 func test(w http.ResponseWriter, r *http.Request){
 	fmt.Fprintf(w,"%v",bytes.NewBufferString("Hello testing!"))
 }
+
+var dbConnString = fmt.Sprintf("%s:%s@tcp(%s:%s)/%s?parseTime=true", "user", "xpal_db", "35.247.143.176", "3306", "facility_db")
+
+
 // refresh button, updates all bookings to completed and updates the respective capacity of facility
 func updateBookingValidity(w http.ResponseWriter, r *http.Request) {
-	db, err := sql.Open("mysql", "user:password@tcp(127.0.0.1:3306)/facility_db")
+	db, err := sql.Open("mysql", dbConnString)
 	if err != nil {
 		fmt.Println(err)
 		w.WriteHeader(http.StatusInternalServerError)
@@ -131,7 +135,7 @@ func updateBookingValidity(w http.ResponseWriter, r *http.Request) {
 // Get all the facilities
 func viewfacility(w http.ResponseWriter, r *http.Request) {
 
-	db, err := sql.Open("mysql", "user:password@tcp(127.0.0.1:3306)/facility_db")
+	db, err := sql.Open("mysql", dbConnString)
 	if err != nil {
 		fmt.Println(err)
 	}
@@ -250,7 +254,7 @@ func facility(w http.ResponseWriter, r *http.Request) {
 
 // create facility
 func createFacility(facilityid string, f Facility) {
-	db, err := sql.Open("mysql", "user:password@tcp(127.0.0.1:3306)/facility_db")
+	db, err := sql.Open("mysql", dbConnString)
 	if err != nil {
 		fmt.Println("Error")
 	}
@@ -268,7 +272,7 @@ func createFacility(facilityid string, f Facility) {
 // check if facility with same id exist
 func facilityExist(facilityid string) (Facility, bool) {
 
-	db, err := sql.Open("mysql", "user:password@tcp(127.0.0.1:3306)/facility_db")
+	db, err := sql.Open("mysql", dbConnString)
 	if err != nil {
 		log.Fatal(err.Error())
 	}
@@ -290,7 +294,7 @@ func facilityExist(facilityid string) (Facility, bool) {
 // update facility details
 func updateFacility(facilityid string, f Facility) {
 
-	db, err := sql.Open("mysql", "user:password@tcp(127.0.0.1:3306)/facility_db")
+	db, err := sql.Open("mysql", dbConnString)
 	if err != nil {
 		fmt.Println("Failed to connect to DB")
 		fmt.Println(err)
@@ -310,7 +314,7 @@ func updateFacility(facilityid string, f Facility) {
 
 func updateFacilityCapacity(facilityid string) {
 
-	db, err := sql.Open("mysql", "user:password@tcp(127.0.0.1:3306)/facility_db")
+	db, err := sql.Open("mysql", dbConnString)
 	if err != nil {
 		fmt.Println("Failed to connect to DB")
 		fmt.Println(err)
@@ -331,7 +335,7 @@ func updateFacilityCapacity(facilityid string) {
 // check if facility is full or open
 func facilityDown(facilityid string) (Facility, bool) {
 
-	db, err := sql.Open("mysql", "user:password@tcp(127.0.0.1:3306)/facility_db")
+	db, err := sql.Open("mysql", dbConnString)
 	if err != nil {
 		log.Fatal(err.Error())
 	}
@@ -358,7 +362,7 @@ func viewbooking(w http.ResponseWriter, r *http.Request) {
 
 	params := mux.Vars(r)
 
-	db, err := sql.Open("mysql", "user:password@tcp(127.0.0.1:3306)/facility_db")
+	db, err := sql.Open("mysql", dbConnString)
 	if err != nil {
 		fmt.Println(err)
 	}
@@ -431,7 +435,7 @@ func booking(w http.ResponseWriter, r *http.Request) {
 // create new booking.
 func createBooking(bookingid string, studentid string, facilityid string, b Booking) {
 
-	db, err := sql.Open("mysql", "user:password@tcp(127.0.0.1:3306)/facility_db")
+	db, err := sql.Open("mysql", dbConnString)
 	if err != nil {
 		fmt.Println("Error")
 	}
@@ -449,7 +453,7 @@ func createBooking(bookingid string, studentid string, facilityid string, b Book
 // student already has an existing booking
 func studentbookingExist(studentid string) (Booking, bool) {
 
-	db, err := sql.Open("mysql", "user:password@tcp(127.0.0.1:3306)/facility_db")
+	db, err := sql.Open("mysql", dbConnString)
 	if err != nil {
 		log.Fatal(err.Error())
 	}
@@ -472,7 +476,7 @@ func bookinghistory(w http.ResponseWriter, r *http.Request) {
 
 	params := mux.Vars(r)
 
-	db, err := sql.Open("mysql", "user:password@tcp(127.0.0.1:3306)/facility_db")
+	db, err := sql.Open("mysql", dbConnString)
 	if err != nil {
 		fmt.Println("failed to connect to db")
 	}
@@ -509,7 +513,7 @@ func bookinghistory(w http.ResponseWriter, r *http.Request) {
 func deleteFacility(facilityid string) {
 
 	// Connect to database
-	db, err := sql.Open("mysql", "user:password@tcp(127.0.0.1:3306)/facility_db")
+	db, err := sql.Open("mysql", dbConnString)
 	if err != nil {
 		fmt.Println(err)
 	}
@@ -529,7 +533,7 @@ func deleteFacility(facilityid string) {
 func pendingBookingsExist(facilityid string) (Booking, bool) {
 
 	// Connect to database
-	db, err := sql.Open("mysql", "user:password@tcp(127.0.0.1:3306)/facility_db")
+	db, err := sql.Open("mysql", dbConnString)
 	if err != nil {
 		fmt.Println(err)
 	}
@@ -551,7 +555,7 @@ func pendingBookingsExist(facilityid string) (Booking, bool) {
 
 func deleteBooking(facilityid string) {
 
-	db, err := sql.Open("mysql", "user:password@tcp(127.0.0.1:3306)/facility_db")
+	db, err := sql.Open("mysql", dbConnString)
 	if err != nil {
 		fmt.Println(err)
 	}
