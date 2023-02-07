@@ -11,7 +11,6 @@ let courseName = [];
 let TSID = []
 
 localStorage.setItem("currentTimeslotID", "");
-localStorage.setItem("accountKey", "S10202630");
 accountID = localStorage.getItem("accountKey");
 
 getAPIinfo("http://localhost:1000/api/v1/timetable", timetableData);

@@ -125,8 +125,6 @@ func manageMerchant(w http.ResponseWriter, r *http.Request) {
 		}
 
 	} else if r.Method == http.MethodGet {
-		fmt.Printf("%T %T",os.Getenv("MYSQL_USER"),
-		os.Getenv("MYSQL_PASSWORD"))
 		var resBody map[string][]Merchant = map[string][]Merchant{}
 		if order_db, err := sql.Open("mysql", dbConnString); err == nil {
 
@@ -400,7 +398,6 @@ func insertNewMerchant(order_db sql.DB, merchant Merchant) (bool, int) {
 	var (
 		inserted bool
 	)
-	order_db.Exec("USE order_db;")
 	results, err := order_db.Exec("INSERT INTO Merchant (MerchantName,HalalStatus,Cuisine,MerchantLocation) VALUES (?,?,?,?)", merchant.MerchantName, merchant.HalalStatus, merchant.Cuisine, merchant.MerchantLocation)
 	if err != nil {
 		log.Fatalf("Database Error: %v", err.Error())
@@ -414,7 +411,6 @@ func insertNewMerchant(order_db sql.DB, merchant Merchant) (bool, int) {
 }
 func getMerchants(order_db *sql.DB) []Merchant {
 	var merchantList []Merchant
-	order_db.Exec("USE order_db;")
 	results, err := order_db.Query("SELECT MerchantName, HalalStatus, Cuisine, MerchantLocation FROM Merchant")
 	if err != nil {
 		log.Fatalf("Database Error: %v", err.Error())
@@ -435,7 +431,6 @@ func merchantExists(order_db sql.DB, merchantId int, merchantName string) (bool,
 		merchant      Merchant
 		results       *sql.Row
 	)
-	order_db.Exec("USE order_db;")
 	if merchantId > 0 {
 		results = order_db.QueryRow("SELECT * FROM Merchant WHERE MerchantID = ? ", merchantId)
 
@@ -460,7 +455,6 @@ func itemExists(order_db sql.DB, itemName string) bool {
 		item      MenuItem
 		results   *sql.Row
 	)
-	order_db.Exec("USE order_db;")
 	results = order_db.QueryRow("SELECT ItemDescription FROM MenuItem WHERE ItemDescription LIKE ?", "%"+itemName+"%")
 	results.Scan(&item.ItemDescription)
 	if item.ItemDescription != "" {
@@ -473,7 +467,6 @@ func orderExists(order_db *sql.DB, orderID int) bool {
 		orderFound bool
 		id         int
 	)
-	order_db.Exec("USE order_db;")
 	results := order_db.QueryRow("SELECT OrderID FROM Orders WHERE OrderID = ?", orderID)
 	results.Scan(&id)
 	if id == orderID { //confirm order was found
@@ -486,7 +479,6 @@ func getMenuItems(order_db sql.DB, MerchantID int) []MenuItem {
 		itemList []MenuItem = []MenuItem{}
 		item     MenuItem
 	)
-	order_db.Exec("USE order_db;")
 	results, err := order_db.Query("SELECT ItemDescription, Price, UpsizeOption, UpsizePrice FROM MenuItem WHERE MerchantID = ?", MerchantID)
 	if err != nil {
 		log.Fatalf("Database Error: %v", err.Error())
@@ -505,7 +497,6 @@ func insertItems(order_db sql.DB, itemList []MenuItem, merchantId int) (bool, in
 		success      bool
 		itemsUpdated int
 	)
-	order_db.Exec("USE order_db;")
 	for _, item := range itemList {
 		results, err := order_db.Exec("INSERT INTO MenuItem(ItemDescription,Price,UpsizeOption,UpsizePrice,MerchantID) VALUES(?,?,?,?,?)", item.ItemDescription, item.Price, item.UpsizeOption, item.UpsizePrice, merchantId)
 		if err != nil {
@@ -523,7 +514,6 @@ func generateNewOrder(order_db sql.DB, newOrder Order, itemList []OrderItem) (bo
 	var (
 		success bool
 	)
-	order_db.Exec("USE order_db;")
 	result, err := order_db.Exec("INSERT INTO Orders(OrderStatus, MerchantID, OrderTime, TotalAmount, StudentId) VALUES(?,(SELECT MerchantID FROM Merchant WHERE MerchantName LIKE ?),?,?,?)", newOrder.OrderStatus, "%"+newOrder.MerchantName+"%", newOrder.OrderTime, newOrder.TotalAmount, newOrder.StudentID)
 	if err != nil {
 		log.Fatalf("Database Error: %v", err.Error())
@@ -551,7 +541,6 @@ func getOrderInfo(order_db sql.DB, merchantName string, studentID string, search
 		rawTime_     []uint8 //variable will convert raw byte reprsentation of datetime into Time.time
 		query        string
 	)
-	order_db.Exec("USE order_db;")
 	if strings.Contains(searchType, "LATEST_FOR_MERCHANT") {
 		query = fmt.Sprintf("SELECT o.OrderID,o.OrderStatus,o.OrderTime, o.TotalAmount,o.StudentId, o.MerchantID,m.ItemDescription,oi.Quantity,oi.ItemAmount,oi.UpsizeOption FROM Orders o INNER JOIN OrderItem oi ON o.OrderID=oi.OrderID INNER JOIN MenuItem m ON oi.ItemID=m.ItemID WHERE UPPER(o.OrderStatus) IN ('CONFIRMED','PREPARING') AND o.MerchantID = (SELECT MerchantID FROM Merchant WHERE UPPER(MerchantName) LIKE '%v') ORDER BY o.OrderTime ASC", "%"+strings.ToUpper(merchantName)+"%")
 
@@ -575,7 +564,7 @@ func getOrderInfo(order_db sql.DB, merchantName string, studentID string, search
 			scanErr = results.Scan(&o.OrderID, &o.OrderStatus, &rawTime_, &o.TotalAmount, &o.StudentID, &o.MerchantName, &oi.ItemDescription, &oi.Quantity, &oi.ItemAmount, &oi.UpsizeOption)
 
 		}
-		orderTime, timeErr := time.Parse("2006-01-02 15:04:05", string(rawTime_))
+		orderTime, timeErr := time.Parse("2006-01-02T15:04:05Z", string(rawTime_))
 		o.OrderTime = orderTime
 
 		if scanErr != nil {
@@ -598,7 +587,6 @@ func getOrderInfo(order_db sql.DB, merchantName string, studentID string, search
 }
 func updateOrderStatus(order_db sql.DB, orderID int, merchantID int, orderStatus string) bool {
 	var updateSuccessful bool
-	order_db.Exec("USE order_db;")
 	results, err := order_db.Exec("UPDATE Orders SET OrderStatus=? WHERE OrderID = ? AND MerchantID = ?", orderStatus, orderID, merchantID)
 	if err != nil {
 		log.Fatalf("Database Error: %v", err.Error())
@@ -611,7 +599,6 @@ func updateOrderStatus(order_db sql.DB, orderID int, merchantID int, orderStatus
 
 func completeOrder(order_db sql.DB, orderID int, studentID string) bool {
 	
-	order_db.Exec("USE order_db;")
 	var orderCompleted bool
 	results, err := order_db.Exec("UPDATE Orders SET OrderStatus= 'COLLECTED' WHERE OrderID=? AND UPPER(StudentId) LIKE ?", orderID, "%"+strings.ToUpper(studentID)+"%") //studentID comparison to verify student is the only one to perform this action
 	if err != nil {

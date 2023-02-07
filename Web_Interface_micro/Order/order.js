@@ -74,6 +74,7 @@ function checkAccount(){
       $('.alert-danger').show();
       $('#searchBtn').show();
       $('#uploadItemLink').hide();
+      $("#toggleBtn").hide();
         //content.innerHTML = "XPAL Portal: Account"
         //contentAdmin.innerText = ""
 
@@ -124,7 +125,7 @@ function addNewMerchant(){
   request.send(JSON.stringify(jsonBody))
   request.onload = function(){
     if (request.status == 201){
-      alert("Successfully added" + merchantName +". Please add menu items.")
+      alert("Successfully added merchant:" + merchantName +". Please add menu items.")
     }else if(request.status == 500){
       alert("Error adding Merchant to Database. Please ensure all the fields are entered.")
     }

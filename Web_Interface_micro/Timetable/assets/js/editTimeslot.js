@@ -50,8 +50,6 @@ let TSID = []
 
 accountID = localStorage.getItem("accountKey");
 
-var accountID = "S10202630";
-
 getAPIinfo("http://localhost:1000/api/v1/timetable", timetableData);
 getAPIinfo("http://localhost:1000/api/v1/electives/student" + "/" + accountID, electivesData);
 
