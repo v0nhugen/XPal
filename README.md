@@ -136,6 +136,8 @@ After that, with those considerations in mind, the team came together to set our
 # Microservice Documentation 
 
 ## Microservice Architecture Diagram 
+![ETI XPAL Architecture Diagram](https://user-images.githubusercontent.com/73008987/217346239-d44b7d71-19be-41dd-abb3-1d4b7d3181be.png)
+
 ## Account Microservice 🧑‍🎓
   ### Features: 
     - Student
