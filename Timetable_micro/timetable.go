@@ -57,10 +57,10 @@ var dbConnString string
 func main() {
 
 	envErr := godotenv.Load("timetable.env")
-	if (envErr != nil) {
+	if envErr != nil {
 		log.Fatalln("Could not load .env file")
 	}
-	dbConnString = fmt.Sprintf(`%s:%s@tcp(%v:%v)/%s?parseTime=true`,os.Getenv("MYSQL_USER"),os.Getenv("MYSQL_PASSWORD"),os.Getenv("MYSQL_HOST"),os.Getenv("MYSQL_PORT"),os.Getenv("MYSQL_DATABASE"))
+	dbConnString = fmt.Sprintf(`%s:%s@tcp(%v:%v)/%s?parseTime=true`, os.Getenv("MYSQL_USER"), os.Getenv("MYSQL_PASSWORD"), os.Getenv("MYSQL_HOST"), os.Getenv("MYSQL_PORT"), os.Getenv("MYSQL_DATABASE"))
 
 	router := mux.NewRouter()
 	router.HandleFunc("/test", test).Methods("GET", "OPTIONS")
@@ -370,7 +370,7 @@ func electivesEdit(w http.ResponseWriter, r *http.Request) {
 
 				fmt.Printf(ID)
 
-				_, err := db.Exec("USE timetable_db; DELETE FROM ModulesTaken WHERE ID=?", ID)
+				_, err := db.Exec("DELETE FROM ModulesTaken WHERE ID=?", ID)
 				if err != nil {
 					w.WriteHeader(http.StatusInternalServerError)
 				}
@@ -385,7 +385,7 @@ func electivesEdit(w http.ResponseWriter, r *http.Request) {
 				reqBody, _ := ioutil.ReadAll(r.Body)
 				json.Unmarshal(reqBody, &updatedMod)
 
-				_, err := db.Exec("USE timetable_db; UPDATE ModulesTaken SET accountID=?, module_code=?, module_name=?, classNumber=? WHERE ID=?", updatedMod.AccountID,
+				_, err := db.Exec("UPDATE ModulesTaken SET accountID=?, module_code=?, module_name=?, classNumber=? WHERE ID=?", updatedMod.AccountID,
 					updatedMod.ModuleCode, updatedMod.ModuleName, updatedMod.ClassNumber, ID)
 
 				fmt.Fprintf(w, ID, "Updated")
@@ -407,7 +407,7 @@ func electivesEdit(w http.ResponseWriter, r *http.Request) {
 				newMod := Modules{}
 				reqBody, _ := ioutil.ReadAll(r.Body)
 				json.Unmarshal(reqBody, &newMod)
-				_, err := db.Exec("USE timetable_db; INSERT INTO Timeslot (ID, accountID, module_code, module_name, classNumber) VALUES (?, ?, ?, ?, ?);", newEID, newMod.AccountID, newMod.ModuleCode, newMod.ModuleName, newMod.ClassNumber)
+				_, err := db.Exec("INSERT INTO Timeslot (ID, accountID, module_code, module_name, classNumber) VALUES (?, ?, ?, ?, ?);", newEID, newMod.AccountID, newMod.ModuleCode, newMod.ModuleName, newMod.ClassNumber)
 				if err != nil {
 					w.WriteHeader(http.StatusInternalServerError)
 				}
@@ -428,7 +428,7 @@ func electivesEdit(w http.ResponseWriter, r *http.Request) {
 }
 
 func GetTimeSlotDB(db *sql.DB) {
-	results, err := db.Query("USE timetable_db; SELECT * FROM Timeslot")
+	results, err := db.Query("SELECT * FROM Timeslot")
 	if err != nil {
 		log.Fatal(err.Error())
 	}
@@ -445,7 +445,7 @@ func GetTimeSlotDB(db *sql.DB) {
 }
 
 func GetModules(db *sql.DB) {
-	results, err := db.Query("USE timetable_db; SELECT * FROM ModulesTaken")
+	results, err := db.Query("SELECT * FROM ModulesTaken")
 	if err != nil {
 		log.Fatal(err.Error())
 	}
