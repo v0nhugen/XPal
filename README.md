@@ -512,14 +512,22 @@ Containerization is useful for an application like X-PAL because:
 - Better maintenance. Schools frequently change their operations may it be academic or administrative.
 - Cost-effective. Schools look to find the most cost-efficient deploy their systems.
 
+## Using Google Kubernetes Engine (GKE)
 
+- Published microservice imaeges Google Artifact Registry 
+- Ports Exposed: 
+      - Account :3042:3042 
+      - Facility :5000:5000
+      - Food Ordering :5884:5884
+      - Results :5460:5460
+      - Timetable :1000:1000
 
       
 # Version Release Notes: 
   - Version 1.0.0 : 31/01/2023 - Working Features for Authentication, Account and Facility Booking Feature / Management 
   - Version 1.0.1 : 01/02/2023 - Working Features for Timetable Management 
   - Version 1.0.2 : 05/02/2023 - Working Features for Food Ordering, Results Features 
-  - Version BETA : 08/02/2023 - Final Version for Assignment Submission
+  - Version BETA : 08/02/2023 - Final Version used for Assignment Submission / Presentation
 
 
 # Sprint Meeting Summary
