@@ -1,5 +1,5 @@
 
-# Project XPAL Ver. 1.0.2
+# Project XPAL 
 
 ![image](https://user-images.githubusercontent.com/74162897/216703075-fa0e38ec-8a2c-4c54-8d1e-91842769b629.png)
 
@@ -107,7 +107,6 @@ After that, with those considerations in mind, the team came together to set our
 
 # Data Modelling
 
-## Database Structure Diagram
 ## Documentation of data strucutres and relationships used by the microservices
 
 - Account Microsvc.
@@ -134,9 +133,6 @@ After that, with those considerations in mind, the team came together to set our
     - GPA Table
 
 # Microservice Documentation 
-
-## Microservice Architecture Diagram 
-![ETI XPAL Architecture Diagram](https://user-images.githubusercontent.com/73008987/217346239-d44b7d71-19be-41dd-abb3-1d4b7d3181be.png)
 
 ## Account Microservice 🧑‍🎓
   ### Features: 
@@ -448,6 +444,42 @@ Coupling, is understood by the team as the level or extent on how the different 
 one of the questions that we often ask ourselves are: How much do our different microservices depend on each other? We wish to design our microservices as independent as possible, so that changes made to them would not heavily affect the others. By striving towards low coupling, our team can easily make changes to one microservice without worrying about the impact of the change that could happen to other microservices. Low coupling also makes it much easier to design, write, and test code since our modules are independent. We also get the benefit of easy to reuse and compose-able modules. Therefore, problems are also isolated to small, self-contained units of code. Moreover, tightly coupled microservice architecture would be a scenario that we want to completely avoid, to prevent any of our microservices from knowing too much / have too high of a dependency to another. To put this into concept into practice, the accounts microservice is independent of the core functionalities of the facility booking and food orering microservice.
 
 # Cloud Deployment
+
+## Cloud Architecture Diagram 
+![ETI XPAL Architecture Diagram](https://user-images.githubusercontent.com/73008987/217346239-d44b7d71-19be-41dd-abb3-1d4b7d3181be.png)
+
+### User to Cloud Storage Buckets 
+
+![image](https://user-images.githubusercontent.com/74162897/217412076-86e957d8-f37d-439d-ba81-f95af4be4253.png)
+
+1. A user makes a request for static files stored in a Google Cloud Storage Bucket. 
+2. The request is first directed to the Google Cloud Load Balancer, which is responsible for distributing incoming traffic among multiple instances. 
+3. Then, the request is mapped to an IP address by the Cloud DNS, allowing access to the bucket.
+4. The request is then routed to the appropriate location through the Google Cloud Router. 
+5. Finally, the request reaches the Google Cloud Storage, where the desired static file is opened and served to the user.
+
+### Cloud Storage Bucket to K8 Cluster 
+
+![image](https://user-images.githubusercontent.com/74162897/217412015-728cbf4e-5de4-464c-b3ec-590165d7ddab.png)
+
+
+- We intend to have the cluster IP Address to be exposed to the internet, then use that public IP to put into the HTML bucket to call our microservices.
+- Frontend (Cloud Storage Bucket): The HTML front end documents are stored in the Cloud Storage Bucket.
+
+- Backend (K8 Cluster): The K8 cluster’s worker node will be created with a set of private IP addresses.Within, the worker node, each microservice will be hosted in a kubernetes pod each. These IPs will be distributed to the different pods to allow them to navigate and talk internally. During deployment, a load balancer will be created using the services.yaml file. The load balancer will establish connections for the cluster to talk to the internet with an external IP address. The storage buckets will also communicate with the K8 containers using these IP addresses.
+
+### Endpoint to CloudSQL Database 
+
+![image](https://user-images.githubusercontent.com/74162897/217411938-6a15e320-bc20-4a22-8e28-e19626dae7c0.png)
+
+After the kubernetes pods processed the requests from the front-end, the APIs will route those requests to the CloudSQL databases. We have configured a read replica for every master database instance.  All read-only queries from the APIs, namely the SELECT statements, will be routed to the read replicas, whereas the C-U-D queries will be routed to the MASTER INSTANCE.
+ 
+By adopting this design, requests made to the master instance will be offloaded from the application queries. As there are many read-intensive operations, this DB design improves the performance of our applications.
+
+Should the master instance face downtimes or experience data corruption, the read replica can take over and restore the database performance, making it highly available. 
+
+
+
 ## Deploying to CloudSQL on GCP 
 
 ### High Availability (Enabling Multiple Zones on GCP)
@@ -468,38 +500,40 @@ one of the questions that we often ask ourselves are: How much do our different 
 - If Master Database instance faces downtimes or data corruptions, the replica database acts as a failover instance to restore application performance.
 
 
-
 ### Front End Deployment with App Engine on GCP 
 - App Engine is a platform for developing and hosting web applications. Since it is a fully managed service, this means that Google manages the underlying infrastructure and tasks such as automatic scaling, resource allocation, and management. Our team plans takes advantage of these features by hosting the front-end microservice on App Engine, allowing us to focus more on developing our microservice rather than managing the underlying infrastructure. Therefore, this can lead to a more efficient development process and faster microservice deployment. Additionally, App Engine's automatic scaling can ensure that the microservice is able to handle varying levels of traffic without the need for manual intervention.
 
 
-# Setting Up DNS 
 # Containerization 
 
-## Cloud Architecture Diagram 
+Containerization is useful for an application like X-PAL because: 
+- Scalable to meet the differing demands at different points of a school academic year.
+- Isolation. Having separate functions placed in separate environments will allow for better optimization of resources, leading to smooth experience for student-related tasks
+- Better maintenance. Schools frequently change their operations may it be academic or administrative.
+- Cost-effective. Schools look to find the most cost-efficient deploy their systems.
 
-# Kubernetes 
+
 
       
 # Version Release Notes: 
   - Version 1.0.0 : 31/01/2023 - Working Features for Authentication, Account and Facility Booking Feature / Management 
   - Version 1.0.1 : 01/02/2023 - Working Features for Timetable Management 
   - Version 1.0.2 : 05/02/2023 - Working Features for Food Ordering, Results Features 
+  - Version BETA : 08/02/2023 - Final Version for Assignment Submission
 
 
 # Sprint Meeting Summary
 - 19-01-2023 : Strategic / Tactical Design Phase, Discussion on the business and sub-domains, context, and business functionalities.
 - 04-02-2023 : Creation of New Google Cloud Platform Project, Developed Cloud Architecture Diagram, Updated SQL Scripts for CloudSQL and instance creation.
-- 05-02-2023 : Containerzing everything 
- 
+- 05-02-2023 to 07-02-2023 : Deployment Discussion and Testing
 
-
-# Looking Into the Future: (Possible Improvements)
+# Looking Into the Future: (Next Steps!)
 - Increase Validation, since there could be possible underlying aspects of the code that was not validated in the short time of developing this   application. Our team hopes to tackle these possible errors in the future.
 - Improve User Experience for the Front-End by making navigation more simple and funcitons more digestible. The team has plans to implement usability testing in the future for our end-users.
 - Better and more professional use of http Status Codes to better reflect the overall status of our service when used in a production environment.
 - Look towards better structuring and software architecture / better and more efficient programming practices
 - Strive towards high coupling and low cohesion between microservices
+- Set up DNS and acquire SSL certifications 
 
 # Try out X-PAL today! 
 
